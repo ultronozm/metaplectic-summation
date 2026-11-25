@@ -20,7 +20,9 @@ For number fields, the main results of the paper are formalized in Lean 4 with M
 
 The file [[https://github.com/ultronozm/metaplectic-summation/blob/main/lean/Challenge.lean][lean/Challenge.lean]] is a challenge in the format of the [[https://github.com/PalomarRegistry/PalomarTemplate][Palomar]] registry.  It states the Voronoi-type formula for twisted Gauss sums of order $n$ and its quadratic dual (the first two rows of the table below) against Mathlib alone, quantifying over self-dual measures and Hilbert symbols with their defining properties, and giving the local transform by its explicit integral.  The file [[https://github.com/ultronozm/metaplectic-summation/blob/main/lean/Solution.lean][lean/Solution.lean]] proves them from the development.  The Poisson formula, Fourier inversion and the other statements in the table are proved in the development itself.
 
-Not formalized: the case of global function fields; the remark comparing the transform with Kubota's transform over $\mathbb{C}$; and, at archimedean places, the smoothness across $\mu = 0$ of the extensions of the normalized rays at the origin.
+At each place, the local results are formalized for the component of a nontrivial character of $\mathbb{A}/F$, not for every nontrivial unitary character of the completion.
+
+Not formalized: the case of global function fields; the remark comparing the transform with Kubota's transform over $\mathbb{C}$; the comparison of the formalized cover, a group of linear automorphisms of the Schwartz space, with the group of Proposition 5.1, which acts on all genuine functions; Lemma 5.4(i), the chart formula for the torus element $h(a)$, which Theorem 7.1 uses for $h(\varepsilon)$; at archimedean places, the derivatives in $\mu$ of the normalized rays in Proposition 8.1, and hence the assertion that their extensions form a bounded set of Schwartz–Bruhat functions; and the boundedness in Proposition 10.8 of the kernels $H_c$ as $W$ varies over a bounded set.
 
 The table follows [[file:schwartz-space-n-fold-cover-sl2.html#sec:lean][Appendix C]] of the paper.  Each declaration links to its source at the commit cited in the paper.
 

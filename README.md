@@ -96,9 +96,18 @@ same checks without the sandbox.
   development.  Appendix C of the paper lists what is checked and with which
   hypotheses; `lean/formalization.yaml` records scope, provenance and AI
   involvement.
+- At each place, the local results are formalized for the component of a
+  nontrivial character of 𝔸/F, not for every nontrivial unitary character of
+  the completion.
 - Not formalized: global function fields; the remark comparing the transform
-  with Kubota's over ℂ; and, at archimedean places, the smoothness across
-  μ = 0 of the extensions in Proposition 8.1.
+  with Kubota's over ℂ; the comparison of the formalized cover, a group of
+  linear automorphisms of the Schwartz space, with the group of Proposition
+  5.1, which acts on all genuine functions; Lemma 5.4(i), the chart formula
+  for the torus element h(a), which Theorem 7.1 uses for h(ε); at archimedean
+  places, the derivatives in μ of the normalized rays in Proposition 8.1, and
+  hence the assertion that their extensions form a bounded set of
+  Schwartz–Bruhat functions; and the boundedness in Proposition 10.8 of the
+  kernels H_c as W varies over a bounded set.
 - `lake comparator` accepts the solution with Lean's kernel, NanoDa and
   con-ron (run locally without the sandbox, 2026-11-25).
 
