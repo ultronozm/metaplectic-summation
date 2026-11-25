@@ -44,8 +44,11 @@ def to_org(tex, numbers):
 
 def rows(tex, numbers, decls, repo, commit):
     body = lean_links.code(tex)
-    table = body[body.index(r'\label{sec:lean}'):]
-    table = table[table.index(r'\hline') + len(r'\hline'):table.index(r'\end{tabular}')]
+    section = body[body.index(r'\label{sec:lean}'):]
+    # The table is split into several tabulars so that it can break across pages;
+    # the first begins with a header row ended by \hline.
+    table = ''.join(re.findall(r'\\begin\{tabular\}\{[^\n]*\n(.*?)\\end\{tabular\}', section, re.S))
+    table = table[table.index(r'\hline') + len(r'\hline'):]
     result = []
     for row in filter(None, (r.strip() for r in table.split('\\\\\n'))):
         paper, lean, scope = (c.strip() for c in row.rstrip('\\').split(' & '))
