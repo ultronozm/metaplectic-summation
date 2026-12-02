@@ -12,8 +12,8 @@ and a table of the statements checked in Lean.
 | `index.org` | The site's landing page.  Its Lean table is generated; see [Links between paper and Lean](#links-between-paper-and-lean). |
 | `preview-site.sh` | Builds the site locally into `_site/`. |
 | `scripts/` | `lean-links.py` keeps the paper's links to Lean current; `lean-table.py` writes the landing page's Lean table; `check-site/` checks a served build in headless Chrome. |
-| `tex2html-local.el` | Site-specific HTML postprocessing: theorem numbers, citations, tables of contents and tables as in the PDFs. |
-| `.github/`, `compile.sh`, `convert.sh`, `make-index.sh`, `tex2html.el`, `tex.css`, `config.json` | Site machinery from [tex-site](https://github.com/ultronozm/tex-site): PDF and HTML builds deployed to GitHub Pages. |
+| `tex2html-local.el` | Site-specific HTML postprocessing: numbers of unlabeled statements, citations of several keys, and code in tables. |
+| `.github/workflows/site.yml`, `config.json`, `tex.css` | The site is built by [tex-site](https://github.com/ultronozm/tex-site), a GitHub Action pinned in the workflow; `config.json` names the site's own steps (Lean link check before the build, Lean table after it, reference checks last). |
 | `Makefile` | `make paper` builds the PDF into `output/pdf/`. |
 
 The paper is kept under a short name rather than its notes-directory name
@@ -42,15 +42,12 @@ python3 -m http.server -d _site 8000                 # serve
 node scripts/check-site/check.mjs http://127.0.0.1:8000/   # check in headless Chrome
 ```
 
-`preview-site.sh` mirrors the CI build (`.github/workflows/build.yml`, then
-`make-index.yml`) from `HEAD` plus uncommitted changes to tracked files.  It
-checks the paper's Lean links, compiles and converts every document in CI
-order, regenerates the Lean table in `index.org` (also in
-the working tree: commit it if it changed), and exports the landing page.  It
-fails on a failed build, on unresolved references in the LaTeX logs, and on
-`??` in the HTML.  It builds into `_site.new/` and swaps it in only at the
-end, so a running server keeps serving the previous build meanwhile; logs go
-to `_site-logs/`.
+`preview-site.sh` runs `tex-site preview` (with a tex-site checkout at the
+pinned version in `../tex-site` or `$TEX_SITE`), which builds exactly as CI
+does from `HEAD` plus uncommitted and new files.  It checks the paper's Lean
+links, compiles and converts the paper, regenerates the Lean table in
+`index.org` (commit it if it changed), exports the landing page, and fails on
+unresolved references in the LaTeX logs and on `??` in the HTML.
 
 The check opens every page linked from the landing page and fails on script
 errors, MathJax errors, `??`, and links within the site that do not resolve,
@@ -143,16 +140,8 @@ history before pushing), or be re-pinned afterwards.
 
 ## Keeping the parts in sync
 
-The site machinery tracks tex-site:
-
-```sh
-git fetch upstream && git merge upstream/main
-```
-
-`tex2html.el` here differs from tex-site's: it carries grh-workbook's changes
-(cross-document links to the target's own anchor, and the
-`tex2html-local.el` hook) and a guard in the toggle-all-proofs script; these
-belong upstream.
+The site's build engine is tex-site, pinned in `.github/workflows/site.yml`;
+to upgrade, change the version there.
 
 `lean/` was added with `git subtree add` from the standalone
 `MetaplecticSummation` repository and keeps its history.  To take later work

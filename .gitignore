@@ -33,3 +33,8 @@ __pycache__/
 /_site.new/
 /_site.old/
 /_site-logs/
+
+# tex-site local preview
+/_site/
+/.tex-site-preview*
+/tex-site/

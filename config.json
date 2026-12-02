@@ -24,6 +24,30 @@
     "email": "",
     "githubRepository": "ultronozm/metaplectic-summation",
     "sourceBranch": "main",
-    "commentsScript": ""
+    "commentsScript": "",
+    "id": "metaplectic-summation"
+  },
+  "latex": {
+    "texlive": {
+      "packages": [
+        "scheme-basic",
+        "latexmk",
+        "cm-super"
+      ]
+    }
+  },
+  "build": {
+    "elisp": [
+      "tex2html-local.el"
+    ],
+    "before": [
+      "python3 scripts/lean-links.py --check"
+    ],
+    "after": [
+      "python3 scripts/lean-table.py schwartz-space-n-fold-cover-sl2.aux"
+    ],
+    "final": [
+      "scripts/site-checks.sh"
+    ]
   }
 }
