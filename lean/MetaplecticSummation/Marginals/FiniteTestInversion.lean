@@ -1,9 +1,13 @@
-import MetaplecticSummation.Marginals.RootSum
-import MetaplecticSummation.TorusCharts
-import MetaplecticSummation.PowerArea
-import Mathlib.Topology.Algebra.IsOpenUnits
+module
+
+public import MetaplecticSummation.Marginals.RootSum
+public import MetaplecticSummation.TorusCharts
+public import MetaplecticSummation.PowerArea
+public import Mathlib.Topology.Algebra.IsOpenUnits
 
 /-! The reverse marginal Fourier identity for finite-place test sections. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -12,7 +16,7 @@ open scoped Topology
 open Classical
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)
 
-private theorem axis_locallyConstant_on_test (p : HeightOneSpectrum (𝓞 F)) (Φ : d.schwartz (.inr p))
+theorem axis_locallyConstant_on_test (p : HeightOneSpectrum (𝓞 F)) (Φ : d.schwartz (.inr p))
     (hΦ : Φ.val ∈ d.testSet (.inr p)) :
     IsLocallyConstant (fun y => yChart Φ.val (0,y)) := by
   let K := LocalField F (.inr p)

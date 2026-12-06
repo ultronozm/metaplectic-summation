@@ -1,9 +1,13 @@
-import MetaplecticSummation.Cover.Operators
-import MetaplecticSummation.FiniteMarginal
-import MetaplecticSummation.DiagonalTransform
-import MetaplecticSummation.TransformLinearity
+module
+
+public import MetaplecticSummation.Cover.Operators
+public import MetaplecticSummation.FiniteMarginal
+public import MetaplecticSummation.DiagonalTransform
+public import MetaplecticSummation.TransformLinearity
 
 /-! Inversion and stability of the full Schwartz space at tame finite places. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -11,7 +15,7 @@ open Set Filter MeasureTheory NumberField IsDedekindDomain
 open Classical
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)
 
-private theorem integrable_transformTest_axis (p : HeightOneSpectrum (𝓞 F))
+theorem integrable_transformTest_axis (p : HeightOneSpectrum (𝓞 F))
     (hpow : ∀ a : (LocalField F (.inr p))ˣ, (∀ u, d.symbol (.inr p) u a = 1) → ∃ b, b^n = a)
     {f : Charts (LocalField F (.inr p))} (hf : f ∈ d.testSet (.inr p)) (b : (LocalField F (.inr p))ˣ) :
     let v : Place F := .inr p
@@ -87,8 +91,10 @@ theorem transformIntegrable_transformTest (p : HeightOneSpectrum (𝓞 F))
       funext fun a => funext (transform_upper H n (modulus F v) dx ψ (-1) f a)
     apply (X g (d.finite_shear_test p hf (-1)).1 x x).congr
     filter_upwards with t
-    have h := (congrArg (fun S => (R (S,(T f).2) t).1 x x.val) he).trans
-      (radon_upper H n (modulus F v) dx (-1) t (T f) x x.val)
+    have hR : (R (T g) t).1 x x.val = (R (upperShear H (-1) (T f)) t).1 x x.val := by
+      simp only [R, radonAt, radon, he]
+    have h : (R (T g) t).1 x x.val = (R (T f) t).1 x (x.val + -1*x.val) :=
+      hR.trans (radon_upper H n (modulus F v) dx (-1) t (T f) x x.val)
     change ψ t * (R (T g) t).1 x x.val = ψ t * (R (T f) t).1 x 0
     rw [show (R (T g) t).1 x x.val = (R (T f) t).1 x (x.val + -1*x.val) from h,neg_one_mul,add_neg_cancel]
 
@@ -110,7 +116,7 @@ theorem finite_transformIntegrable (p : HeightOneSpectrum (𝓞 F))
     exact fi.smul d _ c
 
 /-- The defining integral, first as a linear map with unrestricted chart values. -/
-private def transformToCharts (p : HeightOneSpectrum (𝓞 F))
+def transformToCharts (p : HeightOneSpectrum (𝓞 F))
     (hpow : ∀ a : (LocalField F (.inr p))ˣ, (∀ u, d.symbol (.inr p) u a = 1) → ∃ b, b^n = a) :
     d.schwartz (.inr p) →ₗ[ℂ] Charts (LocalField F (.inr p)) where
   toFun Φ := d.integralTransform (.inr p) Φ.val
@@ -118,7 +124,7 @@ private def transformToCharts (p : HeightOneSpectrum (𝓞 F))
     (d.finite_transformIntegrable p hpow Ψ)).2
   map_smul' c Φ := d.integralTransform_smul _ c Φ.val
 
-private theorem schwartz_generators_span (v : Place F) :
+theorem schwartz_generators_span (v : Place F) :
     Submodule.span ℂ ((Subtype.val : d.schwartz v → _) ⁻¹'
       (d.testSet v ∪ d.integralTransform v '' d.testSet v)) = ⊤ :=
   Submodule.span_span_coe_preimage

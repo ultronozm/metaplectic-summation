@@ -1,6 +1,10 @@
-import MetaplecticSummation.Jacquet.LineWeights
+module
+
+public import MetaplecticSummation.Jacquet.LineWeights
 
 /-! The general line summation formula and uniqueness of its main term (§10). -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -8,7 +12,7 @@ open MeasureTheory Filter NumberField Set
 open Classical
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)
 
-private def testLiftLinear (v : Place F) {β : LocalField F v → ℂ} (hβ : d.IsJacquetLiftAuxiliary v β) :
+def testLiftLinear (v : Place F) {β : LocalField F v → ℂ} (hβ : d.IsJacquetLiftAuxiliary v β) :
     testWeights v →ₗ[ℂ] d.schwartz v where
   toFun W := ⟨d.jacquetLift v W.val β,Submodule.subset_span (Or.inl (hβ.2 _ W.property))⟩
   map_add' W V := by
@@ -24,7 +28,7 @@ private def testLiftLinear (v : Place F) {β : LocalField F v → ℂ} (hβ : d.
       · simp [jacquetLift,jacquetLiftX,hx]
       · simp [jacquetLift,jacquetLiftX,hx]; ring
 
-private def jacquetLinear (v : Place F) : d.schwartz v →ₗ[ℂ] Weight v where
+def jacquetLinear (v : Place F) : d.schwartz v →ₗ[ℂ] Weight v where
   toFun := d.jacquet v
   map_add' Φ Ψ := by
     have h := d.jacquet_sub v (Φ+Ψ) Ψ
@@ -32,21 +36,21 @@ private def jacquetLinear (v : Place F) : d.schwartz v →ₗ[ℂ] Weight v wher
     exact sub_eq_iff_eq_add.mp h.symm
   map_smul' := d.jacquet_smul v
 
-private def localWeightLinear (v : Place F) (b : Bool) : testWeights v →ₗ[ℂ] Weight v :=
+def localWeightLinear (v : Place F) (b : Bool) : testWeights v →ₗ[ℂ] Weight v :=
   if b then
     (d.jacquetLinear v).comp ((d.fourier v).comp
       (d.testLiftLinear v (d.exists_jacquetLift_auxiliary v).choose_spec))
   else (testWeights v).subtype
 
-private theorem localWeightLinear_apply (v : Place F) (b : Bool) (W : testWeights v) :
+theorem localWeightLinear_apply (v : Place F) (b : Bool) (W : testWeights v) :
     d.localWeightLinear v b W = if b then d.dualWeight v W.val else W.val := by
   cases b with
   | false => rfl
   | true => exact d.jacquetLift_dual v W.property (d.exists_jacquetLift_auxiliary v).choose_spec
 
 /-- At each rational argument the adelic product is multilinear in the tests. -/
-private theorem globalWeight_multilinear {S : Finset (Place F)} (b : Bool) (c : Fˣ) :
-    ∃ L : MultilinearMap ℂ (fun v : S => testWeights v.val) ℂ,
+theorem globalWeight_multilinear {S : Finset (Place F)} (b : Bool) (c : Fˣ) :
+    ∃ L : MultilinearMap (RingHom.id ℂ) (fun v : S => testWeights v.val) ℂ,
       ∀ W, L W = d.globalWeight (fun v => (W v).val) b c := by
   let J (v : Place F) := d.jacquet v (if b then d.fourier v (d.basic v) else d.basic v) (atPlace v c)
   let out (v : Place F) := if v ∈ S then 1 else J v
@@ -79,8 +83,8 @@ private theorem globalWeight_multilinear {S : Finset (Place F)} (b : Bool) (c : 
   simp only [ins,dif_pos v.property]
 
 /-- Unfolding gives an absolutely convergent sum of multilinear forms. -/
-private def sumWeightForm (S : Finset (Place F)) (b : Bool) :
-    MultilinearMap ℂ (fun v : S => testWeights v.val) ℂ := by
+def sumWeightForm (S : Finset (Place F)) (b : Bool) :
+    MultilinearMap (RingHom.id ℂ) (fun v : S => testWeights v.val) ℂ := by
   let L (c : Fˣ) := (d.globalWeight_multilinear (S := S) b c).choose
   have eqn (W) (c : Fˣ) : L c W = d.globalWeight (fun v => (W v).val) b c :=
     (d.globalWeight_multilinear b c).choose_spec W
@@ -94,13 +98,13 @@ private def sumWeightForm (S : Finset (Place F)) (b : Bool) :
       exact (hs _).tsum_add (hs _)
     map_update_smul' := fun W v a x => by simp [MultilinearMap.map_update_smul,tsum_mul_left] }
 
-private theorem sumWeightForm_apply {S : Finset (Place F)} (b : Bool) (W : (v : S) → testWeights v.val) :
+theorem sumWeightForm_apply {S : Finset (Place F)} (b : Bool) (W : (v : S) → testWeights v.val) :
     d.sumWeightForm S b W = ∑' c, d.globalWeight (fun v => (W v).val) b c :=
   tsum_congr fun c => (d.globalWeight_multilinear b c).choose_spec W
 
 /-- The difference of the two adelic sums factors through the local moment maps. -/
 theorem lineBoundary_momentForm (S : Finset (Place F)) :
-    ∃ M : MultilinearMap ℂ (fun v : S => PowerClass n v.val → ℂ) ℂ, ∀ W : Weights S, Admissible W →
+    ∃ M : MultilinearMap (RingHom.id ℂ) (fun v : S => PowerClass n v.val → ℂ) ℂ, ∀ W : Weights S, Admissible W →
       (∑' c, d.globalWeight W false c) - (∑' c, d.globalWeight W true c) =
         M (fun v => d.classMoment v.val (W v)) := by
   let D := d.sumWeightForm S false - d.sumWeightForm S true

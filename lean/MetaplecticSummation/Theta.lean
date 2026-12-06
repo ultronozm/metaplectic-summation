@@ -1,8 +1,13 @@
-import MetaplecticSummation.ThetaSquare
-import MetaplecticSummation.TensorDescent
-import MetaplecticSummation.LocalGrowth
+module
+
+public import MetaplecticSummation.ThetaSquare
+public import MetaplecticSummation.TensorDescent
+public import MetaplecticSummation.LocalGrowth
 
 /-! The theta functional and its Fourier difference in Appendix B. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open Filter

@@ -1,9 +1,13 @@
-import MetaplecticSummation.LocalSymbols
-import MetaplecticSummation.LineMeasures
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
+
+public import MetaplecticSummation.LocalSymbols
+public import MetaplecticSummation.LineMeasures
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-! The Steinberg relation and normalization of the measures at infinite places. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson
@@ -32,7 +36,7 @@ private theorem arch_haarChar {K L : Type*} [NormedField K] [LocallyCompactSpace
   change μ ((a : K) • ball (0 : K) 1) = _
   rw [_root_.smul_ball a.ne_zero, smul_zero, mul_one, ← balls, ← balls,
     addHaar_ball_of_pos ν _ (norm_pos_iff.mpr a.ne_zero)]
-  simp [enorm]
+  simp [eNorm_eq_nnNorm]
 
 namespace Datum
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)

@@ -1,7 +1,12 @@
-import MetaplecticSummation.Marginals.ArchimedeanTest
-import MetaplecticSummation.ArchimedeanFourierSchwartz
+module
+
+public import MetaplecticSummation.Marginals.ArchimedeanTest
+public import MetaplecticSummation.ArchimedeanFourierSchwartz
 
 /-! Schwartz regularity of the normalized axis density in Appendix A. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain MeasureTheory CompactlySupported
@@ -93,7 +98,7 @@ def axisDensityLinear (x : Kˣ) : d.schwartz v →ₗ[ℂ] (K → ℂ) where
       simp only [d.axisDensity_unit]
       exact mul_left_comm _ _ _
 
-private def archBruhatSubmodule (w : InfinitePlace F) : Submodule ℂ (LocalField F (.inl w) → ℂ) where
+def archBruhatSubmodule (w : InfinitePlace F) : Submodule ℂ (LocalField F (.inl w) → ℂ) where
   carrier := {f | Bruhat (.inl w) f}
   zero_mem' := by
     dsimp only [Set.mem_setOf_eq,Bruhat]

@@ -1,7 +1,11 @@
-import MetaplecticSummation.Schwartz.Local
-import MetaplecticSummation.Marginals.Basic
-import MetaplecticSummation.ArchimedeanShears
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+module
+
+public import MetaplecticSummation.Schwartz.Local
+public import MetaplecticSummation.Marginals.Basic
+public import MetaplecticSummation.ArchimedeanShears
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -55,7 +59,7 @@ theorem eq_lowerShear {f g : Charts (LocalField F v)} (hg : Glues (d.symbol v) g
 
 /-- Lower shears preserve the Fourier transform on the horizontal axis.
 At nonzero line parameter the two symbol factors multiply to {z,tⁿ} = 1. -/
-private theorem horizontalLine_unit (Φ : d.schwartz v) (x t : (LocalField F v)ˣ) :
+theorem horizontalLine_unit (Φ : d.schwartz v) (x t : (LocalField F v)ˣ) :
     (radon n (d.symbol v) (modulus F v) (selfDual F d.character v) Φ.val t.val).1 x 0 =
       (∫ z, Φ.val.2 z (-(t^n)/x) ∂(selfDual F d.character v)) / (modulus F v x : ℂ) := by
   let dx := selfDual F d.character v
@@ -90,8 +94,7 @@ theorem integralTransform_upper_of_charts (u : LocalField F v) (Φ Ψ : d.schwar
     let dx := selfDual F d.character v
     letI : NullSingletonClass dx := d.selfDual_nullSingleton v
     simp only [integralTransform,transform]
-    congr 1
-    apply integral_congr_ae
+    refine congrArg (fun z => _ * z) (integral_congr_ae ?_)
     filter_upwards [dx.ae_ne 0] with t ht
     let T := Units.mk0 t ht
     change _ * d.axisLine v Ψ y T.val = _ * d.axisLine v Φ y T.val
@@ -102,7 +105,7 @@ theorem integralTransform_upper_of_charts (u : LocalField F v) (Φ Ψ : d.schwar
     letI : dx.IsAddHaarMeasure := (existsUnique_selfDual F d.character v).exists.choose_spec.1
     exact integral_add_right_eq_self (μ := dx) _ _
 
-private theorem transform_upper (L : d.schwartz v →ₗ[ℂ] d.schwartz v)
+theorem operators_transform_upper (L : d.schwartz v →ₗ[ℂ] d.schwartz v)
     (hL : ∀ f, (L f).val = d.integralTransform v f.val)
     (u : LocalField F v) {g : d.Operators v} (hg : d.IsUpper v u g) (Φ : d.schwartz v) :
     L (g Φ) = g (L Φ) := by
@@ -115,7 +118,7 @@ private theorem transform_upper (L : d.schwartz v →ₗ[ℂ] d.schwartz v)
 
 theorem fourier_upper (u : LocalField F v) {g : d.Operators v} (hg : d.IsUpper v u g) (Φ : d.schwartz v) :
     d.fourier v (g Φ) = g (d.fourier v Φ) :=
-  d.transform_upper v _ (d.fourier_apply v) u hg Φ
+  d.operators_transform_upper v _ (d.fourier_apply v) u hg Φ
 
 theorem integralTransform_lower_of_charts (u : LocalField F v) (Φ Ψ : d.schwartz v)
     (hy : ∀ x y, Ψ.val.2 x y = Φ.val.2 (x + u*y.val) y) :
@@ -129,8 +132,7 @@ theorem integralTransform_lower_of_charts (u : LocalField F v) (Φ Ψ : d.schwar
     let dx := selfDual F d.character v
     letI : NullSingletonClass dx := d.selfDual_nullSingleton v
     simp only [integralTransform,transform]
-    congr 1
-    apply integral_congr_ae
+    refine congrArg (fun z => _ * z) (integral_congr_ae ?_)
     filter_upwards [dx.ae_ne 0] with t ht
     let T := Units.mk0 t ht
     have e := d.horizontalLine_unit v Ψ x T
@@ -144,7 +146,7 @@ theorem integralTransform_lower_of_charts (u : LocalField F v) (Φ Ψ : d.schwar
     exact congrArg (fun z : ℂ => d.character.localValue F v t * (z / (modulus F v x : ℂ)))
       (integral_add_right_eq_self (μ := dx) (fun z => Φ.val.2 z Y) (u*Y.val))
 
-private theorem transform_lower (L : d.schwartz v →ₗ[ℂ] d.schwartz v)
+theorem operators_transform_lower (L : d.schwartz v →ₗ[ℂ] d.schwartz v)
     (hL : ∀ f, (L f).val = d.integralTransform v f.val)
     (u : LocalField F v) {g : d.Operators v} (hg : d.IsLower v u g) (Φ : d.schwartz v) :
     L (g Φ) = g (L Φ) := by
@@ -157,11 +159,11 @@ private theorem transform_lower (L : d.schwartz v →ₗ[ℂ] d.schwartz v)
 
 theorem fourier_lower (u : LocalField F v) {g : d.Operators v} (hg : d.IsLower v u g) (Φ : d.schwartz v) :
     d.fourier v (g Φ) = g (d.fourier v Φ) :=
-  d.transform_lower v _ (d.fourier_apply v) u hg Φ
+  d.operators_transform_lower v _ (d.fourier_apply v) u hg Φ
 
 /-- A shear preserving tests extends to the Schwartz space by covariance on
 the transformed generators. Its inverse is the shear with opposite parameter. -/
-private def shearEquiv
+def shearEquiv
     (S : LocalField F v → Charts (LocalField F v) →ₗ[ℂ] Charts (LocalField F v))
     (hD : ∀ u f, f ∈ d.testSet v → S u f ∈ d.testSet v)
     (hT : ∀ u f, f ∈ d.testSet v → S u (d.integralTransform v f) = d.integralTransform v (S u f))
@@ -251,8 +253,8 @@ theorem integralTransform_equivariant (L : d.schwartz v →ₗ[ℂ] d.schwartz v
   · rintro s (⟨z,hz⟩ | ⟨u,hu⟩ | ⟨u,hu⟩)
     · intro f
       rw [hz,hz,map_smul]
-    · exact d.transform_upper v L hL u hu
-    · exact d.transform_lower v L hL u hu
+    · exact d.operators_transform_upper v L hL u hu
+    · exact d.operators_transform_lower v L hL u hu
   · intro s t _ _ hs ht f
     exact (hs (t f)).trans (congrArg s (ht f))
   · intro s _ hs f

@@ -1,2 +1,6 @@
-import MetaplecticSummation.Marginals.FiniteTestInversion
-import MetaplecticSummation.MarginalRootFormula
+module
+
+public import MetaplecticSummation.Marginals.FiniteTestInversion
+public import MetaplecticSummation.MarginalRootFormula
+
+@[expose] public section

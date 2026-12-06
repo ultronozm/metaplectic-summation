@@ -1,14 +1,19 @@
-import MetaplecticSummation.TameDegreeCompatibility
-import MetaplecticSummation.ResidueCRT
+module
+
+public import MetaplecticSummation.TameDegreeCompatibility
+public import MetaplecticSummation.ResidueCRT
 
 /-! The sextic residue character in Corollary 10.39. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain
 open Classical
 variable {F : Type} [Field F] [NumberField F]
 
-private def includeRoot {m n : ℕ} (h : m ∣ n) : Mu F m →* Mu F n :=
+def includeRoot {m n : ℕ} (h : m ∣ n) : Mu F m →* Mu F n :=
   Subgroup.inclusion (rootsOfUnity_le_of_dvd h)
 
 private theorem embedding_quadratic (D : Datum F 6) (b : Datum F 2) (w : Mu F 2) :

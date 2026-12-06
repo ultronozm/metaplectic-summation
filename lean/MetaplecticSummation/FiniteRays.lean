@@ -1,6 +1,10 @@
-import MetaplecticSummation.FiniteRayFourier
+module
+
+public import MetaplecticSummation.FiniteRayFourier
 
 /-! The normalized ray extensions of §8 at a finite place. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

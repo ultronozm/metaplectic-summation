@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.LinearAlgebra.PiTensorProduct.Basic
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 
 /-! Chart formulas, ray limits and algebraic restricted tensor products. -/
+
+@[expose] public section
 
 namespace MetaplecticPoisson
 

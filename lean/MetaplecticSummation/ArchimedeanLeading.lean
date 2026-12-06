@@ -1,6 +1,11 @@
-import MetaplecticSummation.ArchimedeanRadon
+module
+
+public import MetaplecticSummation.ArchimedeanRadon
 
 /-! The archimedean normalized limits of §8 for test functions and their transforms. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open Filter NumberField

@@ -1,23 +1,28 @@
-import MetaplecticSummation.RationalEvaluation
-import MetaplecticSummation.LocalPowerClasses
-import MetaplecticSummation.Marginals.RootSum
-import MetaplecticSummation.Hilbert.ArchimedeanRadical
+module
+
+public import MetaplecticSummation.RationalEvaluation
+public import MetaplecticSummation.LocalPowerClasses
+public import MetaplecticSummation.Marginals.RootSum
+public import MetaplecticSummation.Hilbert.ArchimedeanRadical
 
 /-! The Hilbert pairing on the local and adelic power classes of Appendix B. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField Filter
 open Classical
 
-private abbrev Powers (n : ℕ) (G : Type*) [CommGroup G] := (powMonoidHom n : G →* G).range
+abbrev Powers (n : ℕ) (G : Type*) [CommGroup G] := (powMonoidHom n : G →* G).range
 
-private def descendPowers {G M : Type*} [CommGroup G] [CommGroup M] (n : ℕ)
+def descendPowers {G M : Type*} [CommGroup G] [CommGroup M] (n : ℕ)
     (f : G →* M) (h : ∀ x, f x ^ n = 1) : G ⧸ Powers n G →* M :=
   QuotientGroup.lift _ f (by
     rintro _ ⟨x,rfl⟩
     exact (f.map_pow x n).trans (h x))
 
-private def descendPairing {G M : Type*} [CommGroup G] [CommGroup M] (n : ℕ)
+def descendPairing {G M : Type*} [CommGroup G] [CommGroup M] (n : ℕ)
     (B : G →* G →* M) (h : ∀ a b, B a b ^ n = 1) :
     G ⧸ Powers n G →* G ⧸ Powers n G →* M := by
   let R : G →* G ⧸ Powers n G →* M := MonoidHom.mk'
@@ -32,7 +37,7 @@ private def descendPairing {G M : Type*} [CommGroup G] [CommGroup M] (n : ℕ)
   intro c
   induction c using QuotientGroup.induction_on with | _ c => exact h a c
 
-private def mapPowerClasses {G H : Type*} [CommGroup G] [CommGroup H] (n : ℕ) (f : G →* H) :
+def mapPowerClasses {G H : Type*} [CommGroup G] [CommGroup H] (n : ℕ) (f : G →* H) :
     G ⧸ Powers n G →* H ⧸ Powers n H :=
   QuotientGroup.map _ _ f (by rintro _ ⟨x,rfl⟩; exact ⟨f x,(f.map_pow x n).symm⟩)
 
@@ -48,9 +53,9 @@ def localClassPairing (v : Place F) : PowerClass n v →* PowerClass n v →* �
 @[simp] theorem localClassPairing_mk (v : Place F) (a b : (LocalField F v)ˣ) :
     d.localClassPairing v (QuotientGroup.mk a) (QuotientGroup.mk b) = d.unitPairing v a b := rfl
 
-private abbrev componentUnit (v : Place F) := Units.map (componentHom v).toMonoidHom
+abbrev componentUnit (v : Place F) := Units.map (componentHom v).toMonoidHom
 
-private theorem idelePairing_support (a b : (Adeles F)ˣ) :
+theorem idelePairing_support (a b : (Adeles F)ˣ) :
     Function.HasFiniteMulSupport (fun v => d.unitPairing v (componentUnit v a) (componentUnit v b)) := by
   apply eventually_cofinite.mp
   apply eventually_place_of_finite
@@ -107,7 +112,7 @@ def adelicClassAt (n : ℕ) (v : Place F) : AdelicPowerClass n F →* PowerClass
 private theorem component_ext {a b : Adeles F} (h : ∀ v, component a v = component b v) : a = b :=
   Prod.ext (funext fun w => h (.inl w)) (Subtype.ext (funext fun p => h (.inr p)))
 
-private def adeleOfUnits (a : ∀ v : Place F, (LocalField F v)ˣ)
+def adeleOfUnits (a : ∀ v : Place F, (LocalField F v)ˣ)
     (h : ∀ᶠ p in cofinite, ‖(a (.inr p)).val‖ = 1) : Adeles F :=
   (fun w => (a (.inl w)).val, ⟨fun p => (a (.inr p)).val, h.mono fun p hp =>
     (IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 F) F p).mpr

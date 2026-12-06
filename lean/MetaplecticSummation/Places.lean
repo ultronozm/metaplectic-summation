@@ -1,11 +1,16 @@
-import MetaplecticSummation.HaarNormalization
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import MetaplecticSummation.FiniteCompletionTopology
-import Mathlib.Analysis.Complex.Circle
-import Mathlib.Algebra.Group.AddChar
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import MetaplecticSummation.HaarNormalization
+public import Mathlib.NumberTheory.NumberField.AdeleRing
+public import MetaplecticSummation.FiniteCompletionTopology
+public import Mathlib.Analysis.Complex.Circle
+public import Mathlib.Algebra.Group.AddChar
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-! Number-field completions, adelic characters and uniqueness of the self-dual measure. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open NumberField IsDedekindDomain Filter MeasureTheory

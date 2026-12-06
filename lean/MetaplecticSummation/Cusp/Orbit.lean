@@ -1,7 +1,12 @@
-import MetaplecticSummation.Cusp.Quotient
-import MetaplecticSummation.Reduction.Vanishing
+module
+
+public import MetaplecticSummation.Cusp.Quotient
+public import MetaplecticSummation.Reduction.Vanishing
 
 /-! Unfolding the square of the theta difference in Proposition B.6. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Filter Set
@@ -14,10 +19,10 @@ local notation "X" => SLArithmeticQuotient F
 local notation "Y" => UnipotentArithmeticQuotient F
 local notation "ι" => rationalSLMap F
 
-private def orbitValue (Φ : d.Schwartz) (p : RationalPoint F) :=
+def orbitValue (Φ : d.Schwartz) (p : RationalPoint F) :=
   d.evaluation Φ p * conj (d.theta Φ)
 
-private theorem orbitValue_of_lift (Φ : d.Schwartz) {m : G} {g : ∀ v, d.cover v}
+theorem orbitValue_of_lift (Φ : d.Schwartz) {m : G} {g : ∀ v, d.cover v}
     (hg : d.IsRestrictedCover g) (pg : d.LiftsAdelicMatrix m g) (p : RationalPoint F) :
     d.orbitValue (d.liftedAction Φ m) p = d.orbitValue (d.coverAction g hg Φ) p := by
   obtain ⟨c,hc,e⟩ := d.coverAction_scalar_of_same_projection (d.exists_restricted_lift m).choose_spec.1 hg
@@ -26,7 +31,7 @@ private theorem orbitValue_of_lift (Φ : d.Schwartz) {m : G} {g : ∀ v, d.cover
   simp only [orbitValue,liftedAction,e Φ,map_smul,Pi.smul_apply,smul_eq_mul,map_mul]
   linear_combination (d.evaluation (d.coverAction g hg Φ) p * conj (d.theta (d.coverAction g hg Φ))) * h
 
-private theorem orbitValue_rational (Φ : d.Schwartz) (m : G) (γ : SL(2,F)) (p : RationalPoint F) :
+theorem orbitValue_rational (Φ : d.Schwartz) (m : G) (γ : SL(2,F)) (p : RationalPoint F) :
     d.orbitValue (d.liftedAction Φ (ι γ*m)) p =
       d.orbitValue (d.liftedAction Φ m) (rationalRowPerm γ p) := by
   obtain ⟨r,hr,pr,ev,th⟩ := d.exists_rational_lift γ
@@ -55,19 +60,19 @@ theorem thetaOrbitIntegrand_mk (Φ : d.Schwartz) {m : G} {g : ∀ v, d.cover v}
       d.evaluation (d.coverAction g hg Φ) (verticalPoint F) * conj (d.theta (d.coverAction g hg Φ)) :=
   d.orbitValue_of_lift Φ hg pg _
 
-private theorem orbitTerm (Φ : d.Schwartz) (m : G) (q : RationalCosets F) :
+theorem orbitTerm (Φ : d.Schwartz) (m : G) (q : RationalCosets F) :
     d.thetaOrbitIntegrand Φ (Quotient.mk _ (ι q.out*m)) =
       d.orbitValue (d.liftedAction Φ m) (rationalBottomRowEquiv q) := by
   change d.orbitValue _ _ = _
   rw [d.orbitValue_rational]
   exact congrArg (d.orbitValue _) (congrArg rationalBottomRowEquiv (Quotient.out_eq q))
 
-private theorem liftedAction_sub_fourier (Φ : d.Schwartz) (m : G) :
+theorem liftedAction_sub_fourier (Φ : d.Schwartz) (m : G) :
     d.liftedAction (Φ-d.adelicFourier Φ) m = d.liftedAction Φ m - d.adelicFourier (d.liftedAction Φ m) := by
   dsimp only [liftedAction]
   rw [map_sub,d.coverAction_fourier]
 
-private theorem theta_sub_fourier (Ψ : d.Schwartz) :
+theorem theta_sub_fourier (Ψ : d.Schwartz) :
     d.theta (Ψ-d.adelicFourier Ψ) = d.thetaDifference Ψ := map_sub ..
 
 /-- The rational orbit expansion of the unfolding integrand is exactly δ². -/
@@ -108,7 +113,7 @@ theorem arithmeticOrbitSum_enorm_le (Φ : d.Schwartz) (x : X) :
   rw [map_sub,Pi.sub_apply]
   exact norm_sub_le ..
 
-private theorem vertical_upper (u : Adeles F) (Φ : d.Schwartz) :
+theorem vertical_upper (u : Adeles F) (Φ : d.Schwartz) :
     d.evaluation (d.coverAction (d.upperLift u) (d.upperLift_restricted u) Φ) (verticalPoint F) =
       d.evaluation Φ (verticalPoint F) := by
   let ev := (LinearMap.proj (R := ℂ) (φ := fun _ : RationalPoint F => ℂ) (verticalPoint F)).comp d.evaluation

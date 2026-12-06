@@ -1,7 +1,11 @@
-import MetaplecticSummation.FiniteSchwartzLines
-import MetaplecticSummation.Marginals.Basic
+module
+
+public import MetaplecticSummation.FiniteSchwartzLines
+public import MetaplecticSummation.Marginals.Basic
 
 /-! Linearity of the two-chart transform where its integrals converge. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

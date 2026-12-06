@@ -1,7 +1,12 @@
-import MetaplecticSummation.ArchimedeanRadon
-import MetaplecticSummation.SchwartzSliceIntegral
+module
+
+public import MetaplecticSummation.ArchimedeanRadon
+public import MetaplecticSummation.SchwartzSliceIntegral
 
 /-! Schwartz estimates for integrals over affine lines in an open rapid chart. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open MeasureTheory Set Filter

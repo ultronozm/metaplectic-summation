@@ -1,8 +1,13 @@
-import MetaplecticSummation.Reduction.OrbitIntegral
-import MetaplecticSummation.FourierCoefficients.Periodization
+module
+
+public import MetaplecticSummation.Reduction.OrbitIntegral
+public import MetaplecticSummation.FourierCoefficients.Periodization
 
 /-! The adelic upper unipotent acts on the rational unipotent quotient. Its orbits
 are parametrized by the compact additive quotient of the adeles. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open MeasureTheory Set Topology NumberField
@@ -86,7 +91,7 @@ local notation "η" => Exists.choose (ExistsUnique.exists (Datum.exists_quotient
 local instance : MeasurableSpace T := borel _
 local instance : BorelSpace T := ⟨rfl⟩
 
-private theorem rationalUnipotents_le : H ≤ upperUnipotent A := by
+theorem rationalUnipotents_le : H ≤ upperUnipotent A := by
   rintro _ ⟨_, ⟨t, rfl⟩, rfl⟩
   exact ⟨Multiplicative.ofAdd (algebraMap F A t.toAdd), adelicUpper_diagonal F t.toAdd⟩
 
@@ -147,7 +152,7 @@ theorem range_unipotentFiber (x : G) :
     obtain ⟨u, hu⟩ := QuotientGroup.rightRel_apply.mp (Quotient.exact h.symm)
     exact ⟨p u.toAdd, congrArg ρ (eq_mul_inv_iff_mul_eq.mp hu)⟩
 
-private theorem fiber_mul (x : G) (v : A) (q : T) :
+theorem fiber_mul (x : G) (v : A) (q : T) :
     unipotentFiber F (adelicUpper F v * x) q = unipotentFiber F x (q + p v) := by
   induction q using Quotient.inductionOn with | _ u => _
   change ρ (adelicUpper F u * (adelicUpper F v * x)) = ρ (adelicUpper F (u+v) * x)

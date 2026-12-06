@@ -1,10 +1,14 @@
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import Mathlib.Topology.Algebra.Valued.LocallyCompact
-import Mathlib.RingTheory.Valuation.Discrete.Basic
-import Mathlib.NumberTheory.LocalField.Basic
+module
+
+public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+public import Mathlib.Topology.Algebra.Valued.LocallyCompact
+public import Mathlib.RingTheory.Valuation.Discrete.Basic
+public import Mathlib.NumberTheory.LocalField.Basic
 
 /-! The residue field and local compactness of a finite completion.
 The residue-field comparison follows GroundTheory.GlobalFields.LocalAtPlace. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.FinitePlace

@@ -1,9 +1,14 @@
-import MetaplecticSummation.SchwartzTensor
-import MetaplecticSummation.AdditivePoisson
-import MetaplecticSummation.FiniteAdelicTests
-import MetaplecticSummation.Marginals.Regularity
+module
+
+public import MetaplecticSummation.SchwartzTensor
+public import MetaplecticSummation.AdditivePoisson
+public import MetaplecticSummation.FiniteAdelicTests
+public import MetaplecticSummation.Marginals.Regularity
 
 /-! The mixed real and complex tensors used by both applications of additive Poisson in B.4. -/
+
+@[expose] public section
+
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace MetaplecticPoisson.Datum

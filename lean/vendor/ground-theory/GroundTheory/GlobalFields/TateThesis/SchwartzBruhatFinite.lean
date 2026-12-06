@@ -1,5 +1,9 @@
-import Mathlib
-import GroundTheory.GlobalFields.TateThesis.SchwartzBruhatDual
+module
+
+public import Mathlib
+public import GroundTheory.GlobalFields.TateThesis.SchwartzBruhatDual
+
+@[expose] public section
 
 namespace GroundTheory.Global
 
@@ -304,9 +308,9 @@ theorem finiteFourier_finiteAdelicChar_mul_indicator (a : 𝔸ᶠ[K])
       ((finiteAdeleMeasure K (idealFiniteAdeles J)).toReal : ℂ) *
         (idealFiniteAdeles (traceDualIdeal K J) : Set 𝔸ᶠ[K]).indicator 1 (a + z) := by
   rw [finiteFourier, ← integral_indicator_mul_finiteAdelicChar]
-  congr 1
-  funext y
-  have : y * (a + z) = a * y + y * z := by ring
+  refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
+  dsimp only
+  have : y * (a + z) = a * y + y * z := by rw [mul_add, mul_comm y a]
   rw [this, AddChar.map_add_eq_mul, Circle.coe_mul]
   ring
 

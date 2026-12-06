@@ -1,0 +1,695 @@
+diff --git a/Development/AutomorphicArithmetic/IntegralCasts/CapelliIdentities/ExistsValuationSubLeOne.lean b/Development/AutomorphicArithmetic/IntegralCasts/CapelliIdentities/ExistsValuationSubLeOne.lean
+index f5bb57c..b6a0ee9 100644
+--- a/Development/AutomorphicArithmetic/IntegralCasts/CapelliIdentities/ExistsValuationSubLeOne.lean
++++ b/Development/AutomorphicArithmetic/IntegralCasts/CapelliIdentities/ExistsValuationSubLeOne.lean
+@@ -1,4 +1,8 @@
+-import Mathlib
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ theorem UpperTheory.Reformulated.B.ExistsValuationSubLeOne.exists_valuation_sub_le_one.{u_1, u_2} :
+     ∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDedekindDomain R] {K : Type u_2} [inst_2 : Field K]
+diff --git a/Development/AutomorphicArithmetic/IntegralCasts/CapelliIdentities/InfiniteTraceAlgebraMap.lean b/Development/AutomorphicArithmetic/IntegralCasts/CapelliIdentities/InfiniteTraceAlgebraMap.lean
+index e167153..b109770 100644
+--- a/Development/AutomorphicArithmetic/IntegralCasts/CapelliIdentities/InfiniteTraceAlgebraMap.lean
++++ b/Development/AutomorphicArithmetic/IntegralCasts/CapelliIdentities/InfiniteTraceAlgebraMap.lean
+@@ -1,4 +1,8 @@
+-import Mathlib
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ theorem UpperTheory.Reformulated.B.Qh34.aux1.{u_1} :
+     ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K],
+diff --git a/GroundTheory/GlobalFields/Adele/Approximation.lean b/GroundTheory/GlobalFields/Adele/Approximation.lean
+index 2f3c764..88f62d2 100644
+--- a/GroundTheory/GlobalFields/Adele/Approximation.lean
++++ b/GroundTheory/GlobalFields/Adele/Approximation.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.ExistsValuationSubLeOne
++module
++
++public import Mathlib
++public import Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.ExistsValuationSubLeOne
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/Adele/Compact.lean b/GroundTheory/GlobalFields/Adele/Compact.lean
+index 73acef0..8c8e02d 100644
+--- a/GroundTheory/GlobalFields/Adele/Compact.lean
++++ b/GroundTheory/GlobalFields/Adele/Compact.lean
+@@ -1,7 +1,11 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.LocalAtPlace
+-import GroundTheory.GlobalFields.Adele.Approximation
+-import GroundTheory.GlobalFields.Adele.Discrete
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.LocalAtPlace
++public import GroundTheory.GlobalFields.Adele.Approximation
++public import GroundTheory.GlobalFields.Adele.Discrete
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/Adele/Discrete.lean b/GroundTheory/GlobalFields/Adele/Discrete.lean
+index cd239c4..3fcfbdc 100644
+--- a/GroundTheory/GlobalFields/Adele/Discrete.lean
++++ b/GroundTheory/GlobalFields/Adele/Discrete.lean
+@@ -1,6 +1,10 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.Adele.Approximation
+-import GroundTheory.GlobalFields.Adele.IntegersLattice
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.Adele.Approximation
++public import GroundTheory.GlobalFields.Adele.IntegersLattice
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/Adele/IdeleBasis.lean b/GroundTheory/GlobalFields/Adele/IdeleBasis.lean
+index b1e7b60..15d0e1b 100644
+--- a/GroundTheory/GlobalFields/Adele/IdeleBasis.lean
++++ b/GroundTheory/GlobalFields/Adele/IdeleBasis.lean
+@@ -1,7 +1,11 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.IdeleGroups.InfiniteProjInfiniteEmbeddingOfNe
+-import GroundTheory.GlobalFields.IdeleGroups.Restricted
+-import GroundTheory.GlobalFields.Adele.Topology
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.IdeleGroups.InfiniteProjInfiniteEmbeddingOfNe
++public import GroundTheory.GlobalFields.IdeleGroups.Restricted
++public import GroundTheory.GlobalFields.Adele.Topology
++
++@[expose] public section
+ 
+ open Filter Topology TopologicalSpace NumberField IsDedekindDomain
+ open scoped RestrictedProduct NumberField.AdeleRing
+diff --git a/GroundTheory/GlobalFields/Adele/IntegersLattice.lean b/GroundTheory/GlobalFields/Adele/IntegersLattice.lean
+index 9d9d62e..341fb15 100644
+--- a/GroundTheory/GlobalFields/Adele/IntegersLattice.lean
++++ b/GroundTheory/GlobalFields/Adele/IntegersLattice.lean
+@@ -1,4 +1,8 @@
+-import Mathlib
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+@@ -56,7 +60,7 @@ theorem eq_zero_of_forall_infinitePlace_lt_one (z : 𝓞 K) (h : ∀ w : Infinit
+ omit [NumberField K] in
+ theorem norm_algebraMap_apply (k : K) (w : InfinitePlace K) :
+     ‖algebraMap K K∞ k w‖ = w k := by
+-  simp [InfiniteAdeleRing.algebraMap_apply, WithAbs.norm_toAbs_eq]
++  simp [InfiniteAdeleRing.algebraMap_apply, AbsoluteValue.Completion.norm_coe]
+   rfl
+ 
+ noncomputable def integersInfinite : AddSubgroup K∞ :=
+diff --git a/GroundTheory/GlobalFields/Adele/Topology.lean b/GroundTheory/GlobalFields/Adele/Topology.lean
+index c30567d..b062cc1 100644
+--- a/GroundTheory/GlobalFields/Adele/Topology.lean
++++ b/GroundTheory/GlobalFields/Adele/Topology.lean
+@@ -1,8 +1,12 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.LocalAtPlace
+-import GroundTheory.GlobalFields.Adele.Approximation
+-import GroundTheory.GlobalFields.IdeleGroups.InfiniteProjInfiniteEmbeddingOfNe
+-import GroundTheory.GlobalFields.IdeleGroups.Restricted
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.LocalAtPlace
++public import GroundTheory.GlobalFields.Adele.Approximation
++public import GroundTheory.GlobalFields.IdeleGroups.InfiniteProjInfiniteEmbeddingOfNe
++public import GroundTheory.GlobalFields.IdeleGroups.Restricted
++
++@[expose] public section
+ 
+ open NumberField IsDedekindDomain Topology Filter
+ open scoped NumberField.AdeleRing RestrictedProduct
+diff --git a/GroundTheory/GlobalFields/IdeleGroups/ClassGroup.lean b/GroundTheory/GlobalFields/IdeleGroups/ClassGroup.lean
+index 671d684..68946b1 100644
+--- a/GroundTheory/GlobalFields/IdeleGroups/ClassGroup.lean
++++ b/GroundTheory/GlobalFields/IdeleGroups/ClassGroup.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.IdeleGroups.InfiniteProjInfiniteEmbeddingOfNe
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.IdeleGroups.InfiniteProjInfiniteEmbeddingOfNe
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/IdeleGroups/IdeleNorms.lean b/GroundTheory/GlobalFields/IdeleGroups/IdeleNorms.lean
+index db2552e..1b49f90 100644
+--- a/GroundTheory/GlobalFields/IdeleGroups/IdeleNorms.lean
++++ b/GroundTheory/GlobalFields/IdeleGroups/IdeleNorms.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.IdeleGroups.InfiniteProjInfiniteEmbeddingOfNe
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.IdeleGroups.InfiniteProjInfiniteEmbeddingOfNe
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+@@ -36,7 +40,8 @@ theorem norm_eq_one_of_mul_eq_one {v : HeightOneSpectrum (𝓞 K)} {a b : v.adic
+ 
+ theorem finite_mul_inv (x : IdeleGroup K) (v : HeightOneSpectrum (𝓞 K)) :
+     (x : 𝔸[K]).2 v * ((x⁻¹ : IdeleGroup K) : 𝔸[K]).2 v = 1 := by
+-  have h : ((x : 𝔸[K]) * ((x⁻¹ : IdeleGroup K) : 𝔸[K])).2 v = 1 := by simp
++  have h : ((x : 𝔸[K]) * ((x⁻¹ : IdeleGroup K) : 𝔸[K])).2 v = 1 := by
++    rw [Units.mul_inv]; rfl
+   rwa [adele_snd_mul_apply] at h
+ 
+ theorem infinite_mul_inv (x : IdeleGroup K) (w : InfinitePlace K) :
+@@ -89,7 +94,9 @@ def ideleModule : IdeleGroup K →* {r : ℝ // 0 < r} where
+   toFun x := ⟨infiniteModule x * finiteModule x, mul_pos (infiniteModule_pos x) (finiteModule_pos x)⟩
+   map_one' := by
+     ext
+-    simp [infiniteModule, finiteModule]
++    simp only [infiniteModule, finiteModule, Units.val_one, adele_fst_one_apply, norm_one, one_pow,
++      Finset.prod_const_one, one_mul, Positive.val_one]
++    exact finprod_eq_one_of_forall_eq_one fun v => by rw [adele_snd_one_apply, norm_one]
+   map_mul' x y := by
+     ext
+     simp only [Positive.val_mul, infiniteModule_mul, finiteModule_mul]
+@@ -116,12 +123,18 @@ theorem finiteModule_eq_one_of_mem {x : IdeleGroup K} (hx : x ∈ standardOpenSu
+ 
+ theorem continuous_finiteModule : Continuous (finiteModule (K := K)) := by
+   refine continuous_iff_continuousAt.2 fun x ↦ ?_
+-  have hU : (fun y ↦ x⁻¹ * y) ⁻¹' (standardOpenSubgroup K : Set (IdeleGroup K)) ∈ 𝓝 x :=
+-    ((isOpen_standardOpenSubgroup K).preimage (continuous_const.mul continuous_id)).mem_nhds
+-      (by simp [(standardOpenSubgroup K).one_mem])
++  have hU : (fun y ↦ x⁻¹ * y) ⁻¹' (standardOpenSubgroup K : Set (IdeleGroup K)) ∈ 𝓝 x := by
++    refine ((isOpen_standardOpenSubgroup K).preimage (continuous_const.mul continuous_id)).mem_nhds ?_
++    change x⁻¹ * x ∈ standardOpenSubgroup K
++    rw [inv_mul_cancel]
++    exact (standardOpenSubgroup K).one_mem
+   refine (continuousAt_const (y := finiteModule x)).congr ?_
+   filter_upwards [hU] with y hy
+-  rw [← mul_inv_cancel_left x y, finiteModule_mul, finiteModule_eq_one_of_mem hy, mul_one]
++  have hy' : x⁻¹ * y ∈ standardOpenSubgroup K := hy
++  calc finiteModule x = finiteModule x * finiteModule (x⁻¹ * y) := by
++        rw [finiteModule_eq_one_of_mem hy', mul_one]
++    _ = finiteModule (x * (x⁻¹ * y)) := (finiteModule_mul _ _).symm
++    _ = finiteModule y := by rw [mul_inv_cancel_left]
+ 
+ theorem continuous_ideleModule : Continuous (ideleModule K) :=
+   (continuous_infiniteModule.mul continuous_finiteModule).subtype_mk _
+@@ -181,7 +194,9 @@ theorem infiniteModule_diagonal (k : Kˣ) :
+     infiniteModule (diagonal K k) = ∏ w : InfinitePlace K, w (k : K) ^ w.mult := by
+   refine Finset.prod_congr rfl fun w _ ↦ ?_
+   congr 1
+-  exact InfinitePlace.Completion.norm_coe (K := K) (v := w) _
++  change ‖algebraMap K (InfiniteAdeleRing K) (k : K) w‖ = _
++  rw [InfiniteAdeleRing.algebraMap_apply, AbsoluteValue.Completion.norm_coe, WithAbs.ofAbs_toAbs]
++  rfl
+ 
+ theorem finiteModule_diagonal (k : Kˣ) :
+     finiteModule (diagonal K k) = ∏ᶠ w : FinitePlace K, w (k : K) := by
+diff --git a/GroundTheory/GlobalFields/IdeleGroups/InfiniteProjInfiniteEmbeddingOfNe.lean b/GroundTheory/GlobalFields/IdeleGroups/InfiniteProjInfiniteEmbeddingOfNe.lean
+index e4767ff..e31c92a 100644
+--- a/GroundTheory/GlobalFields/IdeleGroups/InfiniteProjInfiniteEmbeddingOfNe.lean
++++ b/GroundTheory/GlobalFields/IdeleGroups/InfiniteProjInfiniteEmbeddingOfNe.lean
+@@ -1,4 +1,8 @@
+-import Mathlib
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+@@ -250,8 +254,9 @@ theorem infiniteProj_infiniteEmbedding_of_ne {w u : InfinitePlace K} (h : u ≠
+ @[simp]
+ theorem coe_infiniteProj_diagonal (w : InfinitePlace K) (x : Kˣ) :
+     ((infiniteProj w (diagonal K x) : (w.Completion)ˣ) : w.Completion) =
+-      ((x : K) : w.Completion) :=
+-  rfl
++      ((x : K) : w.Completion) := by
++  change algebraMap K (InfiniteAdeleRing K) (x : K) w = _
++  exact InfiniteAdeleRing.algebraMap_apply (K := K) (x : K) w
+ 
+ end Infinite
+ 
+diff --git a/GroundTheory/GlobalFields/IdeleGroups/Restricted.lean b/GroundTheory/GlobalFields/IdeleGroups/Restricted.lean
+index 556cdd4..89a918e 100644
+--- a/GroundTheory/GlobalFields/IdeleGroups/Restricted.lean
++++ b/GroundTheory/GlobalFields/IdeleGroups/Restricted.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.IdeleGroups.InfiniteProjInfiniteEmbeddingOfNe
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.IdeleGroups.InfiniteProjInfiniteEmbeddingOfNe
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/LocalAtPlace.lean b/GroundTheory/GlobalFields/LocalAtPlace.lean
+index 4991d6e..1399a9b 100644
+--- a/GroundTheory/GlobalFields/LocalAtPlace.lean
++++ b/GroundTheory/GlobalFields/LocalAtPlace.lean
+@@ -1,4 +1,8 @@
+-import Mathlib
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum NumberField
+ 
+diff --git a/GroundTheory/GlobalFields/LocalFieldAtPlace.lean b/GroundTheory/GlobalFields/LocalFieldAtPlace.lean
+index dddd455..dde8170 100644
+--- a/GroundTheory/GlobalFields/LocalFieldAtPlace.lean
++++ b/GroundTheory/GlobalFields/LocalFieldAtPlace.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.LocalAtPlace
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.LocalAtPlace
++
++@[expose] public section
+ 
+ open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum NumberField WithZero
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/AdeleIdealMeasure.lean b/GroundTheory/GlobalFields/TateThesis/AdeleIdealMeasure.lean
+index 5110f83..1731bab 100644
+--- a/GroundTheory/GlobalFields/TateThesis/AdeleIdealMeasure.lean
++++ b/GroundTheory/GlobalFields/TateThesis/AdeleIdealMeasure.lean
+@@ -1,8 +1,12 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.TateThesis.AdeleMeasure
+-import GroundTheory.GlobalFields.TateThesis.FiniteAdeleScaling
+-import GroundTheory.GlobalFields.TateThesis.AdeleScaling
+-import GroundTheory.GlobalFields.LocalFieldAtPlace
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.TateThesis.AdeleMeasure
++public import GroundTheory.GlobalFields.TateThesis.FiniteAdeleScaling
++public import GroundTheory.GlobalFields.TateThesis.AdeleScaling
++public import GroundTheory.GlobalFields.LocalFieldAtPlace
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/AdeleMeasurable.lean b/GroundTheory/GlobalFields/TateThesis/AdeleMeasurable.lean
+index e8a5984..8547cde 100644
+--- a/GroundTheory/GlobalFields/TateThesis/AdeleMeasurable.lean
++++ b/GroundTheory/GlobalFields/TateThesis/AdeleMeasurable.lean
+@@ -1,4 +1,8 @@
+-import Mathlib
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/AdeleMeasure.lean b/GroundTheory/GlobalFields/TateThesis/AdeleMeasure.lean
+index 339c937..6728cb4 100644
+--- a/GroundTheory/GlobalFields/TateThesis/AdeleMeasure.lean
++++ b/GroundTheory/GlobalFields/TateThesis/AdeleMeasure.lean
+@@ -1,9 +1,13 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.Adele.Compact
+-import GroundTheory.GlobalFields.Adele.Discrete
+-import GroundTheory.GlobalFields.Adele.Topology
+-import GroundTheory.GlobalFields.TateThesis.TraceFourier
+-import GroundTheory.GlobalFields.TateThesis.AdeleMeasurable
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.Adele.Compact
++public import GroundTheory.GlobalFields.Adele.Discrete
++public import GroundTheory.GlobalFields.Adele.Topology
++public import GroundTheory.GlobalFields.TateThesis.TraceFourier
++public import GroundTheory.GlobalFields.TateThesis.AdeleMeasurable
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/AdelePoisson.lean b/GroundTheory/GlobalFields/TateThesis/AdelePoisson.lean
+index ca70343..acabdeb 100644
+--- a/GroundTheory/GlobalFields/TateThesis/AdelePoisson.lean
++++ b/GroundTheory/GlobalFields/TateThesis/AdelePoisson.lean
+@@ -1,7 +1,11 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.TateThesis.SchwartzBruhat
+-import GroundTheory.GlobalFields.TateThesis.TraceLatticePoisson
+-import GroundTheory.GlobalFields.IdeleGroups.ClassGroup
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.TateThesis.SchwartzBruhat
++public import GroundTheory.GlobalFields.TateThesis.TraceLatticePoisson
++public import GroundTheory.GlobalFields.IdeleGroups.ClassGroup
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/AdeleScaling.lean b/GroundTheory/GlobalFields/TateThesis/AdeleScaling.lean
+index eb6300b..bbacb48 100644
+--- a/GroundTheory/GlobalFields/TateThesis/AdeleScaling.lean
++++ b/GroundTheory/GlobalFields/TateThesis/AdeleScaling.lean
+@@ -1,7 +1,11 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.TateThesis.AdeleMeasure
+-import GroundTheory.GlobalFields.TateThesis.FiniteAdeleScaling
+-import GroundTheory.GlobalFields.IdeleGroups.IdeleNorms
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.TateThesis.AdeleMeasure
++public import GroundTheory.GlobalFields.TateThesis.FiniteAdeleScaling
++public import GroundTheory.GlobalFields.IdeleGroups.IdeleNorms
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/AdelicChar.lean b/GroundTheory/GlobalFields/TateThesis/AdelicChar.lean
+index c2fbfd5..338b1d5 100644
+--- a/GroundTheory/GlobalFields/TateThesis/AdelicChar.lean
++++ b/GroundTheory/GlobalFields/TateThesis/AdelicChar.lean
+@@ -1,6 +1,10 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.Adele.Approximation
+-import Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.InfiniteTraceAlgebraMap
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.Adele.Approximation
++public import Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.InfiniteTraceAlgebraMap
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/AdelicCharDual.lean b/GroundTheory/GlobalFields/TateThesis/AdelicCharDual.lean
+index 4c081bd..defe8a6 100644
+--- a/GroundTheory/GlobalFields/TateThesis/AdelicCharDual.lean
++++ b/GroundTheory/GlobalFields/TateThesis/AdelicCharDual.lean
+@@ -1,10 +1,14 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.TateThesis.AdelicCharLocal
+-import GroundTheory.GlobalFields.TateThesis.TracePairing
+-import GroundTheory.GlobalFields.TateThesis.ArchChars
+-import GroundTheory.GlobalFields.TateThesis.NoSmallSubgroups
+-import GroundTheory.GlobalFields.Adele.IdeleBasis
+-import GroundTheory.GlobalFields.Adele.Compact
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.TateThesis.AdelicCharLocal
++public import GroundTheory.GlobalFields.TateThesis.TracePairing
++public import GroundTheory.GlobalFields.TateThesis.ArchChars
++public import GroundTheory.GlobalFields.TateThesis.NoSmallSubgroups
++public import GroundTheory.GlobalFields.Adele.IdeleBasis
++public import GroundTheory.GlobalFields.Adele.Compact
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/AdelicCharLocal.lean b/GroundTheory/GlobalFields/TateThesis/AdelicCharLocal.lean
+index 0975982..d44e30e 100644
+--- a/GroundTheory/GlobalFields/TateThesis/AdelicCharLocal.lean
++++ b/GroundTheory/GlobalFields/TateThesis/AdelicCharLocal.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.TateThesis.AdelicChar
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.TateThesis.AdelicChar
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/ArchChars.lean b/GroundTheory/GlobalFields/TateThesis/ArchChars.lean
+index 0ee1935..0a7a563 100644
+--- a/GroundTheory/GlobalFields/TateThesis/ArchChars.lean
++++ b/GroundTheory/GlobalFields/TateThesis/ArchChars.lean
+@@ -1,4 +1,8 @@
+-import Mathlib
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/FiniteAdeleScaling.lean b/GroundTheory/GlobalFields/TateThesis/FiniteAdeleScaling.lean
+index 534af1d..99b0415 100644
+--- a/GroundTheory/GlobalFields/TateThesis/FiniteAdeleScaling.lean
++++ b/GroundTheory/GlobalFields/TateThesis/FiniteAdeleScaling.lean
+@@ -1,7 +1,11 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.TateThesis.AdeleMeasure
+-import GroundTheory.GlobalFields.LocalFieldAtPlace
+-import GroundTheory.GlobalFields.IdeleGroups.IdeleNorms
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.TateThesis.AdeleMeasure
++public import GroundTheory.GlobalFields.LocalFieldAtPlace
++public import GroundTheory.GlobalFields.IdeleGroups.IdeleNorms
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/LatticePoisson.lean b/GroundTheory/GlobalFields/TateThesis/LatticePoisson.lean
+index da32e08..6de76cc 100644
+--- a/GroundTheory/GlobalFields/TateThesis/LatticePoisson.lean
++++ b/GroundTheory/GlobalFields/TateThesis/LatticePoisson.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.TateThesis.LatticePoissonBasic
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.TateThesis.LatticePoissonBasic
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/LatticePoissonBasic.lean b/GroundTheory/GlobalFields/TateThesis/LatticePoissonBasic.lean
+index d4e27d3..2337917 100644
+--- a/GroundTheory/GlobalFields/TateThesis/LatticePoissonBasic.lean
++++ b/GroundTheory/GlobalFields/TateThesis/LatticePoissonBasic.lean
+@@ -1,4 +1,8 @@
+-import Mathlib
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/NoSmallSubgroups.lean b/GroundTheory/GlobalFields/TateThesis/NoSmallSubgroups.lean
+index 3604b47..ea76f0e 100644
+--- a/GroundTheory/GlobalFields/TateThesis/NoSmallSubgroups.lean
++++ b/GroundTheory/GlobalFields/TateThesis/NoSmallSubgroups.lean
+@@ -1,4 +1,8 @@
+-import Mathlib
++module
++
++public import Mathlib
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/SchwartzBruhat.lean b/GroundTheory/GlobalFields/TateThesis/SchwartzBruhat.lean
+index f589810..a38f1ee 100644
+--- a/GroundTheory/GlobalFields/TateThesis/SchwartzBruhat.lean
++++ b/GroundTheory/GlobalFields/TateThesis/SchwartzBruhat.lean
+@@ -1,6 +1,10 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.TateThesis.SchwartzBruhatFinite
+-import GroundTheory.GlobalFields.TateThesis.AdeleScaling
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.TateThesis.SchwartzBruhatFinite
++public import GroundTheory.GlobalFields.TateThesis.AdeleScaling
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/SchwartzBruhatDual.lean b/GroundTheory/GlobalFields/TateThesis/SchwartzBruhatDual.lean
+index 70d4986..ff3293f 100644
+--- a/GroundTheory/GlobalFields/TateThesis/SchwartzBruhatDual.lean
++++ b/GroundTheory/GlobalFields/TateThesis/SchwartzBruhatDual.lean
+@@ -1,7 +1,11 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.TateThesis.AdeleIdealMeasure
+-import GroundTheory.GlobalFields.TateThesis.AdelicCharDual
+-import GroundTheory.GlobalFields.TateThesis.TraceDualLattice
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.TateThesis.AdeleIdealMeasure
++public import GroundTheory.GlobalFields.TateThesis.AdelicCharDual
++public import GroundTheory.GlobalFields.TateThesis.TraceDualLattice
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/SchwartzBruhatFinite.lean b/GroundTheory/GlobalFields/TateThesis/SchwartzBruhatFinite.lean
+index 5e82c4f..4846d49 100644
+--- a/GroundTheory/GlobalFields/TateThesis/SchwartzBruhatFinite.lean
++++ b/GroundTheory/GlobalFields/TateThesis/SchwartzBruhatFinite.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.TateThesis.SchwartzBruhatDual
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.TateThesis.SchwartzBruhatDual
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+@@ -304,9 +308,9 @@ theorem finiteFourier_finiteAdelicChar_mul_indicator (a : 𝔸ᶠ[K])
+       ((finiteAdeleMeasure K (idealFiniteAdeles J)).toReal : ℂ) *
+         (idealFiniteAdeles (traceDualIdeal K J) : Set 𝔸ᶠ[K]).indicator 1 (a + z) := by
+   rw [finiteFourier, ← integral_indicator_mul_finiteAdelicChar]
+-  congr 1
+-  funext y
+-  have : y * (a + z) = a * y + y * z := by ring
++  refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
++  dsimp only
++  have : y * (a + z) = a * y + y * z := by rw [mul_add, mul_comm y a]
+   rw [this, AddChar.map_add_eq_mul, Circle.coe_mul]
+   ring
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/TraceDualLattice.lean b/GroundTheory/GlobalFields/TateThesis/TraceDualLattice.lean
+index 7f5ae01..3b588c7 100644
+--- a/GroundTheory/GlobalFields/TateThesis/TraceDualLattice.lean
++++ b/GroundTheory/GlobalFields/TateThesis/TraceDualLattice.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.TateThesis.TraceFourier
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.TateThesis.TraceFourier
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/TraceFourier.lean b/GroundTheory/GlobalFields/TateThesis/TraceFourier.lean
+index f88dc27..d4eb890 100644
+--- a/GroundTheory/GlobalFields/TateThesis/TraceFourier.lean
++++ b/GroundTheory/GlobalFields/TateThesis/TraceFourier.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.TateThesis.TracePairing
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.TateThesis.TracePairing
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/TraceLatticeEuclidean.lean b/GroundTheory/GlobalFields/TateThesis/TraceLatticeEuclidean.lean
+index cfc7919..bc2aafe 100644
+--- a/GroundTheory/GlobalFields/TateThesis/TraceLatticeEuclidean.lean
++++ b/GroundTheory/GlobalFields/TateThesis/TraceLatticeEuclidean.lean
+@@ -1,6 +1,10 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.TateThesis.TraceDualLattice
+-import GroundTheory.GlobalFields.TateThesis.LatticePoissonBasic
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.TateThesis.TraceDualLattice
++public import GroundTheory.GlobalFields.TateThesis.LatticePoissonBasic
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/TraceLatticePoisson.lean b/GroundTheory/GlobalFields/TateThesis/TraceLatticePoisson.lean
+index 83ca6cf..56c4788 100644
+--- a/GroundTheory/GlobalFields/TateThesis/TraceLatticePoisson.lean
++++ b/GroundTheory/GlobalFields/TateThesis/TraceLatticePoisson.lean
+@@ -1,6 +1,10 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.TateThesis.TraceLatticeEuclidean
+-import GroundTheory.GlobalFields.TateThesis.LatticePoisson
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.TateThesis.TraceLatticeEuclidean
++public import GroundTheory.GlobalFields.TateThesis.LatticePoisson
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 
+diff --git a/GroundTheory/GlobalFields/TateThesis/TracePairing.lean b/GroundTheory/GlobalFields/TateThesis/TracePairing.lean
+index ebf0af0..a5063a8 100644
+--- a/GroundTheory/GlobalFields/TateThesis/TracePairing.lean
++++ b/GroundTheory/GlobalFields/TateThesis/TracePairing.lean
+@@ -1,5 +1,9 @@
+-import Mathlib
+-import GroundTheory.GlobalFields.Adele.IntegersLattice
++module
++
++public import Mathlib
++public import GroundTheory.GlobalFields.Adele.IntegersLattice
++
++@[expose] public section
+ 
+ namespace GroundTheory.Global
+ 

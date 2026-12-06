@@ -1,12 +1,17 @@
-import MetaplecticSummation.Hilbert.GlobalRadical
+module
+
+public import MetaplecticSummation.Hilbert.GlobalRadical
 
 /-! Multiplicative Poisson summation on power classes (Lemma B.3). -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain Filter
 open Classical
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)
-private abbrev localize (v : Place F) (x : GlobalClass n F) :=
+abbrev localize (v : Place F) (x : GlobalClass n F) :=
   adelicClassAt n v (rationalClassMap n F x)
 
 private theorem localize_rep (v : Place F) (x : GlobalClass n F) :
@@ -15,13 +20,13 @@ private theorem localize_rep (v : Place F) (x : GlobalClass n F) :
     cases v <;> rfl
   exact (congrArg (localize v) (Quotient.out_eq x)).symm.trans (he x.out)
 
-private theorem supportPairing_skew (S : Finset (Place F)) (a b : (v : S) → PowerClass n v.val) :
+theorem supportPairing_skew (S : Finset (Place F)) (a b : (v : S) → PowerClass n v.val) :
     d.supportPairing S a b = (d.supportPairing S b a)⁻¹ := by
   change (∏ i : S, d.localClassPairing i.val (a i) (b i)) = (∏ i : S, d.localClassPairing i.val (b i) (a i))⁻¹
   rw [← Finset.prod_inv_distrib]
   exact Finset.prod_congr rfl fun i _ => d.localClassPairing_skew _ _ _
 
-private theorem finite_support_poisson (S : Finset (Place F))
+theorem finite_support_poisson (S : Finset (Place F))
     (β : (v : Place F) → PowerClass n v → ℂ) (H : Subgroup ((v : S) → PowerClass n v.val))
     (hself : H = ⨅ a : H, (d.supportPairing S a.val).ker) (hcard : Nat.card H = n^S.card) :
     (∑ᶠ a : H, ∏ i : S, β i.val (a.val i)) =
@@ -82,7 +87,7 @@ private theorem finite_support_poisson (S : Finset (Place F))
     _ = k * ((Nat.card H : ℂ) * ∑ c : H, f c.val) := by simp only [orth,count]
     _ = _ := by rw [← mul_assoc,norm,one_mul]
 
-private theorem adelic_sum_eq_sUnit_sum (S : Finset (Place F)) (β : (v : Place F) → PowerClass n v → ℂ)
+theorem adelic_sum_eq_sUnit_sum (S : Finset (Place F)) (β : (v : Place F) → PowerClass n v → ℂ)
     (hi : ∀ w : InfinitePlace F, Sum.inl w ∈ S)
     (ht : ∀ p : HeightOneSpectrum (𝓞 F), Sum.inr p ∉ S → p.asIdeal.absNorm.Coprime n)
     (hβ : ∀ p : HeightOneSpectrum (𝓞 F), Sum.inr p ∉ S → β (.inr p) = unitClassTest p n)
@@ -161,7 +166,7 @@ private theorem adelic_sum_eq_sUnit_sum (S : Finset (Place F)) (β : (v : Place 
     _ = ∑' c : H, Φ c := e.tsum_eq Φ
     _ = _ := by rw [tsum_fintype,finsum_eq_sum_of_fintype]
 
-private theorem powerClass_poisson_aux (β : (v : Place F) → PowerClass n v → ℂ)
+theorem powerClass_poisson_aux (β : (v : Place F) → PowerClass n v → ℂ)
     (hβ : ∀ᶠ p : HeightOneSpectrum (𝓞 F) in cofinite, β (.inr p) = unitClassTest p n) :
     Function.HasFiniteSupport (fun a : GlobalClass n F => ∏ᶠ v, β v (localize v a)) ∧
     Function.HasFiniteSupport (fun a : GlobalClass n F => ∏ᶠ v, d.powerClassTransform v (β v) (localize v a)) ∧

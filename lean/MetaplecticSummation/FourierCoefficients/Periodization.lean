@@ -1,8 +1,13 @@
-import MetaplecticSummation.FourierCoefficients.Integrands
-import GroundTheory.GlobalFields.TateThesis.AdeleMeasure
-import Mathlib.Topology.Covering.Quotient
+module
+
+public import MetaplecticSummation.FourierCoefficients.Integrands
+public import GroundTheory.GlobalFields.TateThesis.AdeleMeasure
+public import Mathlib.Topology.Covering.Quotient
 
 /-! Unfolding an additive periodization with the probability measure on the adelic quotient. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain MeasureTheory Set GroundTheory.Global
@@ -17,7 +22,7 @@ local notation "μ" => adeleMeasure F
 local notation "ν" => Exists.choose (ExistsUnique.exists (exists_quotient_measure (F := F)))
 local instance periodizationQuotientBorelMeasurable : MeasurableSpace X := borel _
 local instance periodizationQuotientBorel : BorelSpace X := ⟨rfl⟩
-private def principalEquiv : F ≃ Γ :=
+def principalEquiv : F ≃ Γ :=
   Equiv.ofBijective (fun a => ⟨algebraMap F A a,a,rfl⟩) ⟨
     fun _ _ h => (algebraMap F A).injective (congrArg Subtype.val h),
     fun ⟨_,a,ha⟩ => ⟨a,Subtype.ext ha⟩⟩
@@ -173,7 +178,7 @@ theorem lintegral_enorm_periodization_le {f : A → ℂ} (hf : Measurable f) :
       dsimp only
       rw [rationalPeriodization_mk]
       exact enorm_tsum_le_tsum_enorm
-    _ = _ := lintegral_rational_translates F hf.enorm
+    _ = _ := lintegral_rational_translates F (f := fun u => ‖f u‖ₑ) hf.enorm
 
 theorem integrable_rationalPeriodization {f : A → ℂ} (hf : Measurable f) (hi : Integrable f μ) :
     Integrable (rationalPeriodization F f) ν :=

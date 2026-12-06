@@ -1,6 +1,11 @@
-import MetaplecticSummation.Cusp.ThetaGrowth
+module
+
+public import MetaplecticSummation.Cusp.ThetaGrowth
 
 /-! Restricted lifts of adelic matrices and the scalar relating two lifts. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField Filter Set
@@ -50,7 +55,6 @@ theorem exists_integral_lift (p : Prime F) (m : SL(2,LocalField F (.inr p)))
       rw [diagonalSL_matrix,form,form]
       ext i j
       fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply,Fin.sum_univ_two]
-      exact (neg_neg _).symm
     exact e ▸ H.mul_mem (weyl a ha) hw
   · cases b with
     | false => exact (show iwasawaChart false r = L r from Subtype.ext (lowerTransvection_matrix r).symm) ▸ low r hr
@@ -133,7 +137,9 @@ theorem coverAction_scalar_of_same_projection {m : AdelicSL F} {g h : ∀ v, d.c
   apply MultilinearMap.ext
   intro f
   change PiTensorProduct.map G (PiTensorProduct.tprod ℂ f) = (∏ v ∈ s, c v) • PiTensorProduct.map H (PiTensorProduct.tprod ℂ f)
-  rw [PiTensorProduct.map_tprod,PiTensorProduct.map_tprod,← (PiTensorProduct.tprod ℂ).map_piecewise_smul c _ s]
+  rw [PiTensorProduct.map_tprod,PiTensorProduct.map_tprod,
+    show (∏ v ∈ s, c v) = ∏ v ∈ s, (RingHom.id ℂ) (c v) from rfl,
+    ← (PiTensorProduct.tprod ℂ).map_piecewise_smul c _ s]
   apply congrArg (PiTensorProduct.tprod ℂ)
   funext v
   by_cases hv : v ∈ s

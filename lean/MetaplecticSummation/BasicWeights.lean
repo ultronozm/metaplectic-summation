@@ -1,7 +1,11 @@
-import MetaplecticSummation.Gauss.Setup
-import MetaplecticSummation.BasicConductor
+module
+
+public import MetaplecticSummation.Gauss.Setup
+public import MetaplecticSummation.BasicConductor
 
 /-! The unit and nonintegral shells in the local factors of the global Gauss sum. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

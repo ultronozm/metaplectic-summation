@@ -1,9 +1,14 @@
-import MetaplecticSummation.ArchimedeanLeading
-import MetaplecticSummation.FourierDifferences
-import MetaplecticSummation.ArchimedeanSlice
-import MetaplecticSummation.RapidCharts
+module
+
+public import MetaplecticSummation.ArchimedeanLeading
+public import MetaplecticSummation.FourierDifferences
+public import MetaplecticSummation.ArchimedeanSlice
+public import MetaplecticSummation.RapidCharts
 
 /-! The Fourier transform of a bounded family of archimedean Radon slices in §4. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open NumberField MeasureTheory Set

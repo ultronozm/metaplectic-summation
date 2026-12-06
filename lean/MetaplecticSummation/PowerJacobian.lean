@@ -1,8 +1,12 @@
-import MetaplecticSummation.PowerSubgroup
-import Mathlib.Analysis.Normed.Group.Ultra
-import Mathlib.Algebra.Ring.GeomSum
+module
+
+public import MetaplecticSummation.PowerSubgroup
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.Algebra.Ring.GeomSum
 
 /-! The local Jacobian of the power map in the non-archimedean root-sum formula. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

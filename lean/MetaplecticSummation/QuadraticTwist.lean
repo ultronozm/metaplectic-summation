@@ -1,8 +1,13 @@
-import MetaplecticSummation.TwistedSummation
-import MetaplecticSummation.ResidueReciprocity
-import MetaplecticSummation.TamePowers
+module
+
+public import MetaplecticSummation.TwistedSummation
+public import MetaplecticSummation.ResidueReciprocity
+public import MetaplecticSummation.TamePowers
 
 /-! The primitive unit characters used in Corollary 10.39 at the primes of a squarefree modulus. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField
@@ -11,13 +16,13 @@ open Classical
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)
 
 /-- Restriction of the Hilbert character of t to the local integer units. -/
-private theorem twist_pow (b : Datum F 2) (odd : Odd n) (p : Prime F) (t : (p.adicCompletion F)ˣ) :
+theorem twist_pow (b : Datum F 2) (odd : Odd n) (p : Prime F) (t : (p.adicCompletion F)ˣ) :
     (b.hilbertUnitChar p t * (d.hilbertUnitChar p t)^2)^n = b.hilbertUnitChar p t := by
   rw [mul_pow,pow_right_comm,hilbertUnitChar_pow,one_pow,mul_one]
   obtain ⟨k,hk⟩ := odd
   rw [hk,pow_succ,pow_mul,b.hilbertUnitChar_pow,one_pow,one_mul]
 
-private theorem quadratic_level_one (b : Datum F 2) (p : Prime F) (hp : Odd p.asIdeal.absNorm)
+theorem quadratic_level_one (b : Datum F 2) (p : Prime F) (hp : Odd p.asIdeal.absNorm)
     (t : (p.adicCompletion F)ˣ) (ht : ‖t.val‖ = (p.asIdeal.absNorm : ℝ)⁻¹) :
     IsLeast {k | trivialAtLevel (b.hilbertUnitChar p t) k} 1 := by
   have hq : 1 < (p.asIdeal.absNorm : ℝ) := by exact_mod_cast NumberField.HeightOneSpectrum.one_lt_absNorm p

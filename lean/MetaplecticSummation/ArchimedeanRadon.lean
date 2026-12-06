@@ -1,7 +1,12 @@
-import MetaplecticSummation.FiniteLeading
-import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
+module
+
+public import MetaplecticSummation.FiniteLeading
+public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 
 /-! Decay and absolute convergence of the archimedean Radon slices in §4. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open MeasureTheory Set Filter NumberField
@@ -72,7 +77,7 @@ variable {K : Type} [NormedField K] [MeasurableSpace K] [BorelSpace K]
 variable {f : Kˣ → K → ℂ} {phase : Kˣ → Kˣ → ℂ} {p : K → K}
 
 /-- Use the coordinate x on the line whose other coordinate is (xb + p(t))/a. -/
-private def sliceKernel (f : Kˣ → K → ℂ) (phase : Kˣ → Kˣ → ℂ)
+def sliceKernel (f : Kˣ → K → ℂ) (phase : Kˣ → Kˣ → ℂ)
     (p : K → K) (q : Kˣ × K) (t x : K) : ℂ :=
   if hx : x ≠ 0 then f (Units.mk0 x hx) ((x*q.2+p t)/q.1.val) * phase (Units.mk0 x hx) q.1 else 0
 
@@ -284,7 +289,6 @@ theorem arch_integrable_inv_cube (w : InfinitePlace F) :
   · exact pull (InfinitePlace.Completion.ringEquivRealOfIsReal hw) (InfinitePlace.Completion.isometry_extensionEmbeddingOfIsReal hw) (by norm_num)
   · exact pull (InfinitePlace.Completion.ringEquivComplexOfIsComplex (InfinitePlace.not_isReal_iff_isComplex.mp hw)) (InfinitePlace.Completion.isometry_extensionEmbedding w) (by norm_num)
 
-set_option maxHeartbeats 800000 in
 /-- Radon integration of continuous, rapidly decreasing charts. The two inner integrals converge
 absolutely, and the Radon slices are jointly continuous and rapidly decreasing
 in the line parameter, uniformly on compact sets of output vectors. -/
@@ -329,7 +333,6 @@ theorem radon_of_rapid_charts (v : Place F) {f : Charts (LocalField F v)}
       simpa only [R,radon,sliceKernel,mul_comm _ (Prod.snd _),← mul_assoc] using! Y
     exact hY.comp (Prod.swap : K × Kˣ → Kˣ × K) continuous_swap
 
-set_option maxHeartbeats 800000 in
 /-- Lemma 4.2(i) on archimedean test sections. The two inner integrals converge
 absolutely, and the Radon slices are jointly continuous and rapidly decreasing
 in the line parameter, uniformly on compact sets of output vectors. -/

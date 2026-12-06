@@ -1,6 +1,10 @@
-import MetaplecticSummation.FiniteGerms
+module
+
+public import MetaplecticSummation.FiniteGerms
 
 /-! Absolute convergence on nonzero determinant fibers for finite-place Schwartz sections. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson
@@ -21,7 +25,7 @@ variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F 
 /-- On a line of nonzero determinant a Schwartz section agrees with a test section.
 Cutting off in the determinant variable keeps the full fiber and removes a
 neighborhood of the origin. -/
-private theorem finite_test_on_line (p : HeightOneSpectrum (𝓞 F)) (Φ : d.schwartz (.inr p))
+theorem finite_test_on_line (p : HeightOneSpectrum (𝓞 F)) (Φ : d.schwartz (.inr p))
     (a b z : LocalField F (.inr p)) (hz : z ≠ 0) :
     let v : Place F := .inr p
     ∃ f ∈ d.testSet v,

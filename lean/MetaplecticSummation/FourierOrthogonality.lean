@@ -1,6 +1,10 @@
-import MetaplecticSummation.Places
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.Tactic.LinearCombination
+module
+
+public import MetaplecticSummation.Places
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

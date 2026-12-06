@@ -1,6 +1,10 @@
-import MetaplecticSummation.RationalEvaluation
+module
+
+public import MetaplecticSummation.RationalEvaluation
 
 /-! Counting rational points in adelic boxes for the theta estimate in Lemma B.1. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -75,7 +79,7 @@ theorem one_le_box_volume (r : Place F → ℝ) (hr : ∀ᶠ v in cofinite, r v 
   rw [← diagonal_modulus_product hx]
   exact finprod_mono_real (modulus_eventually_one hx) hr (fun _ => modulus_nonneg _ _) hbox
 
-private def archFactor : Place F → ℝ
+def archFactor : Place F → ℝ
   | .inl w => 2^w.mult
   | .inr _ => 1
 

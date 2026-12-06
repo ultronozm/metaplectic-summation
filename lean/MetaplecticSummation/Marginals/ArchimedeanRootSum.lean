@@ -1,11 +1,15 @@
-import MetaplecticSummation.ArchimedeanDifference
-import MetaplecticSummation.Marginals.ArchimedeanDifferenceBounds
-import MetaplecticSummation.Marginals.FrequencyTest
+module
+
+public import MetaplecticSummation.ArchimedeanDifference
+public import MetaplecticSummation.Marginals.ArchimedeanDifferenceBounds
+public import MetaplecticSummation.Marginals.FrequencyTest
 
 /-! The tested root-sum form of Lemma A.2 at real and complex places. A horizontal
 slice of a test section's Y-chart is Schwartz, the subtracted integrand is jointly
 integrable by the transverse bound of order one, and the single-root identity
 evaluates the inner frequency integral. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

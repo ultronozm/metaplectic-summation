@@ -1,8 +1,12 @@
-import MetaplecticSummation.LineIntegral
-import MetaplecticSummation.Marginals.Basic
-import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+module
+
+public import MetaplecticSummation.LineIntegral
+public import MetaplecticSummation.Marginals.Basic
+public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 
 /-! The measure dx/|x| on the units of a completion. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -19,7 +23,7 @@ instance (priority := 100) unitsBorel (K : Type*) [NormedField K] [MeasurableSpa
   exact (borel_comap (f := (Units.val : Kˣ → K))).symm.trans
     (congrArg (@borel Kˣ) Units.isEmbedding_val₀.isInducing.eq_induced.symm)
 
-private theorem unitsOpenEmbedding (K : Type*) [NormedField K] :
+theorem unitsOpenEmbedding (K : Type*) [NormedField K] :
     Topology.IsOpenEmbedding (Units.val : Kˣ → K) := by
   refine ⟨Units.isEmbedding_val₀, ?_⟩
   have h : range (Units.val : Kˣ → K) = {0}ᶜ := by
@@ -28,7 +32,7 @@ private theorem unitsOpenEmbedding (K : Type*) [NormedField K] :
   rw [h]
   exact isClosed_singleton.isOpen_compl
 
-private theorem continuous_invModulus (v : Place F) :
+theorem continuous_invModulus (v : Place F) :
     Continuous (fun u : (LocalField F v)ˣ => (modulus F v u.val)⁻¹) := by
   apply Continuous.inv₀ _ (modulus_ne_zero v)
   cases v <;> simp only [modulus] <;> fun_prop
@@ -39,7 +43,7 @@ def lineMeasure (v : Place F) : Measure (LocalField F v)ˣ :=
     (fun u => ENNReal.ofReal (modulus F v u.val)⁻¹)
 
 omit [NeZero n] in
-private theorem map_units_comap (v : Place F) :
+theorem map_units_comap (v : Place F) :
     ((selfDual F d.character v).comap (Units.val : (LocalField F v)ˣ → _)).map Units.val =
       selfDual F d.character v := by
   let dx := selfDual F d.character v

@@ -1,5 +1,9 @@
-import Mathlib
-import GroundTheory.GlobalFields.IdeleGroups.InfiniteProjInfiniteEmbeddingOfNe
+module
+
+public import Mathlib
+public import GroundTheory.GlobalFields.IdeleGroups.InfiniteProjInfiniteEmbeddingOfNe
+
+@[expose] public section
 
 namespace GroundTheory.Global
 
@@ -36,7 +40,8 @@ theorem norm_eq_one_of_mul_eq_one {v : HeightOneSpectrum (𝓞 K)} {a b : v.adic
 
 theorem finite_mul_inv (x : IdeleGroup K) (v : HeightOneSpectrum (𝓞 K)) :
     (x : 𝔸[K]).2 v * ((x⁻¹ : IdeleGroup K) : 𝔸[K]).2 v = 1 := by
-  have h : ((x : 𝔸[K]) * ((x⁻¹ : IdeleGroup K) : 𝔸[K])).2 v = 1 := by simp
+  have h : ((x : 𝔸[K]) * ((x⁻¹ : IdeleGroup K) : 𝔸[K])).2 v = 1 := by
+    rw [Units.mul_inv]; rfl
   rwa [adele_snd_mul_apply] at h
 
 theorem infinite_mul_inv (x : IdeleGroup K) (w : InfinitePlace K) :
@@ -89,7 +94,9 @@ def ideleModule : IdeleGroup K →* {r : ℝ // 0 < r} where
   toFun x := ⟨infiniteModule x * finiteModule x, mul_pos (infiniteModule_pos x) (finiteModule_pos x)⟩
   map_one' := by
     ext
-    simp [infiniteModule, finiteModule]
+    simp only [infiniteModule, finiteModule, Units.val_one, adele_fst_one_apply, norm_one, one_pow,
+      Finset.prod_const_one, one_mul, Positive.val_one]
+    exact finprod_eq_one_of_forall_eq_one fun v => by rw [adele_snd_one_apply, norm_one]
   map_mul' x y := by
     ext
     simp only [Positive.val_mul, infiniteModule_mul, finiteModule_mul]
@@ -116,12 +123,18 @@ theorem finiteModule_eq_one_of_mem {x : IdeleGroup K} (hx : x ∈ standardOpenSu
 
 theorem continuous_finiteModule : Continuous (finiteModule (K := K)) := by
   refine continuous_iff_continuousAt.2 fun x ↦ ?_
-  have hU : (fun y ↦ x⁻¹ * y) ⁻¹' (standardOpenSubgroup K : Set (IdeleGroup K)) ∈ 𝓝 x :=
-    ((isOpen_standardOpenSubgroup K).preimage (continuous_const.mul continuous_id)).mem_nhds
-      (by simp [(standardOpenSubgroup K).one_mem])
+  have hU : (fun y ↦ x⁻¹ * y) ⁻¹' (standardOpenSubgroup K : Set (IdeleGroup K)) ∈ 𝓝 x := by
+    refine ((isOpen_standardOpenSubgroup K).preimage (continuous_const.mul continuous_id)).mem_nhds ?_
+    change x⁻¹ * x ∈ standardOpenSubgroup K
+    rw [inv_mul_cancel]
+    exact (standardOpenSubgroup K).one_mem
   refine (continuousAt_const (y := finiteModule x)).congr ?_
   filter_upwards [hU] with y hy
-  rw [← mul_inv_cancel_left x y, finiteModule_mul, finiteModule_eq_one_of_mem hy, mul_one]
+  have hy' : x⁻¹ * y ∈ standardOpenSubgroup K := hy
+  calc finiteModule x = finiteModule x * finiteModule (x⁻¹ * y) := by
+        rw [finiteModule_eq_one_of_mem hy', mul_one]
+    _ = finiteModule (x * (x⁻¹ * y)) := (finiteModule_mul _ _).symm
+    _ = finiteModule y := by rw [mul_inv_cancel_left]
 
 theorem continuous_ideleModule : Continuous (ideleModule K) :=
   (continuous_infiniteModule.mul continuous_finiteModule).subtype_mk _
@@ -181,7 +194,9 @@ theorem infiniteModule_diagonal (k : Kˣ) :
     infiniteModule (diagonal K k) = ∏ w : InfinitePlace K, w (k : K) ^ w.mult := by
   refine Finset.prod_congr rfl fun w _ ↦ ?_
   congr 1
-  exact InfinitePlace.Completion.norm_coe (K := K) (v := w) _
+  change ‖algebraMap K (InfiniteAdeleRing K) (k : K) w‖ = _
+  rw [InfiniteAdeleRing.algebraMap_apply, AbsoluteValue.Completion.norm_coe, WithAbs.ofAbs_toAbs]
+  rfl
 
 theorem finiteModule_diagonal (k : Kˣ) :
     finiteModule (diagonal K k) = ∏ᶠ w : FinitePlace K, w (k : K) := by

@@ -1,6 +1,11 @@
-import MetaplecticSummation.Cover.Operators
+module
+
+public import MetaplecticSummation.Cover.Operators
 
 /-! Homogeneity and equivariance of the leading term in §8. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open Filter NumberField MeasureTheory
@@ -15,7 +20,7 @@ private theorem place_units_neBot (v : Place F) :
     letI := FinitePlace.nontriviallyNormedCompletion p
     exact units_neBot_at_zero (L := p.adicCompletion F)
 
-private theorem continuous_arch_radonLeading (w : InfinitePlace F) {g : Charts w.Completion} (hg : g ∈ d.testSet (.inl w)) :
+theorem continuous_arch_radonLeading (w : InfinitePlace F) {g : Charts w.Completion} (hg : g ∈ d.testSet (.inl w)) :
     Continuous (Function.uncurry (d.radonLeading (.inl w) g).1) ∧
       Continuous (Function.uncurry (d.radonLeading (.inl w) g).2) := by
   let v : Place F := .inl w

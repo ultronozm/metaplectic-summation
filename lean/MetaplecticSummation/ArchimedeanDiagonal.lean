@@ -1,6 +1,11 @@
-import MetaplecticSummation.DiagonalTransform
+module
+
+public import MetaplecticSummation.DiagonalTransform
 
 /-! The diagonal lifts preserve archimedean test sections. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField Set Filter
@@ -11,7 +16,7 @@ variable (w : InfinitePlace F)
 local notation "v" => (Sum.inl w : Place F)
 local notation "K" => LocalField F v
 
-private theorem archTest_torusCharts {L : Type} [NormedField L] [NormedAlgebra ℝ L]
+theorem archTest_torusCharts {L : Type} [NormedField L] [NormedAlgebra ℝ L]
     (e : K ≃+* L) (he : Continuous e.symm) (a : Kˣ) {f : Charts K} (hf : archTest e f) :
     archTest e (d.torusCharts v a f) := by
   letI := archNontriviallyNormedCompletion w

@@ -1,7 +1,11 @@
-import MetaplecticSummation.BasicFixed
-import MetaplecticSummation.TransformScaling
+module
+
+public import MetaplecticSummation.BasicFixed
+public import MetaplecticSummation.TransformScaling
 
 /-! The transform of the basic vector for an arbitrary finite conductor (Corollary 6.5). -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -27,7 +31,7 @@ private theorem rational_same_norm (b : Kˣ) : ∃ a : Fˣ, ‖(atPlace v a).val
     exact hβ.ne' he.symm
   exact ⟨Units.mk0 a ha₀,he⟩
 
-private theorem basic_power_dilate_eq (a b : Kˣ) (hb : ‖a.val‖ = ‖b.val‖) :
+theorem basic_power_dilate_eq (a b : Kˣ) (hb : ‖a.val‖ = ‖b.val‖) :
     dilateCharts (a^n) (d.basicCharts p) = dilateCharts (b^n) (d.basicCharts p) := by
   let f := d.basicCharts p
   have hx (x : Kˣ) (y : K) : f.1 (a^n*x) (a.val^n*y) = f.1 (b^n*x) (b.val^n*y) := by
@@ -52,7 +56,7 @@ private theorem basic_power_dilate_eq (a b : Kˣ) (hb : ‖a.val‖ = ‖b.val�
     exact (swap _ _).trans ((hx y x).trans (swap _ _).symm)
 
 omit [NeZero n] in
-private theorem scaled_unramified_of_conductor (b : Kˣ)
+theorem scaled_unramified_of_conductor (b : Kˣ)
     (conductor : ∀ x : K, (∀ y : K, ‖y‖ ≤ 1 → d.character.localValue F v (x*y) = 1) ↔ ‖x*b.val‖ ≤ 1)
     (a : Fˣ) (ha : ‖(atPlace v a).val‖ = ‖b.val‖) : (d.scaled a⁻¹).UnramifiedAt v := by
   let A := atPlace v a

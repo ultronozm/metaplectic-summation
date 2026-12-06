@@ -1,8 +1,12 @@
-import MetaplecticSummation.Core
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
+module
+
+public import MetaplecticSummation.Core
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
 
 /-! The Hilbert-symbol calculation on a line in §4.1. -/
+
+@[expose] public section
 
 namespace MetaplecticPoisson
 

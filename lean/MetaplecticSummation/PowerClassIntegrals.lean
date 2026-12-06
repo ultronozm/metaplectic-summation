@@ -1,10 +1,15 @@
-import MetaplecticSummation.PowerClassFourier
-import MetaplecticSummation.LineMoments
-import MetaplecticSummation.PowerHaar
-import MetaplecticSummation.BasicMarginals
-import MetaplecticSummation.TamePowerClassFourier
+module
+
+public import MetaplecticSummation.PowerClassFourier
+public import MetaplecticSummation.LineMoments
+public import MetaplecticSummation.PowerHaar
+public import MetaplecticSummation.BasicMarginals
+public import MetaplecticSummation.TamePowerClassFourier
 
 /-! Class integrals of the axis values in the proof of Proposition B.4. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Set Filter
@@ -14,7 +19,7 @@ local notation "K" => LocalField F v
 local notation "G" => PowerClass n v
 local notation "dx" => selfDual F d.character v
 
-private def classFiber (c : G) : Set K := Units.val '' {u : Kˣ | QuotientGroup.mk u = c}
+def classFiber (c : G) : Set K := Units.val '' {u : Kˣ | QuotientGroup.mk u = c}
 
 private theorem classFiber_measurable (c : G) : MeasurableSet (classFiber v c) := by
   have he : Topology.IsOpenEmbedding (Units.val : Kˣ → K) :=

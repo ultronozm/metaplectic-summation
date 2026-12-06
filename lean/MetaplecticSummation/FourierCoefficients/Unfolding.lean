@@ -1,6 +1,10 @@
-import MetaplecticSummation.FourierCoefficients.SliceBounds
+module
+
+public import MetaplecticSummation.FourierCoefficients.SliceBounds
 
 /-! Integration over the rational upper-unipotent orbits in Appendix B. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -30,7 +34,7 @@ theorem continuous_quotientFrequency (a : F) : Continuous (d.quotientFrequency a
   apply Continuous.quotient_lift
   exact continuous_subtype_val.comp (d.character.continuous_toChar.comp (continuous_const.mul continuous_id).neg)
 
-private theorem quotientFrequency_add (a : F) (q r : X) :
+theorem quotientFrequency_add (a : F) (q r : X) :
     d.quotientFrequency a (q+r) = d.quotientFrequency a q * d.quotientFrequency a r := by
   induction q using Quotient.inductionOn with | _ u => _
   induction r using Quotient.inductionOn with | _ v => _

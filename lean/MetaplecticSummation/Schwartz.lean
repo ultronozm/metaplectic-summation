@@ -1,4 +1,8 @@
-import MetaplecticSummation.ArchimedeanLeading
+module
+
+public import MetaplecticSummation.ArchimedeanLeading
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

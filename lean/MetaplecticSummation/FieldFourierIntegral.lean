@@ -1,7 +1,12 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.Complex.Basic
 
 /-! Bilinear pairing for the ordinary Fourier integral over a normed field. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open MeasureTheory

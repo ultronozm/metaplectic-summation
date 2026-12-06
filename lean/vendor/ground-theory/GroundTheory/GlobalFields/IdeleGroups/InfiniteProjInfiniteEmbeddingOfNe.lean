@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace GroundTheory.Global
 
@@ -250,8 +254,9 @@ theorem infiniteProj_infiniteEmbedding_of_ne {w u : InfinitePlace K} (h : u ≠ 
 @[simp]
 theorem coe_infiniteProj_diagonal (w : InfinitePlace K) (x : Kˣ) :
     ((infiniteProj w (diagonal K x) : (w.Completion)ˣ) : w.Completion) =
-      ((x : K) : w.Completion) :=
-  rfl
+      ((x : K) : w.Completion) := by
+  change algebraMap K (InfiniteAdeleRing K) (x : K) w = _
+  exact InfiniteAdeleRing.algebraMap_apply (K := K) (x : K) w
 
 end Infinite
 

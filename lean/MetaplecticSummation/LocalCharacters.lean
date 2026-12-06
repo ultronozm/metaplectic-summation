@@ -1,8 +1,12 @@
-import MetaplecticSummation.Places
+module
+
+public import MetaplecticSummation.Places
 
 /-! Restriction of the adelic additive character to one completion. The
 finite-place continuity argument uses the restricted-product inclusion as
 in GroundTheory.GlobalFields.TateThesis.AdelicCharLocal. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

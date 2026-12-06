@@ -1,8 +1,13 @@
-import ClassFieldTheory.AlgebraicNumberTheory.Idele.FinitePrime
-import ClassFieldTheory.AlgebraicNumberTheory.Idele.NormOneCompact
-import ClassFieldTheory.AlgebraicNumberTheory.Idele.PositiveArchimedeanSection
+module
+
+public import Nyll.ClassFieldTheory.AlgebraicNumberTheory.Idele.FinitePrime
+public import Nyll.ClassFieldTheory.AlgebraicNumberTheory.Idele.NormOneCompact
+public import Nyll.ClassFieldTheory.AlgebraicNumberTheory.Idele.PositiveArchimedeanSection
 
 /-! Compact idele representatives for the split torus in Proposition B.6. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open Set NumberField Topology
@@ -66,12 +71,15 @@ theorem exists_compact_idele_representatives (z : J) (hz : 1 < (modulusJ z)⁻¹
 /-- The cusp idele has inverse uniformizer at the chosen place and one elsewhere. -/
 def cuspIdele (w : IsDedekindDomain.HeightOneSpectrum (𝓞 F)) : J := (IdeleGroup.finitePrimeIdele w)⁻¹
 
-theorem cuspIdele_module (w : IsDedekindDomain.HeightOneSpectrum (𝓞 F)) : (modulusJ (cuspIdele F w))⁻¹ = FiniteIdeleGroup.primeNorm w := by
-  rw [cuspIdele, map_inv, inv_inv, IdeleGroup.absoluteNorm_apply]
-  rw [show (IdeleGroup.finitePrimeIdele w).1 = 1 from rfl, map_one, inv_one, mul_one,
+theorem cuspIdele_module (w : IsDedekindDomain.HeightOneSpectrum (𝓞 F)) :
+    (modulusJ (cuspIdele F w))⁻¹ = NumberField.finitePrimeNorm w := by
+  rw [cuspIdele, map_inv, inv_inv, IdeleGroup.absoluteNorm_apply,
+    IdeleGroup.infinitePart_finitePrimeIdele, map_one, inv_one, mul_one,
     FiniteIdeleGroup.absoluteNorm_eq_fractionalIdealAbsoluteNorm]
-  change FractionalIdealGroup.absoluteNorm (IdeleGroup.fractionalIdeal (IdeleGroup.finitePrimeIdele w)) = _
-  rw [IdeleGroup.fractionalIdeal_finitePrimeIdele, FractionalIdealGroup.absoluteNorm_prime]
+  change NumberField.fractionalIdealAbsoluteNorm
+    (IdeleGroup.fractionalIdeal (IdeleGroup.finitePrimeIdele w)) = _
+  rw [IdeleGroup.fractionalIdeal_finitePrimeIdele]
+  exact NumberField.fractionalIdealAbsoluteNorm_prime w
 
 theorem cuspIdele_expands (w : IsDedekindDomain.HeightOneSpectrum (𝓞 F)) : 1 < (modulusJ (cuspIdele F w))⁻¹ := by
   rw [cuspIdele_module]

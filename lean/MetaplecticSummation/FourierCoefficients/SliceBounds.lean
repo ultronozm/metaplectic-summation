@@ -1,6 +1,11 @@
-import MetaplecticSummation.FourierCoefficients.Orbits
+module
+
+public import MetaplecticSummation.FourierCoefficients.Orbits
 
 /-! An adelic majorant for the integrals over the nonzero unipotent orbits. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain MeasureTheory Set Filter
@@ -16,7 +21,7 @@ private theorem shear_max_nonarch {K : Type} [NormedField K] [IsUltrametricDist 
   have hux : ‖u*x‖ ≤ ‖x‖ := by rw [norm_mul]; exact mul_le_of_le_one_left (norm_nonneg _) hu
   exact le_antisymm (aux _ _ hux) (by simpa using aux (y+u*x) (-(u*x)) (by rwa [norm_neg]))
 
-private theorem finite_translated_local_bound (p : Prime F) (Φ : d.schwartz (.inr p)) (C : ℝ)
+theorem finite_translated_local_bound (p : Prime F) (Φ : d.schwartz (.inr p)) (C : ℝ)
     (H : ∀ z, ‖d.localValue z (.inr p) Φ‖ ≤ localThetaBound (growthExponent n) (.inr p) C (vectorModulus (.inr p) z))
     (x : Fˣ) (y : F) (u : LocalField F (.inr p)) (hu : ‖u‖ ≤ 1) :
     ‖Φ.val.1 (atPlace (.inr p) x) (diagonal F (.inr p) y + u*(atPlace (.inr p) x).val)‖ ≤

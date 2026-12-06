@@ -1,6 +1,10 @@
-import MetaplecticSummation.Schwartz
-import MetaplecticSummation.Schwartz.Basic
-import MetaplecticSummation.AdelicCharacters
+module
+
+public import MetaplecticSummation.Schwartz
+public import MetaplecticSummation.Schwartz.Basic
+public import MetaplecticSummation.AdelicCharacters
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson
@@ -41,7 +45,9 @@ theorem diagonal_modulus_product {a : F} (ha : a ≠ 0) :
   have hm : Function.HasFiniteMulSupport m := eventually_cofinite.mp (eventually_place_of_finite hfin)
   have hinf (w : InfinitePlace F) : m (.inl w) = (w a)^w.mult := by
     change ‖algebraMap F w.Completion a‖ ^ w.mult = _
-    exact congrArg (· ^ w.mult) (InfinitePlace.Completion.norm_coe w ((WithAbs.equiv w.1).symm a))
+    rw [AbsoluteValue.Completion.algebraMap_def, AbsoluteValue.Completion.norm_coe,
+      WithAbs.algebraMap_right_apply, Algebra.algebraMap_self_apply, WithAbs.ofAbs_toAbs]
+    rfl
   have hr : Function.HasFiniteMulSupport (m ∘ Sum.inr) := eventually_cofinite.mp hfin
   have hp (w : HeightOneSpectrum (𝓞 F)) :
       m (.inr w) = NumberField.FinitePlace.equivHeightOneSpectrum.symm w a := rfl
@@ -138,7 +144,7 @@ theorem eventually_basic_value (p : RationalPoint F) :
 
 /-- Product of a scalar family, extended by zero off the families that are one
 almost everywhere. This extension is multilinear even on the unrestricted product. -/
-private def scalarProduct {ι : Type*} : MultilinearMap ℂ (fun _ : ι => ℂ) ℂ := by
+def scalarProduct {ι : Type*} : MultilinearMap (RingHom.id ℂ) (fun _ : ι => ℂ) ℂ := by
   let prod (f : ι → ℂ) := if ∀ᶠ i in cofinite, f i = 1 then ∏ᶠ i, f i else 0
   have split (f : ι → ℂ) (i : ι) (a : ℂ) :
       prod (Function.update f i a) = a * prod (Function.update f i 1) := by
@@ -162,12 +168,12 @@ private def scalarProduct {ι : Type*} : MultilinearMap ℂ (fun _ : ι => ℂ) 
     · simp only [prod,if_neg (hf ∘ (hfin _).mp),mul_zero]
   exact MultilinearMap.mk' prod
     (fun f i a b => by rw [split f i (a+b),split f i a,split f i b,add_mul])
-    (fun f i c a => by rw [split f i (c • a),split f i a,smul_eq_mul,smul_eq_mul,mul_assoc])
+    (fun f i c a => by rw [split f i (c • a),split f i a,smul_eq_mul,smul_eq_mul,mul_assoc,RingHom.id_apply])
 
 private theorem scalarProduct_apply {ι : Type*} (f : ι → ℂ) (hf : ∀ᶠ i in cofinite, f i = 1) :
     scalarProduct f = ∏ᶠ i, f i := if_pos hf
 
-private def localValueLinear (p : RationalPoint F) (v : Place F) : d.schwartz v →ₗ[ℂ] ℂ where
+def localValueLinear (p : RationalPoint F) (v : Place F) : d.schwartz v →ₗ[ℂ] ℂ where
   toFun := d.localValue p v
   map_add' _ _ := by
     simp only [localValue,xChart,yChart]
@@ -176,10 +182,10 @@ private def localValueLinear (p : RationalPoint F) (v : Place F) : d.schwartz v 
     simp only [localValue,xChart,yChart]
     split <;> split <;> first | rfl | simp
 
-private def productEvaluation (e : ∀ v, d.schwartz v →ₗ[ℂ] ℂ) : d.Schwartz →ₗ[ℂ] ℂ :=
+def productEvaluation (e : ∀ v, d.schwartz v →ₗ[ℂ] ℂ) : d.Schwartz →ₗ[ℂ] ℂ :=
   (PiTensorProduct.lift (scalarProduct.compLinearMap e)).comp d.Schwartz.subtype
 
-private theorem productEvaluation_pure (e : ∀ v, d.schwartz v →ₗ[ℂ] ℂ)
+theorem productEvaluation_pure (e : ∀ v, d.schwartz v →ₗ[ℂ] ℂ)
     (f : ∀ v, d.schwartz v) (hf) (he : ∀ᶠ v in cofinite, e v (d.basic v) = 1) :
     d.productEvaluation e (d.pure f hf) = ∏ᶠ v, e v (f v) := by
   change PiTensorProduct.lift _ (PiTensorProduct.tprod ℂ f) = _
@@ -253,13 +259,13 @@ theorem eventually_unit_component (a : (Adeles F)ˣ) :
   rw [Units.val_inv_eq_inv_val,norm_inv,inv_le_one₀ (norm_pos_iff.mpr b.ne_zero)] at h₂
   exact le_antisymm h₁ h₂
 
-private def xValueLinear (v : Place F) (x : (LocalField F v)ˣ) (y : LocalField F v) :
+def xValueLinear (v : Place F) (x : (LocalField F v)ˣ) (y : LocalField F v) :
     d.schwartz v →ₗ[ℂ] ℂ where
   toFun f := f.val.1 x y
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-private def yValueLinear (v : Place F) (x : LocalField F v) (y : (LocalField F v)ˣ) :
+def yValueLinear (v : Place F) (x : LocalField F v) (y : (LocalField F v)ˣ) :
     d.schwartz v →ₗ[ℂ] ℂ where
   toFun f := f.val.2 x y
   map_add' _ _ := rfl

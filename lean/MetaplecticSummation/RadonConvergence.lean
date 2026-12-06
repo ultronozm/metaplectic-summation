@@ -1,8 +1,13 @@
-import MetaplecticSummation.Jacquet.WeightIntegrability
-import MetaplecticSummation.TransformLinearity
-import MetaplecticSummation.Schwartz.ChartGrowth
+module
+
+public import MetaplecticSummation.Jacquet.WeightIntegrability
+public import MetaplecticSummation.TransformLinearity
+public import MetaplecticSummation.Schwartz.ChartGrowth
 
 /-! Absolute convergence and joint continuity in Lemma 4.2(i). -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Set
@@ -60,7 +65,7 @@ private theorem line_weight_bound {r s C b : ℝ} (hs : 0 < s) (hsr : s ≤ r) (
   · exact (bound 2 (by norm_num) (h.trans (mul_le_mul_of_nonneg_left (min_le_right ..) hC))).trans
       (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le (le_of_not_ge hs1) (by linarith : 1-2 ≤ -e)) hC)
 
-private theorem line_family_of_growth {P : Type*} [TopologicalSpace P] [FirstCountableTopology P]
+theorem line_family_of_growth {P : Type*} [TopologicalSpace P] [FirstCountableTopology P]
     (g : P → Kˣ → ℂ) (hc : Continuous (Function.uncurry g)) {C : ℝ} (hC : 0 ≤ C)
     (hg : ∀ q (a : Kˣ), ∃ r, m a.val ≤ r ∧ ‖g q a‖ ≤ C*min (r^(-growthExponent n)) (r^(-(2:ℝ)))) :
     let f (q : P) (z : K) := if h : z ≠ 0 then g q (Units.mk0 z h) else 0

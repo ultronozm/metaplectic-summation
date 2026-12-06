@@ -1,8 +1,12 @@
-import MetaplecticSummation.Core
-import Mathlib.LinearAlgebra.Basis.VectorSpace
+module
+
+public import MetaplecticSummation.Core
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-! Descent of a functional on the algebraic restricted tensor product through
 a family of local quotient maps, as used in Appendix B. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson
@@ -42,7 +46,7 @@ private theorem section_at_reference {X Y : Type*} [AddCommGroup X] [Module ℂ 
     simp [LinearMap.smulRight_apply,he]
 
 private theorem multilinear_eq_of_local_images (ξ : ∀ i, V i) (L : ∀ i, V i →ₗ[ℂ] W i)
-    (M : MultilinearMap ℂ V ℂ)
+    (M : MultilinearMap (RingHom.id ℂ) V ℂ)
     (hM : ∀ f, (∀ᶠ i in cofinite, f i = ξ i) → ∀ i, L i (f i) = 0 → M f = 0)
     (f g : ∀ i, V i) (hf : ∀ᶠ i in cofinite, f i = ξ i) (he : ∀ i, L i (f i) = L i (g i))
     (hfg : ∀ᶠ i in cofinite, f i = g i) : M f = M g := by

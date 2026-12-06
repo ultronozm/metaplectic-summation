@@ -1,6 +1,11 @@
-import MetaplecticSummation.Reduction.AdelicIwasawa
+module
+
+public import MetaplecticSummation.Reduction.AdelicIwasawa
 
 /-! Uniform local norm bounds on compact sets of adelic matrices, for Lemmas B.8 and B.9. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open Set Filter NumberField IsDedekindDomain
@@ -60,7 +65,7 @@ theorem exists_compact_matrix_bounds {K : Set G} (hK : IsCompact K) :
   intro g hg v i j
   exact ⟨h v _ (mem g (Or.inl hg) i j),h v _ (mem g⁻¹ (Or.inr (by simpa using hg)) i j)⟩
 
-private def triangleFactor : Place F → ℝ
+def triangleFactor : Place F → ℝ
   | .inl _ => 2
   | .inr _ => 1
 

@@ -1,10 +1,15 @@
-import MetaplecticSummation.Cover.RowAction
-import MetaplecticSummation.Jacquet.TestBump
-import MetaplecticSummation.Jacquet.Local
-import MetaplecticSummation.RationalOrbits
+module
+
+public import MetaplecticSummation.Cover.RowAction
+public import MetaplecticSummation.Jacquet.TestBump
+public import MetaplecticSummation.Jacquet.Local
+public import MetaplecticSummation.RationalOrbits
 
 /-! Faithfulness of the underlying matrix action on Schwartz test sections and the
 exact sequence of the local metaplectic cover. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Set
@@ -48,7 +53,7 @@ theorem exists_rowEval_ne_zero_of_first_ne (p q : R) (hp : p 0 ≠ 0) (hne : p 0
       change (modulus F v (q 0) : ℂ)⁻¹ * W (Units.mk0 _ hx) * _ = 0
       simp [W,hout]
 
-private theorem first_eq_of_rowEval {p q : R}
+theorem first_eq_of_rowEval {p q : R}
     (h : ∀ Φ, d.rowEval v Φ p = 0 ↔ d.rowEval v Φ q = 0) : p 0 = q 0 := by
   by_contra hn
   by_cases hp : p 0 = 0

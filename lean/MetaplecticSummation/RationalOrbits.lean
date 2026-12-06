@@ -1,6 +1,10 @@
-import MetaplecticSummation.Theta
+module
+
+public import MetaplecticSummation.Theta
 
 /-! Rational row vectors and the upper unipotent stabilizer in Appendix B. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson
@@ -8,14 +12,14 @@ open scoped Matrix MatrixGroups
 open Classical
 variable {F : Type} [Field F]
 
-private def rowMul (z : F × F) (γ : SL(2,F)) : F × F :=
+def rowMul (z : F × F) (γ : SL(2,F)) : F × F :=
   (z.1*γ.1 0 0 + z.2*γ.1 1 0, z.1*γ.1 0 1 + z.2*γ.1 1 1)
 
-private theorem rowMul_mul (z : F × F) (A B : SL(2,F)) :
+theorem rowMul_mul (z : F × F) (A B : SL(2,F)) :
     rowMul z (A*B) = rowMul (rowMul z A) B := by
   apply Prod.ext <;> simp [rowMul,Matrix.mul_apply,Fin.sum_univ_two] <;> ring
 
-private theorem rowMul_one (z : F × F) : rowMul z 1 = z := by
+theorem rowMul_one (z : F × F) : rowMul z 1 = z := by
   ext <;> simp [rowMul]
 
 /-- Right multiplication on the nonzero rational row vectors. -/

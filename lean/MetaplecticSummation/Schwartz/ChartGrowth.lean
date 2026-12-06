@@ -1,8 +1,13 @@
-import MetaplecticSummation.LocalCharacterScaling
-import MetaplecticSummation.FiniteGerms
-import MetaplecticSummation.ArchimedeanFourierDecay
+module
+
+public import MetaplecticSummation.LocalCharacterScaling
+public import MetaplecticSummation.FiniteGerms
+public import MetaplecticSummation.ArchimedeanFourierDecay
 
 /-! Local growth bounds for the two Schwartz charts. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open NumberField IsDedekindDomain Filter Set
@@ -237,7 +242,7 @@ theorem arch_test_growth (w : InfinitePlace F) {f : Charts w.Completion} (hf : f
   · exact archTest_growth _ (InfinitePlace.Completion.isometry_extensionEmbedding w)
       (by simpa only [testSet,dif_neg hw] using hf.2) N hN
 
-private theorem arch_hat_weight (w : InfinitePlace F) {f : Charts w.Completion} (hf : f ∈ d.testSet (.inl w))
+theorem arch_hat_weight (w : InfinitePlace F) {f : Charts w.Completion} (hf : f ∈ d.testSet (.inl w))
     (T : Set (w.Completionˣ × w.Completion)) (hT : IsCompact T) (j : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ q ∈ T, ∀ u : w.Completion, ‖d.archRadonHat w f q u‖ * (1+‖u‖)^j ≤ C := by
   obtain ⟨A,hA,ha⟩ := (d.arch_radon_hat_bounded w hf).2 T hT
@@ -249,7 +254,6 @@ private theorem arch_hat_weight (w : InfinitePlace F) {f : Charts w.Completion} 
       (by positivity) hA).trans (le_max_left ..)
   · exact (hb q hq u h).trans (le_max_right ..)
 
-set_option maxHeartbeats 800000 in
 /-- The archimedean case of the transform decay corollary in §4. -/
 theorem arch_transform_growth (w : InfinitePlace F) {f : Charts w.Completion} (hf : f ∈ d.testSet (.inl w))
     (N : ℕ) (hN : 1 ≤ N) : ArchGrowth w n N (d.integralTransform (.inl w) f) := by

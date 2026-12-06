@@ -1,8 +1,12 @@
-import MetaplecticSummation.SymbolOnLines
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Mathlib.MeasureTheory.Group.Integral
+module
+
+public import MetaplecticSummation.SymbolOnLines
+public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
+public import Mathlib.MeasureTheory.Group.Integral
 
 /-! Change of coordinates on the lines in §4.1 and gluing of the Fourier transform. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

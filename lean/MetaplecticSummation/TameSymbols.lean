@@ -1,9 +1,13 @@
-import MetaplecticSummation.LocalGluing
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Topology.Algebra.Module.Compact
+module
+
+public import MetaplecticSummation.LocalGluing
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Topology.Algebra.Module.Compact
 
 /-! Tame principal units and the Steinberg relation at finite places (§2). -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.FinitePlace

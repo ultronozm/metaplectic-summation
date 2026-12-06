@@ -1,7 +1,12 @@
-import MetaplecticSummation.TamePowers
-import MetaplecticSummation.ConductorMeasure
+module
+
+public import MetaplecticSummation.TamePowers
+public import MetaplecticSummation.ConductorMeasure
 
 /-! Compatibility of tame Hilbert symbols when passing to a divisor of the cover degree. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain

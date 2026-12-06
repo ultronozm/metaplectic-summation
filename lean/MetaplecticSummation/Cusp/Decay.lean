@@ -1,7 +1,12 @@
-import MetaplecticSummation.Cusp.ThetaGrowth
-import MetaplecticSummation.TranslatedConstantTerm
+module
+
+public import MetaplecticSummation.Cusp.ThetaGrowth
+public import MetaplecticSummation.TranslatedConstantTerm
 
 /-! Decay of the theta difference from uniform off-axis decay and vanishing of its mean. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField Filter MeasureTheory Set
@@ -19,10 +24,10 @@ theorem upperLift_projects (u : Adeles F) : d.LiftsAdelicMatrix (adelicUpper F u
   ext i j
   fin_cases i <;> fin_cases j <;> simp [show component u v = componentHom v u from rfl]
 
-private def axisSum (Φ : ∀ v, d.schwartz v) : ℂ :=
+def axisSum (Φ : ∀ v, d.schwartz v) : ℂ :=
   ∑' p : RationalPoint F, if p.val.1 = 0 then d.translatedValue Φ 0 p else 0
 
-private theorem norm_sub_axisSum (Φ : ∀ v, d.schwartz v) (hf : ∀ᶠ v in cofinite, Φ v = d.basic v) (s : Adeles F) :
+theorem norm_sub_axisSum (Φ : ∀ v, d.schwartz v) (hf : ∀ᶠ v in cofinite, Φ v = d.basic v) (s : Adeles F) :
     ‖d.quotientIntegrand Φ 0 (QuotientAddGroup.mk s) - d.axisSum Φ‖ ≤
       ∑' p : RationalPoint F, if p.val.1 = 0 then 0 else ‖d.translatedValue Φ s p‖ := by
   let f := d.translatedValue Φ s

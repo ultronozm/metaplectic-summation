@@ -1,5 +1,9 @@
-import MetaplecticSummation.Theta
-import MetaplecticSummation.LineIntegral
+module
+
+public import MetaplecticSummation.Theta
+public import MetaplecticSummation.LineIntegral
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

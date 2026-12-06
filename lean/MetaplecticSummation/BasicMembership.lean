@@ -1,8 +1,12 @@
-import MetaplecticSummation.BasicConductor
-import MetaplecticSummation.Dilations
-import MetaplecticSummation.PrimitiveLayer
+module
+
+public import MetaplecticSummation.BasicConductor
+public import MetaplecticSummation.Dilations
+public import MetaplecticSummation.PrimitiveLayer
 
 /-! Membership of the explicit basic vector in the local Schwartz space. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -17,11 +21,11 @@ local notation "dx" => selfDual F d.character v
 local notation "ψ" => d.character.localValue F v
 local notation "R" => radon n (d.symbol v) (modulus F v) dx
 
-private def ShearInvariant {L : Type} [NormedField L] (f : Charts L) : Prop :=
+def ShearInvariant {L : Type} [NormedField L] (f : Charts L) : Prop :=
   (∀ u : L, ‖u‖ ≤ 1 → ∀ x y, f.1 x (y + u*x.val) = f.1 x y) ∧
   (∀ u : L, ‖u‖ ≤ 1 → ∀ x y, f.2 (x + u*y.val) y = f.2 x y)
 
-private theorem ShearInvariant.dilate {L : Type} [NormedField L] {f : Charts L}
+theorem ShearInvariant.dilate {L : Type} [NormedField L] {f : Charts L}
     (h : ShearInvariant f) (a : Lˣ) : ShearInvariant (dilateCharts a f) := by
   constructor
   · intro u hu x y
@@ -29,7 +33,7 @@ private theorem ShearInvariant.dilate {L : Type} [NormedField L] {f : Charts L}
   · intro u hu x y
     simpa only [dilateCharts,mul_add,Units.val_mul,mul_left_comm a.val u] using h.2 u hu (a.val*x) (a*y)
 
-private theorem ShearInvariant.sub_smul {L : Type} [NormedField L] {f g : Charts L}
+theorem ShearInvariant.sub_smul {L : Type} [NormedField L] {f g : Charts L}
     (hf : ShearInvariant f) (hg : ShearInvariant g) (c : ℂ) : ShearInvariant (f - c • g) := by
   exact ⟨fun u hu x y => congrArg₂ (fun a b => a-c*b) (hf.1 u hu x y) (hg.1 u hu x y),
     fun u hu x y => congrArg₂ (fun a b => a-c*b) (hf.2 u hu x y) (hg.2 u hu x y)⟩
@@ -44,7 +48,7 @@ private theorem transform_snd_congr {L : Type} [Field L] [MeasurableSpace L] (n 
     (he : f.2 = g.2) (x : L) (y : Lˣ) :
     (transform n χ h m μ f).2 x y = (transform n χ h m μ g).2 x y := by simp only [transform,radon,he]
 
-private theorem invariant_transform {f : Charts K} (hf : ShearInvariant f) : ShearInvariant (T f) := by
+theorem invariant_transform {f : Charts K} (hf : ShearInvariant f) : ShearInvariant (T f) := by
   constructor
   · intro u hu x y
     have he : (upperShear (d.symbol v) u f).1 = f.1 := funext fun a => funext (hf.1 u hu a)
@@ -57,11 +61,11 @@ private theorem invariant_transform {f : Charts K} (hf : ShearInvariant f) : She
     rw [← transform_lower (d.symbol v) n (modulus F v) dx ψ u f x y]
     exact transform_snd_congr n ψ (d.symbol v) (modulus F v) dx (g := f) (f := lowerShear (d.symbol v) u f) he x y
 
-private theorem basic_invariant (hp : p.asIdeal.absNorm.Coprime n) : ShearInvariant B :=
+theorem basic_invariant (hp : p.asIdeal.absNorm.Coprime n) : ShearInvariant B :=
   ⟨fun u hu x y => congrArg (fun z : Charts K => z.1 x y) (d.basicCharts_shear p hp u hu).1,
     fun u hu x y => congrArg (fun z : Charts K => z.2 x y) (d.basicCharts_shear p hp u hu).2⟩
 
-private theorem basic_slice_integrable (a x : Kˣ) :
+theorem basic_slice_integrable (a x : Kˣ) :
     Integrable (fun z => (dilateCharts a B).1 x z) dx := by
   letI : ProperSpace K := by
     letI := FinitePlace.nontriviallyNormedCompletion p
@@ -90,7 +94,7 @@ private theorem glues_sub_smul {L : Type} [Field L] {h : Lˣ → Lˣ → ℂ} {f
 
 /-- Linearity on the difference of two dilates, established before either
 basic section has been placed in the Schwartz space. -/
-private theorem transform_basic_sub_dilate (hp : p.asIdeal.absNorm.Coprime n) (hψ : d.UnramifiedAt v)
+theorem transform_basic_sub_dilate (hp : p.asIdeal.absNorm.Coprime n) (hψ : d.UnramifiedAt v)
     (a : Kˣ) (c : ℂ) :
     T (B - c • dilateCharts (a^n) B) = T B - c • T (dilateCharts (a^n) B) := by
   let D := dilateCharts (a^n) B
@@ -133,7 +137,7 @@ private theorem transform_basic_sub_dilate (hp : p.asIdeal.absNorm.Coprime n) (h
   rw [integral_congr_ae he,integral_sub (d.basic_axis_integrable p hp hψ y) (hdI.const_mul c),integral_const_mul]
   ring
 
-private theorem unramified_basic_mem (hp : p.asIdeal.absNorm.Coprime n) (hψ : d.UnramifiedAt v) :
+theorem unramified_basic_mem (hp : p.asIdeal.absNorm.Coprime n) (hψ : d.UnramifiedAt v) :
     B ∈ d.schwartz v := by
   let q : ℂ := p.asIdeal.absNorm
   let c := q^(n-1)

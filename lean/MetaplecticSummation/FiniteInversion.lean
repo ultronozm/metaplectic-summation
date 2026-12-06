@@ -1,5 +1,9 @@
-import MetaplecticSummation.Cover.Operators
-import MetaplecticSummation.Marginals.Fourier
+module
+
+public import MetaplecticSummation.Cover.Operators
+public import MetaplecticSummation.Marginals.Fourier
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

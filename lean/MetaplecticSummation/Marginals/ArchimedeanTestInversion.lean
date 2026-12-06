@@ -1,11 +1,15 @@
-import MetaplecticSummation.Marginals.ArchimedeanRootSum
-import MetaplecticSummation.Marginals.ArchimedeanPowerRoots
-import MetaplecticSummation.Marginals.ArchimedeanTest
+module
+
+public import MetaplecticSummation.Marginals.ArchimedeanRootSum
+public import MetaplecticSummation.Marginals.ArchimedeanPowerRoots
+public import MetaplecticSummation.Marginals.ArchimedeanTest
 
 /-! Lemma A.2 at real and complex places. Pairing with smooth tests supported away
 from zero, the tested root sum becomes the Fourier transform of the axis density after
 the change of variables y = −rⁿ/s. The marginal and that transform are continuous on
 the units, and smooth tests separate continuous functions there. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -20,7 +24,7 @@ local notation "dx" => selfDual F d.character v
 omit [NeZero n] in
 /-- Smooth tests compactly supported in the punctured completion determine a
 function continuous away from zero. -/
-private theorem arch_separate_coordinates {E : Type} [NormedField E] [NormedAlgebra ℝ E]
+theorem arch_separate_coordinates {E : Type} [NormedField E] [NormedAlgebra ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
     (e : w.Completion ≃+* E) (he : Isometry e)
     (hb : ∀ g : SchwartzMap E ℂ, Bruhat v (fun x => g (e x)))

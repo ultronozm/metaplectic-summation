@@ -1,7 +1,11 @@
-import MetaplecticSummation.Reduction.SiegelCover
-import MetaplecticSummation.FourierCoefficients.Periodization
+module
+
+public import MetaplecticSummation.Reduction.SiegelCover
+public import MetaplecticSummation.FourierCoefficients.Periodization
 
 /-! The weighted Siegel integral inequality for the rational quotient of adelic SL₂. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson
@@ -26,7 +30,7 @@ local instance siegelFundamentalProbability : IsProbabilityMeasure ((du).restric
   rw [Measure.restrict_apply_univ, adeleMeasure_fundamentalSet]⟩
 
 /-- Integrate over the unipotent parameter and count the rational translates in Ω. -/
-private def multiplicity (Ω : Set G) (h x : G) : ℝ≥0∞ :=
+def multiplicity (Ω : Set G) (h x : G) : ℝ≥0∞ :=
   ∑' γ : Γ, ∫⁻ u in D, Ω.indicator (fun _ => (1 : ℝ≥0∞)) ((n u * h)⁻¹ * (γ.val * x)) ∂du
 
 private theorem measurable_window {Ω : Set G} (hΩ : MeasurableSet Ω) (h : G) :
@@ -40,7 +44,7 @@ private theorem measurable_multiplicity {Ω : Set G} (hΩ : MeasurableSet Ω) (h
   intro γ
   exact ((measurable_window F hΩ h).lintegral_prod_right' (ν := (du).restrict D)).comp (continuous_const_mul γ.val).measurable
 
-private theorem quotient_translate (γ : Γ) (x : G) : π (γ.val * x) = π x := by
+theorem quotient_translate (γ : Γ) (x : G) : π (γ.val * x) = π x := by
   apply Quotient.sound
   apply QuotientGroup.rightRel_apply.mpr
   simp [mul_inv_rev,← mul_assoc,γ.property]
@@ -83,7 +87,7 @@ private theorem lintegral_multiplicity (μ : Measure G) [SFinite μ] [μ.IsMulLe
       rw [inv_mul_cancel_left]
       by_cases hx : x ∈ Ω <;> simp [hx]
 
-private def rationalUpper (t : F) : Γ :=
+def rationalUpper (t : F) : Γ :=
   (rationalSLMap F).rangeRestrict (upperUnipotentParam (Multiplicative.ofAdd t))
 
 private theorem rationalUpper_injective : Function.Injective (rationalUpper F) := by
@@ -93,7 +97,7 @@ private theorem rationalUpper_injective : Function.Injective (rationalUpper F) :
     rw [show (upperUnipotentParam (Multiplicative.ofAdd v)).val = _ from upperTransvection_matrix v]; rfl
   exact (entry t).symm.trans ((congrArg (fun x : SL(2,F) => x.val 0 1) e).trans (entry s))
 
-private theorem rationalUpper_val (t : F) :
+theorem rationalUpper_val (t : F) :
     (rationalUpper F t).val = n (algebraMap F A t) := (adelicUpper_diagonal F t).symm
 
 private theorem window_translate (u : A) (h x : G) (γ : Γ) (t : F) :

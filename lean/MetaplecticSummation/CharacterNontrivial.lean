@@ -1,8 +1,13 @@
-import MetaplecticSummation.ArchimedeanLines
-import MetaplecticSummation.FiniteHaar
-import MetaplecticSummation.AdelicAnnihilator
+module
+
+public import MetaplecticSummation.ArchimedeanLines
+public import MetaplecticSummation.FiniteHaar
+public import MetaplecticSummation.AdelicAnnihilator
 
 /-! A local character satisfying Plancherel is nontrivial. -/
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Set
 namespace MetaplecticPoisson

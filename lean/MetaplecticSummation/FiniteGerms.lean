@@ -1,8 +1,12 @@
-import MetaplecticSummation.FiniteRays
-import MetaplecticSummation.Schwartz
+module
+
+public import MetaplecticSummation.FiniteRays
+public import MetaplecticSummation.Schwartz
 
 /-! Compact support and agreement with the leading term on a neighborhood
 of the origin, at a finite place (§8). -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

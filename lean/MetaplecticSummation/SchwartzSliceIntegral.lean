@@ -1,8 +1,13 @@
-import MetaplecticSummation.SchwartzSliceFamily
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+module
+
+public import MetaplecticSummation.SchwartzSliceFamily
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
 /-! Differentiation of the fiber integrals in the archimedean Radon charts. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open MeasureTheory Set Filter

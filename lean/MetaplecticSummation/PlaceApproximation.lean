@@ -1,8 +1,12 @@
-import MetaplecticSummation.Places
-import Mathlib.Analysis.AbsoluteValue.Equivalence
-import Mathlib.NumberTheory.NumberField.ProductFormula
+module
+
+public import MetaplecticSummation.Places
+public import Mathlib.Analysis.AbsoluteValue.Equivalence
+public import Mathlib.NumberTheory.NumberField.ProductFormula
 
 /-! Approximation and the finite set of places over the cover degree. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

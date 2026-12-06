@@ -1,9 +1,13 @@
-import MetaplecticSummation.Core
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import MetaplecticSummation.Core
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
 
 /-! The chart formulas of §5 on raw functions. The covariance identities hold
 before one proves convergence, smoothness or preservation of the Schwartz space. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

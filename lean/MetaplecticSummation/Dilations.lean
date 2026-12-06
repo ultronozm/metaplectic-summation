@@ -1,6 +1,10 @@
-import MetaplecticSummation.RayFourier
+module
+
+public import MetaplecticSummation.RayFourier
 
 /-! Dilation by n-th powers in the defining integral, Lemma 4.8(i). -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -21,7 +25,7 @@ theorem dilateCharts_smul {L : Type} [Field L] (a : Lˣ) (c : ℂ) (f : Charts L
 theorem dilateCharts_one {L : Type} [Field L] (f : Charts L) : dilateCharts 1 f = f := by
   ext x y <;> simp [dilateCharts]
 
-private theorem dilate_symbol (a x y : Kˣ) : d.symbol v (a^n*x) (a^n*y) = d.symbol v x y := by
+theorem dilate_symbol (a x y : Kˣ) : d.symbol v (a^n*x) (a^n*y) = d.symbol v x y := by
   let H := d.unitPairing v
   have ht (r s : Kˣ) : (H r s)^n = 1 := d.unitPairing_pow v r s
   change (H (a^n*x) (a^n*y)).val = _
@@ -38,7 +42,7 @@ private theorem modulus_inv_mul (a b : Kˣ) :
   cases v <;> simp [modulus,norm_mul,mul_pow,inv_pow]
 
 omit [NeZero n] in
-private theorem rescale_integral (a b : Kˣ) (g h : K → ℂ) (he : ∀ z, g z = h (a.val*z)) :
+theorem rescale_integral (a b : Kˣ) (g h : K → ℂ) (he : ∀ z, g z = h (a.val*z)) :
     (∫ z, g z ∂selfDual F d.character v) / (modulus F v b.val : ℂ) =
       ((modulus F v a.val : ℂ)^2)⁻¹ *
         ((∫ z, h z ∂selfDual F d.character v) / (modulus F v (a⁻¹*b).val : ℂ)) := by
@@ -131,7 +135,7 @@ theorem finite_dilate_test (p : HeightOneSpectrum (𝓞 F)) (a : (LocalField F (
     dilateCharts (a^n) f ∈ d.testSet (.inr p) :=
   ⟨d.dilateCharts_glues _ a hf.1,finiteTest_dilate _ hf.2⟩
 
-private def dilateLinear {L : Type} [Field L] (a : Lˣ) : Charts L →ₗ[ℂ] Charts L where
+def dilateLinear {L : Type} [Field L] (a : Lˣ) : Charts L →ₗ[ℂ] Charts L where
   toFun := dilateCharts a
   map_add' _ _ := rfl
   map_smul' _ _ := rfl

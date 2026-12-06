@@ -1,10 +1,14 @@
-import MetaplecticSummation.UnramifiedGauss
-import MetaplecticSummation.Gauss
-import MetaplecticSummation.FiniteBoundaryImage
-import MetaplecticSummation.Inversion
-import MetaplecticSummation.Jacquet.Convergence
-import MetaplecticSummation.MellinDual
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+module
+
+public import MetaplecticSummation.UnramifiedGauss
+public import MetaplecticSummation.Gauss
+public import MetaplecticSummation.FiniteBoundaryImage
+public import MetaplecticSummation.Inversion
+public import MetaplecticSummation.Jacquet.Convergence
+public import MetaplecticSummation.MellinDual
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

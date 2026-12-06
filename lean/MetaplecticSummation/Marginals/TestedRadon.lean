@@ -1,8 +1,12 @@
-import MetaplecticSummation.Marginals.Basic
-import MetaplecticSummation.LinearFactor
-import MetaplecticSummation.FiniteGerms
+module
+
+public import MetaplecticSummation.Marginals.Basic
+public import MetaplecticSummation.LinearFactor
+public import MetaplecticSummation.FiniteGerms
 
 /-! The Radon integral and its change of chart in the reverse marginal formula. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -88,7 +92,7 @@ private theorem compact_frequency_set {K : Type*} [NormedField K] {ρ : K → �
 /-- Absolute convergence for the first exchange of integrals in Appendix A.
 The frequencies range over a compact subset of the units. The support of the
 transformed section bounds the rescaled transverse coordinate uniformly. -/
-private theorem finite_tested_radon_integrable (p : HeightOneSpectrum (𝓞 F)) (Φ : d.schwartz (.inr p))
+theorem finite_tested_radon_integrable (p : HeightOneSpectrum (𝓞 F)) (Φ : d.schwartz (.inr p))
     (Ψ : d.schwartz (.inr p)) (hΨ : Ψ.val = d.integralTransform (.inr p) Φ.val)
     (s : (LocalField F (.inr p))ˣ) {ρ : LocalField F (.inr p) → ℂ} (hρ : Bruhat (.inr p) ρ) (h₀ : ρ 0 = 0) :
     let v : Place F := .inr p

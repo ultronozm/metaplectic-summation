@@ -1,7 +1,11 @@
-import MetaplecticSummation.MarginalDifference
-import Mathlib.Algebra.Polynomial.Splits
+module
+
+public import MetaplecticSummation.MarginalDifference
+public import Mathlib.Algebra.Polynomial.Splits
 
 /-! The factorization over roots in the proof of the reverse marginal identity. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -26,7 +30,7 @@ private theorem sub_pow_factorization {K : Type*} [Field K] {ζ a : K} (hζ : Is
 
 /-- When a is an n-th power, its Hilbert character is trivial and the
 multiplicative difference integral is additive on products of units. -/
-private def differenceHom (v : Place F) (f : LocalField F v → ℂ) (r : (LocalField F v)ˣ)
+def differenceHom (v : Place F) (f : LocalField F v → ℂ) (r : (LocalField F v)ˣ)
     (hi : ∀ b, d.LineIntegrable v (d.marginalDifference v f (r^n) b)) :
     (LocalField F v)ˣ →* Multiplicative ℂ where
   toFun b := Multiplicative.ofAdd (d.lineIntegral v (d.marginalDifference v f (r^n) b))

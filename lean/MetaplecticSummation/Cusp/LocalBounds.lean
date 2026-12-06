@@ -1,8 +1,13 @@
-import MetaplecticSummation.Cusp.SectionNorm
-import MetaplecticSummation.Reduction.CompactBounds
-import MetaplecticSummation.RadonConvergence
+module
+
+public import MetaplecticSummation.Cusp.SectionNorm
+public import MetaplecticSummation.Reduction.CompactBounds
+public import MetaplecticSummation.RadonConvergence
 
 /-! Weighted local bounds at arbitrary row vectors, in the normalization of Appendix B. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain Filter Set
@@ -32,7 +37,7 @@ theorem continuousAt_sectionNorm (v : Place F) (Φ : d.schwartz v) {z : Fin 2 �
     filter_upwards [near] with y h
     simp only [sectionNorm_y _ _ _ _ h,Function.comp_apply,Function.uncurry_apply_pair,liftUnit,dite_eq_left h]
 
-private theorem finite_row_bound (p : Prime F) (Φ : d.schwartz (.inr p)) (C : ℝ)
+theorem finite_row_bound (p : Prime F) (Φ : d.schwartz (.inr p)) (C : ℝ)
     (H : ∀ z, ‖d.localValue z (.inr p) Φ‖ ≤ localThetaBound (growthExponent n) (.inr p) C (vectorModulus (.inr p) z))
     (z : Fin 2 → LocalField F (.inr p)) (hz : z ≠ 0) :
     d.sectionNorm (.inr p) Φ z ≤ localThetaBound (growthExponent n) (.inr p) C (localRowModulus F (.inr p) z) := by

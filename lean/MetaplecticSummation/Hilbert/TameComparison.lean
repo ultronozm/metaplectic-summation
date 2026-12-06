@@ -1,6 +1,10 @@
-import MetaplecticSummation.Hilbert.FinitePairing
-import ClassFieldTheory.GlobalClassFieldTheory.Reciprocity.PowerResidueReciprocity
-import ClassFieldTheory.LocalClassFieldTheory.Kummer.PowerResidueTameFormula
+module
+
+public import MetaplecticSummation.Hilbert.FinitePairing
+public import Nyll.ClassFieldTheory.GlobalClassFieldTheory.Reciprocity.PowerResidueReciprocity
+public import Nyll.ClassFieldTheory.LocalClassFieldTheory.Kummer.PowerResidueTameFormula
+
+@[expose] public section
 
 noncomputable section
 open scoped NumberField ValuativeRel WithZero NNReal
@@ -54,8 +58,8 @@ theorem valuationMap_of_uniformizer_norm (π : Cˣ) (hπ : ‖π.val‖ = (p.asI
   exact he.trans (valuationMap_uniformizerFieldUnit C _ _)
 
 private theorem residueCard : Nat.card 𝓀[C] = p.asIdeal.absNorm := by
-  rw [← Nat.card_congr (finitePlacePrimeResidueEquivLocalResidue F p).toEquiv]
-  rfl
+  rw [← Nat.card_congr (finitePlacePrimeResidueEquivLocalResidue F p).toEquiv,
+    Ideal.absNorm_eq_natCard]
 
 private theorem degree_valuation (n : ℕ+) (hp : p.asIdeal.absNorm.Coprime (n : ℕ)) :
     ValuativeRel.valuation C ((n : ℕ) : C) = 1 := by
@@ -65,7 +69,8 @@ private theorem degree_valuation (n : ℕ+) (hp : p.asIdeal.absNorm.Coprime (n :
   let k := 𝓞 F ⧸ p.asIdeal
   letI : Field k := Ideal.Quotient.field p.asIdeal
   letI : Fintype k := Fintype.ofFinite _
-  have hcard : Fintype.card k = p.asIdeal.absNorm := (Nat.card_eq_fintype_card (α := k)).symm
+  have hcard : Fintype.card k = p.asIdeal.absNorm := by
+    rw [Ideal.absNorm_eq_natCard, Nat.card_eq_fintype_card]
   have hq : (p.asIdeal.absNorm : k) = 0 := hcard ▸ Nat.cast_card_eq_zero k
   have hn := (ne_zero_or_ne_zero_of_nat_coprime (A := k) hp).resolve_left (not_not.mpr hq)
   exact hn (by simpa only [map_natCast] using (Ideal.Quotient.eq_zero_iff_mem.mpr h))
@@ -101,10 +106,10 @@ private theorem tameLift_norm (n : ℕ+) (hn : ValuativeRel.valuation C ((n : �
   exact ((valuation_lt_iff_norm_lt p _ _).mp hv).trans_le (norm_one.le)
 
 
-private abbrev compEquiv := (relativeFinitePlaceCompletionAlgEquiv p).toRingEquiv
+abbrev compEquiv := (finitePlaceCompletionAlgEquiv p).toRingEquiv
 
 private theorem norm_compEquiv (x : C) : ‖compEquiv p x‖ = ‖x‖ :=
-  relativeFinitePlaceCompletionRingEquiv_norm p x
+  (finitePlaceCompletionRingHom_isometry p).norm_map_of_map_zero (map_zero _) x
 
 variable (n : ℕ+) {ζ : F} (hζ : IsPrimitiveRoot ζ (n : ℕ))
 

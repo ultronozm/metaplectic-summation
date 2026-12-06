@@ -1,9 +1,14 @@
-import MetaplecticSummation.ArchimedeanPlancherel
-import MetaplecticSummation.ArchimedeanInversion
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+module
+
+public import MetaplecticSummation.ArchimedeanPlancherel
+public import MetaplecticSummation.ArchimedeanInversion
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 
 /-! Ordinary Fourier transformation on Schwartz space for the chosen local
 character and Haar measure at a real or complex place. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory InnerProductSpace
@@ -15,7 +20,7 @@ local notation "vi" => (Sum.inl w : Place F)
 local notation "K" => LocalField F vi
 local notation "dx" => selfDual F d.character vi
 
-private theorem arch_hat_coordinates {L : Type} [RCLike L] (e : w.Completion ≃+* L) (he : Isometry e)
+theorem arch_hat_coordinates {L : Type} [RCLike L] (e : w.Completion ≃+* L) (he : Isometry e)
     {f : K → ℂ} (g : SchwartzMap L ℂ) (hg : ∀ x, f x = g (e x)) :
     ∃ G : SchwartzMap L ℂ, ∀ x, d.hat vi f x = G (e x) := by
   let i : K ≃ᵢ L := ⟨e.toEquiv,he⟩

@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Twisted sums of Gauss sums of order n: advertised statements
@@ -22,6 +24,8 @@ The weights on the dual side are given by the explicit integral of
 Proposition 10.8 at `λ = 1` (formula (10.15)), not by the Schwartz space of the
 paper, so the statements do not depend on §§3–9.
 -/
+
+@[expose] public section
 
 noncomputable section
 

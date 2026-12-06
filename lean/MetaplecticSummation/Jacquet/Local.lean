@@ -1,4 +1,8 @@
-import MetaplecticSummation.Jacquet.ArchLift
+module
+
+public import MetaplecticSummation.Jacquet.ArchLift
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

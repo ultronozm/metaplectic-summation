@@ -1,9 +1,13 @@
-import MetaplecticSummation.Marginals.Basic
-import MetaplecticSummation.LineIntegral
-import MetaplecticSummation.WildSymbols
-import MetaplecticSummation.ArchimedeanLines
+module
+
+public import MetaplecticSummation.Marginals.Basic
+public import MetaplecticSummation.LineIntegral
+public import MetaplecticSummation.WildSymbols
+public import MetaplecticSummation.ArchimedeanLines
 
 /-! The multiplicative difference integral in the converse marginal identity of Appendix A. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -13,22 +17,22 @@ open Classical
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)
 
 /-- The density of a weight with respect to additive self-dual measure. -/
-private def lineDensity (v : Place F) (W : Weight v) (z : LocalField F v) : ℂ :=
+def marginalLineDensity (v : Place F) (W : Weight v) (z : LocalField F v) : ℂ :=
   if hz : z ≠ 0 then W (Units.mk0 z hz) / (modulus F v z : ℂ) else 0
 
 def LineIntegrable (v : Place F) (W : Weight v) : Prop :=
-  Integrable (lineDensity v W) (selfDual F d.character v)
+  Integrable (marginalLineDensity v W) (selfDual F d.character v)
 
 omit [NeZero n] in
-private theorem lineIntegral_sub (v : Place F) {W V : Weight v} (hW : d.LineIntegrable v W)
+theorem lineIntegral_sub (v : Place F) {W V : Weight v} (hW : d.LineIntegrable v W)
     (hV : d.LineIntegrable v V) : d.lineIntegral v (W-V) = d.lineIntegral v W - d.lineIntegral v V := by
-  change _ = (∫ z, lineDensity v W z ∂(selfDual F d.character v)) -
-    ∫ z, lineDensity v V z ∂(selfDual F d.character v)
+  change _ = (∫ z, marginalLineDensity v W z ∂(selfDual F d.character v)) -
+    ∫ z, marginalLineDensity v V z ∂(selfDual F d.character v)
   rw [← integral_sub hW hV]
   unfold lineIntegral
   apply integral_congr_ae
   filter_upwards with z
-  by_cases hz : z ≠ 0 <;> simp [lineDensity,hz,sub_div]
+  by_cases hz : z ≠ 0 <;> simp [marginalLineDensity,hz,sub_div]
 
 /-- The integrand defining Lᵧ(b) with the second Hilbert-symbol argument a = −sy. -/
 def marginalDifference (v : Place F) (f : LocalField F v → ℂ) (a b : (LocalField F v)ˣ) : Weight v :=
@@ -46,12 +50,12 @@ theorem marginalDifference_finite_integrable (p : IsDedekindDomain.HeightOneSpec
   obtain ⟨hl,hk⟩ : IsLocallyConstant f ∧ HasCompactSupport f := hf
   let g (z : K) := f (b.val*z) - f z
   let factor (z : K) : ℂ := if hz : z ≠ 0 then d.symbol v (Units.mk0 z hz) a / (‖z‖ : ℂ) else 0
-  have eqn : lineDensity v (d.marginalDifference v f a b) = factor * g := by
+  have eqn : marginalLineDensity v (d.marginalDifference v f a b) = factor * g := by
     funext z
-    by_cases hz : z ≠ 0 <;> simp [lineDensity,marginalDifference,factor,g,hz,v,modulus,mul_div_right_comm]
+    by_cases hz : z ≠ 0 <;> simp [marginalLineDensity,marginalDifference,factor,g,hz,v,modulus,mul_div_right_comm]
   have hg : HasCompactSupport g := (hk.comp_smul b.ne_zero).sub hk
   have hcg : Continuous g := (hl.continuous.comp (continuous_const.mul continuous_id)).sub hl.continuous
-  change Integrable (lineDensity v (d.marginalDifference v f a b)) dx
+  change Integrable (marginalLineDensity v (d.marginalDifference v f a b)) dx
   rw [eqn]
   apply Continuous.integrable_of_hasCompactSupport _ hg.mul_left
   apply continuous_iff_continuousAt.mpr

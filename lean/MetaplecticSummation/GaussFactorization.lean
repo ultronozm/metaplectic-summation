@@ -1,8 +1,12 @@
-import MetaplecticSummation.ResidueCRT
-import Mathlib.Algebra.Group.Pi.Units
+module
+
+public import MetaplecticSummation.ResidueCRT
+public import Mathlib.Algebra.Group.Pi.Units
 
 /-! Factorization of the global Gauss sum into the local Gauss–Ramanujan
 sums for the scaled character, as used in the product of basic functions. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -11,18 +15,18 @@ open Classical
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)
 variable {S : Finset (Place F)} (b c : NonzeroInteger S)
 
-private abbrev loc (p : modulusPrimes c) : Place F := Sum.inr p.val
-private abbrev modulusUnit (p : modulusPrimes c) : (p.val.adicCompletion F)ˣ :=
+abbrev loc (p : modulusPrimes c) : Place F := Sum.inr p.val
+abbrev modulusUnit (p : modulusPrimes c) : (p.val.adicCompletion F)ˣ :=
   atPlace (loc c p) (fieldUnit c)
 
-private def factor (p : modulusPrimes c) (u : (LocalResidue c p)ˣ) : ℂ :=
+def factor (p : modulusPrimes c) (u : (LocalResidue c p)ˣ) : ℂ :=
   (d.scaled (fieldUnit b)).residueTerm p.val (modulusUnit c p)
     ((Quotient.out u.val : p.val.adicCompletionIntegers F) : p.val.adicCompletion F)
 
-private def crtUnits : (SIntegers S ⧸ Ideal.span {c.val})ˣ ≃* ((p : modulusPrimes c) → (LocalResidue c p)ˣ) :=
+def crtUnits : (SIntegers S ⧸ Ideal.span {c.val})ˣ ≃* ((p : modulusPrimes c) → (LocalResidue c p)ˣ) :=
   (Units.mapEquiv (residueCRT c).toMulEquiv).trans (MulEquiv.piUnits)
 
-private theorem factor_sum (p : modulusPrimes c) [Fintype (LocalResidue c p)ˣ] :
+theorem factor_sum (p : modulusPrimes c) [Fintype (LocalResidue c p)ˣ] :
     (∑ u, d.factor b c p u) =
       (d.scaled (fieldUnit b)).localGauss p.val (modulusUnit c p) := by
   have hnorm : ‖(modulusUnit c p).val‖ < 1 := ((mem_modulusPrimes c p.val).mp p.property).2
@@ -31,7 +35,7 @@ private theorem factor_sum (p : modulusPrimes c) [Fintype (LocalResidue c p)ˣ] 
   change _ = ∑ᶠ u : (LocalResidue c p)ˣ, d.factor b c p u
   rw [finsum_eq_sum_of_fintype]
 
-private theorem gauss_term_factorization (hS : d.GoodOutside S)
+theorem gauss_term_factorization (hS : d.GoodOutside S)
     (hscaled : (d.scaled (fieldUnit b)).GoodOutside S)
     (u : (SIntegers S ⧸ Ideal.span {c.val})ˣ) (a : SIntegers S) (ha : Ideal.Quotient.mk _ a = u.val) :
     d.residue S a c.val * d.sPsi S ((b.val : F)*a/c.val) =

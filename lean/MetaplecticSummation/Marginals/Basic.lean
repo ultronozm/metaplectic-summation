@@ -1,6 +1,10 @@
-import MetaplecticSummation.FiniteRays
-import MetaplecticSummation.Schwartz
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+module
+
+public import MetaplecticSummation.FiniteRays
+public import MetaplecticSummation.Schwartz
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

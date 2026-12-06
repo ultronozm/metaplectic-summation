@@ -1,8 +1,13 @@
-import MetaplecticSummation.Jacquet.Kernel
-import MetaplecticSummation.LocalPowerClasses
-import MetaplecticSummation.Jacquet.TestBump
+module
+
+public import MetaplecticSummation.Jacquet.Kernel
+public import MetaplecticSummation.LocalPowerClasses
+public import MetaplecticSummation.Jacquet.TestBump
 
 /-! Local power-class moments for the global line summation formula. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open MeasureTheory NumberField Filter Set Metric
@@ -157,7 +162,7 @@ def testWeights (v : Place F) : Submodule ℂ (Weight v) :=
         intro i _; cases i <;> first | exact hx | exact hy
       simpa [f,z,add_comm] using testWeight_sum v Finset.univ z f h)
 
-private theorem classMoment_integrable (v : Place F) (W : testWeights v) (b : PowerClass n v) :
+theorem classMoment_integrable (v : Place F) (W : testWeights v) (b : PowerClass n v) :
     Integrable (fun x : (LocalField F v)ˣ => if QuotientGroup.mk x = b then
       W.val x * ((modulus F v x.val ^ (1 / (n : ℝ)) : ℝ) : ℂ) else 0) (d.lineMeasure v) := by
   have hW : TestWeight v W.val := W.property

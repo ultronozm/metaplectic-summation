@@ -1,17 +1,22 @@
-import MetaplecticSummation.FourierCoefficients.Unfolding
-import MetaplecticSummation.AdelicFourierIntegrals
+module
+
+public import MetaplecticSummation.FourierCoefficients.Unfolding
+public import MetaplecticSummation.AdelicFourierIntegrals
 
 /-! Local factors of the adelic Fourier coefficients in Lemma B.2. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain MeasureTheory Filter
 open Classical
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)
 
-private def slopeFactor (Φ : ∀ v, d.schwartz v) (x : Fˣ) (v : Place F) (u : LocalField F v) :=
+def slopeFactor (Φ : ∀ v, d.schwartz v) (x : Fˣ) (v : Place F) (u : LocalField F v) :=
   (Φ v).val.1 (atPlace v x) ((atPlace v x).val*u)
 
-private theorem slopeFactor_finite (Φ : ∀ v, d.schwartz v) (x : Fˣ) (p : Prime F) :
+theorem slopeFactor_finite (Φ : ∀ v, d.schwartz v) (x : Fˣ) (p : Prime F) :
     Bruhat (.inr p) (d.slopeFactor Φ x (.inr p)) := by
   let v : Place F := .inr p
   let c := atPlace v x
@@ -27,7 +32,7 @@ private theorem slopeFactor_finite (Φ : ∀ v, d.schwartz v) (x : Fˣ) (p : Pri
     simpa only [xChart,dite_eq_left c.ne_zero,Units.mk0_val] using h
   exact ⟨lc'.comp_continuous e.continuous,hc.comp_homeomorph e⟩
 
-private theorem slopeFactor_basic (Φ : ∀ v, d.schwartz v) (hΦ : ∀ᶠ v in cofinite, Φ v = d.basic v) (x : Fˣ) :
+theorem slopeFactor_basic (Φ : ∀ v, d.schwartz v) (hΦ : ∀ᶠ v in cofinite, Φ v = d.basic v) (x : Fˣ) :
     ∀ᶠ p : Prime F in cofinite, ∀ t, d.slopeFactor Φ x (.inr p) t = if ‖t‖ ≤ 1 then 1 else 0 := by
   filter_upwards [(Sum.inr_injective (α := InfinitePlace F)).tendsto_cofinite.eventually hΦ,
     eventually_tame (F := F) (n := n),eventually_diagonal_norm_one x.ne_zero] with p h ht hx
@@ -90,11 +95,11 @@ theorem slope_integral_factorization (Φ : ∀ v, d.schwartz v) (hΦ : ∀ᶠ v 
       change H v = (∫ y, g y ∂selfDual F d.character v) / m v at J
       exact (mul_comm (m v) (H v)).trans ((eq_div_iff (Complex.ofReal_ne_zero.mpr (modulus_ne_zero v c))).mp J)
 
-private def slopeFourierIntegral (Φ : ∀ v, d.schwartz v) (x : Fˣ) (a : F) :=
+def slopeFourierIntegral (Φ : ∀ v, d.schwartz v) (x : Fˣ) (a : F) :=
   ∫ u : Adeles F, d.adelicSlopeSlice Φ x u * (d.character.toChar (-(algebraMap F (Adeles F) a * u)) : ℂ)
     ∂GroundTheory.Global.adeleMeasure F
 
-private theorem summable_slopeFourierIntegral (Φ : ∀ v, d.schwartz v)
+theorem summable_slopeFourierIntegral (Φ : ∀ v, d.schwartz v)
     (h : ∀ᶠ v in cofinite, Φ v = d.basic v) (a : F) :
     Summable (fun x => ‖d.slopeFourierIntegral Φ x a‖) := by
   apply (ENNReal.tsum_coe_ne_top_iff_summable_coe (f := fun x => ‖d.slopeFourierIntegral Φ x a‖₊)).mp
@@ -106,7 +111,7 @@ private theorem summable_slopeFourierIntegral (Φ : ∀ v, d.schwartz v)
     (enorm_integral_le_lintegral_enorm (μ := GroundTheory.Global.adeleMeasure F)
       (fun u : Adeles F => d.adelicSlopeSlice Φ x u * (d.character.toChar (-(algebraMap F (Adeles F) a * u)) : ℂ)))
 
-private theorem slopeFourierIntegral_zero (Φ : ∀ v, d.schwartz v)
+theorem slopeFourierIntegral_zero (Φ : ∀ v, d.schwartz v)
     (h : ∀ᶠ v in cofinite, Φ v = d.basic v) (x : Fˣ) :
     d.slopeFourierIntegral Φ x 0 = ∏ᶠ v, d.marginal v (Φ v) (atPlace v x) := by
   simpa only [neg_zero,map_zero,zero_mul,zero_div,Character.localValue_zero,mul_one,marginal,slopeFourierIntegral]

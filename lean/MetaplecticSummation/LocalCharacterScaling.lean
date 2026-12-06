@@ -1,6 +1,10 @@
-import MetaplecticSummation.RayFourier
+module
+
+public import MetaplecticSummation.RayFourier
 
 /-! Conductors and self-dual measures under scaling of the additive character. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

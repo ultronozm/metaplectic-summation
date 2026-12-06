@@ -1,9 +1,14 @@
-import MetaplecticSummation.RationalOrbits
-import GroundTheory.GlobalFields.TateThesis.AdeleMeasure
-import Mathlib.Topology.Covering.Quotient
-import Mathlib.MeasureTheory.Measure.Haar.Quotient
+module
+
+public import MetaplecticSummation.RationalOrbits
+public import GroundTheory.GlobalFields.TateThesis.AdeleMeasure
+public import Mathlib.Topology.Covering.Quotient
+public import Mathlib.MeasureTheory.Measure.Haar.Quotient
 
 /-! Discreteness of rational matrices and a Borel fundamental domain for adelic SL₂. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open NumberField IsDedekindDomain Set MeasureTheory Topology

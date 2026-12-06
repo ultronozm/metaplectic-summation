@@ -1,11 +1,17 @@
-import MetaplecticSummation.ArchimedeanCharacters
-import MetaplecticSummation.HaarNormalization
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.Fourier.LpSpace
+module
+
+public import MetaplecticSummation.ArchimedeanCharacters
+public import MetaplecticSummation.HaarNormalization
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.Fourier.LpSpace
+
 /-! Plancherel for an arbitrary nontrivial continuous unitary character of ℝ or ℂ.
 The identification of the integral and L² Fourier transforms uses test pairings
 as in OAI.MathematicalPhysics.Boltzmann.Collision.FourierL2Identification.
 See licenses/OpenAI-Lean-Apache-2.0.txt. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open MeasureTheory InnerProductSpace
@@ -41,13 +47,18 @@ theorem euclidean_integral_plancherel {f : L → ℂ} (hi : Integrable f) (h₂ 
     have hd := congrArg (fun T : 𝓢'(L,ℂ) => T s) (Lp.fourier_toTemperedDistribution_eq g)
     change (∫ x, (φ x:ℂ) * 𝓕 f x) = ∫ x, (φ x:ℂ) * G x
     calc
-      _ = ∫ x, (𝓕 s) x * f x := swap.symm
+      _ = ∫ x, s x * 𝓕 f x := by
+        simp only [s, φc, HasCompactSupport.toSchwartzMap_toFun, Function.comp_apply,
+          Complex.ofRealCLM_apply]
+      _ = ∫ x, (𝓕 s) x * f x := by rw [swap]
       _ = ∫ x, (𝓕 s) x • g x := by
         apply integral_congr_ae
         filter_upwards [h₂.coeFn_toLp] with x hx
         rw [show g x = f x from hx,smul_eq_mul]
       _ = ∫ x, s x • G x := by simpa only [G,TemperedDistribution.fourier_apply,Lp.toTemperedDistribution_apply] using hd
-      _ = _ := rfl
+      _ = _ := by
+        simp only [s, φc, HasCompactSupport.toSchwartzMap_toFun, Function.comp_apply,
+          Complex.ofRealCLM_apply, smul_eq_mul]
   have hn : eLpNorm (𝓕 f) 2 volume = eLpNorm f 2 volume := by
     rw [eLpNorm_congr_ae ae,← Lp.enorm_def,← Lp.enorm_toLp h₂]
     simpa only [ofReal_norm] using congrArg ENNReal.ofReal (Lp.norm_fourier_eq g)

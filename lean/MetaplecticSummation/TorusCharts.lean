@@ -1,8 +1,12 @@
-import MetaplecticSummation.ArchimedeanShears
-import MetaplecticSummation.FiniteFourierInversion
+module
+
+public import MetaplecticSummation.ArchimedeanShears
+public import MetaplecticSummation.FiniteFourierInversion
 
 /-! From ordinary Fourier inversion and the marginal identities to inversion
 of the two-chart transform (Appendix A), with ordinary inversion proved at finite places. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

@@ -1,16 +1,21 @@
-import MetaplecticSummation.PowerClassSupport
-import ClassFieldTheory.GlobalClassFieldTheory.GlobalClassFields.SUnitKummerNormCore
+module
+
+public import MetaplecticSummation.PowerClassSupport
+public import Nyll.ClassFieldTheory.GlobalClassFieldTheory.GlobalClassFields.SUnitKummerNormCore
 
 /-! The annihilator of the rational power classes in Appendix B, Lemma B.3. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain GlobalClassFieldTheory.ClassFieldAxiom
 open GlobalClassFieldTheory.GlobalClassFields KummerTheory
 open Classical
 variable {F : Type} [Field F] [NumberField F]
-private abbrev PrimeSet (F : Type) [Field F] := Finset (HeightOneSpectrum (𝓞 F))
+abbrev PrimeSet (F : Type) [Field F] := Finset (HeightOneSpectrum (𝓞 F))
 
-private def allInfinite (T : PrimeSet F) : Finset (Place F) := Finset.univ.disjSum T
+def allInfinite (T : PrimeSet F) : Finset (Place F) := Finset.univ.disjSum T
 
 private theorem norm_rational_unit_iff (p : HeightOneSpectrum (𝓞 F)) (a : Fˣ) :
     ‖(atPlace (.inr p) a).val‖ = 1 ↔ p.valuation F a.val = 1 := by
@@ -18,7 +23,7 @@ private theorem norm_rational_unit_iff (p : HeightOneSpectrum (𝓞 F)) (a : Fˣ
   rw [Valued.toNormedField.norm_eq_one_iff]
   exact Iff.of_eq (congrArg (· = 1) (HeightOneSpectrum.valuedAdicCompletion_eq_valuation' p a.val))
 
-private def localizeSUnit (m : ℕ+) (T : PrimeSet F) :
+def localizeSUnit (m : ℕ+) (T : PrimeSet F) :
     SUnitGroup (K := F) (T ∪ ∅) →* ((v : allInfinite T) → PowerClass (m : ℕ) v.val) :=
   (((restrictPowerClass (n := (m : ℕ)) (allInfinite T)).comp (rationalClassMap (m : ℕ) F)).comp (QuotientGroup.mk' _)).comp
     (SUnitGroup (K := F) (T ∪ ∅)).subtype
@@ -75,7 +80,7 @@ private theorem localizeSUnit_ker (m : ℕ+) (T : PrimeSet F) :
     · exact hinf w ▸ hi w
     · exact hfin p ▸ hp p (by simpa [allInfinite] using h)
 
-private def supportClassesEquiv (m : ℕ+) (T : PrimeSet F) :
+def supportClassesEquiv (m : ℕ+) (T : PrimeSet F) :
     ((v : allInfinite T) → PowerClass (m : ℕ) v.val) ≃
       ((w : InfinitePlace F) → PowerClass (m : ℕ) (.inl w)) × ((p : T) → PowerClass (m : ℕ) (.inr p.val)) where
   toFun f := (fun w => f ⟨.inl w,by simp [allInfinite]⟩, fun p => f ⟨.inr p.val,by simpa [allInfinite] using p.property⟩)

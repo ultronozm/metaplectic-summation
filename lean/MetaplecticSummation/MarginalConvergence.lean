@@ -1,5 +1,9 @@
-import MetaplecticSummation.Marginals.DifferenceConvergence
-import MetaplecticSummation.TestedMarginal
+module
+
+public import MetaplecticSummation.Marginals.DifferenceConvergence
+public import MetaplecticSummation.TestedMarginal
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

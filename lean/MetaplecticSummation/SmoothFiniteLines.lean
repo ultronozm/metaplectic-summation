@@ -1,10 +1,14 @@
-import MetaplecticSummation.FiniteLines
-import MetaplecticSummation.WildSymbols
-import MetaplecticSummation.PowerSubgroup
-import MetaplecticSummation.Shears
+module
+
+public import MetaplecticSummation.FiniteLines
+public import MetaplecticSummation.WildSymbols
+public import MetaplecticSummation.PowerSubgroup
+public import MetaplecticSummation.Shears
 
 /-! Smooth extension of the line integrands at the axes and local constancy
 under integration at a finite place (Lemma 4.2(iii)). -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson
@@ -51,7 +55,7 @@ theorem liftUnit_continuousAt {x : K} (hx : x ≠ 0) : ContinuousAt liftUnit x :
 
 /-- On the missing axis use the other chart. At the deleted origin both chart
 extensions are zero. -/
-private def extendedIntegrand (H : LineSymbol K n) (f : Charts K) (x y : K) (c : Kˣ) : ℂ :=
+def extendedIntegrand (H : LineSymbol K n) (f : Charts K) (x y : K) (c : Kˣ) : ℂ :=
   if x = 0 then yChart f (x,y) else f.1 (liftUnit x) y * (H.pairing (liftUnit x) c : ℂ)
 
 private theorem extendedIntegrand_outside (H : LineSymbol K n) {f : Charts K} {x y : K}

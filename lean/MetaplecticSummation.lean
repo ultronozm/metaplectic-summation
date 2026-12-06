@@ -1,29 +1,33 @@
-import MetaplecticSummation.Inversion
-import MetaplecticSummation.ArchimedeanSmoothness
-import MetaplecticSummation.ArchimedeanRays
-import MetaplecticSummation.Jacquet.ArchDecay
-import MetaplecticSummation.UnitTransformBounds
-import MetaplecticSummation.Jacquet.FiniteShear
-import MetaplecticSummation.LocalWeights
-import MetaplecticSummation.BasicMarginals
-import MetaplecticSummation.FourierCoefficients
-import MetaplecticSummation.DegreeOneBoundary
-import MetaplecticSummation.FiniteLines
-import MetaplecticSummation.Schwartz.FourierStability
-import MetaplecticSummation.WildSymbols
-import MetaplecticSummation.PowerSubgroup
-import MetaplecticSummation.Marginals
-import MetaplecticSummation.LeadingAction
-import MetaplecticSummation.ArchimedeanDifference
-import MetaplecticSummation.HilbertUniqueness
-import MetaplecticSummation.AdditivePoisson
-import MetaplecticSummation.RationalLifts
-import MetaplecticSummation.TranslatedConstantTerm
-import MetaplecticSummation.FiniteAdelicTests
-import MetaplecticSummation.Reduction.Vanishing
-import MetaplecticSummation.Reduction.SiegelIntegral
-import MetaplecticSummation.Reduction.CompactBounds
-import MetaplecticSummation.Cusp.Localization
-import MetaplecticSummation.Marginals.ArchimedeanDifferenceBounds
-import MetaplecticSummation.Marginals.ArchimedeanRootSum
-import MetaplecticSummation.Marginals.ArchimedeanPowerRoots
+module
+
+public import MetaplecticSummation.Inversion
+public import MetaplecticSummation.ArchimedeanSmoothness
+public import MetaplecticSummation.ArchimedeanRays
+public import MetaplecticSummation.Jacquet.ArchDecay
+public import MetaplecticSummation.UnitTransformBounds
+public import MetaplecticSummation.Jacquet.FiniteShear
+public import MetaplecticSummation.LocalWeights
+public import MetaplecticSummation.BasicMarginals
+public import MetaplecticSummation.FourierCoefficients
+public import MetaplecticSummation.DegreeOneBoundary
+public import MetaplecticSummation.FiniteLines
+public import MetaplecticSummation.Schwartz.FourierStability
+public import MetaplecticSummation.WildSymbols
+public import MetaplecticSummation.PowerSubgroup
+public import MetaplecticSummation.Marginals
+public import MetaplecticSummation.LeadingAction
+public import MetaplecticSummation.ArchimedeanDifference
+public import MetaplecticSummation.HilbertUniqueness
+public import MetaplecticSummation.AdditivePoisson
+public import MetaplecticSummation.RationalLifts
+public import MetaplecticSummation.TranslatedConstantTerm
+public import MetaplecticSummation.FiniteAdelicTests
+public import MetaplecticSummation.Reduction.Vanishing
+public import MetaplecticSummation.Reduction.SiegelIntegral
+public import MetaplecticSummation.Reduction.CompactBounds
+public import MetaplecticSummation.Cusp.Localization
+public import MetaplecticSummation.Marginals.ArchimedeanDifferenceBounds
+public import MetaplecticSummation.Marginals.ArchimedeanRootSum
+public import MetaplecticSummation.Marginals.ArchimedeanPowerRoots
+
+@[expose] public section

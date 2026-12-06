@@ -1,6 +1,11 @@
-import MetaplecticSummation.Reduction.OrbitDomain
+module
+
+public import MetaplecticSummation.Reduction.OrbitDomain
 
 /-! Unfolding from SL₂(F) to N(F) with measures induced by a common adelic Haar measure. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open MeasureTheory Set Topology NumberField
@@ -22,13 +27,13 @@ local notation "ρ" => (Quotient.mk _ : G → Y)
 def slQuotientMeasure (μ : Measure G) : Measure X := Measure.map π (μ.restrict (rationalSLDomain F))
 def unipotentQuotientMeasure (μ : Measure G) : Measure Y := Measure.map ρ (μ.restrict (rationalUnipotentDomain F))
 
-private def cosetRightMul (γ : Γ) : Q ≃ Q :=
+def cosetRightMul (γ : Γ) : Q ≃ Q :=
   Quotient.congr (Equiv.mulRight γ) fun a b => by
     simp only [QuotientGroup.rightRel_apply]
     change _ ↔ b*γ*(a*γ)⁻¹ ∈ upperUnipotent F
     rw [mul_inv_rev,← mul_assoc,mul_inv_cancel_right]
 
-private def orbitTranslate (x : G) : Q → Y :=
+def orbitTranslate (x : G) : Q → Y :=
   Quotient.lift (fun a : Γ => ρ (ι a*x)) fun a b h => by
     apply Quotient.sound
     apply QuotientGroup.rightRel_apply.mpr
@@ -38,7 +43,7 @@ private def orbitTranslate (x : G) : Q → Y :=
 private theorem orbitTranslate_out (x : G) (q : Q) : orbitTranslate F x q = ρ (ι q.out*x) :=
   (congrArg (orbitTranslate F x) (Quotient.out_eq q)).symm
 
-private theorem orbitTranslate_mul (x : G) (γ : Γ) (q : Q) :
+theorem orbitTranslate_mul (x : G) (γ : Γ) (q : Q) :
     orbitTranslate F (ι γ*x) q = orbitTranslate F x (cosetRightMul F γ q) := by
   induction q using Quotient.inductionOn with | _ a => _
   change ρ (ι a*(ι γ*x)) = ρ (ι (a*γ)*x)

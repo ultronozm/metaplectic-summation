@@ -1,9 +1,14 @@
-import MetaplecticSummation.FourierDifferences
-import MetaplecticSummation.FiniteFourierInversion
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.CompactlySupported
+module
+
+public import MetaplecticSummation.FourierDifferences
+public import MetaplecticSummation.FiniteFourierInversion
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
 
 /-! Polarization of the local self-dual normalization and Fourier inversion on test functions. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open MeasureTheory NumberField ComplexConjugate CompactlySupported
@@ -12,7 +17,7 @@ variable {F : Type} [Field F] [NumberField F] {n : ℕ} (d : Datum F n) (v : Pla
 local notation "K" => LocalField F v
 local notation "dxᵥ" => selfDual F d.character v
 
-private theorem eLpNorm_hat (f : C_c(K, ℂ)) : eLpNorm (d.hat v f) 2 dxᵥ = eLpNorm f 2 dxᵥ := by
+theorem eLpNorm_hat (f : C_c(K, ℂ)) : eLpNorm (d.hat v f) 2 dxᵥ = eLpNorm f 2 dxᵥ := by
   have hp := (existsUnique_selfDual F d.character v).exists.choose_spec.2 f f.continuous f.hasCompactSupport
   letI : (dxᵥ).IsAddHaarMeasure := (existsUnique_selfDual F d.character v).exists.choose_spec.1
   rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)
@@ -37,12 +42,12 @@ theorem hat_injective_compact (f g : C_c(K, ℂ)) (h : d.hat v f = d.hat v g) : 
   ext y
   exact sub_eq_zero.mp (congrFun eqn y)
 
-private theorem compact_hat_memLp (f : C_c(K, ℂ)) : MemLp (d.hat v f) 2 dxᵥ := by
+theorem compact_hat_memLp (f : C_c(K, ℂ)) : MemLp (d.hat v f) 2 dxᵥ := by
   letI : (dxᵥ).IsAddHaarMeasure := (existsUnique_selfDual F d.character v).exists.choose_spec.1
   exact (d.eLpNorm_hat v f).trans_lt (f.continuous.memLp_of_hasCompactSupport f.hasCompactSupport)
 
 /-- Send a compactly supported continuous test to its Fourier integral in L². -/
-private def compactFourierL2 : C_c(K, ℂ) →ₗ[ℂ] Lp ℂ 2 dxᵥ := by
+def compactFourierL2 : C_c(K, ℂ) →ₗ[ℂ] Lp ℂ 2 dxᵥ := by
   letI : (dxᵥ).IsAddHaarMeasure := (existsUnique_selfDual F d.character v).exists.choose_spec.1
   let mem := d.compact_hat_memLp v
   refine { toFun := fun f => (mem f).toLp _
@@ -61,7 +66,7 @@ private def compactFourierL2 : C_c(K, ℂ) →ₗ[ℂ] Lp ℂ 2 dxᵥ := by
     rw [h,l,Pi.smul_apply,m]
     simp [hat, mul_assoc, integral_const_mul, smul_eq_mul]
 
-private def compactL2 : C_c(K, ℂ) →ₗ[ℂ] Lp ℂ 2 dxᵥ := by
+def compactL2 : C_c(K, ℂ) →ₗ[ℂ] Lp ℂ 2 dxᵥ := by
   letI : (dxᵥ).IsAddHaarMeasure := (existsUnique_selfDual F d.character v).exists.choose_spec.1
   have mem (f : C_c(K, ℂ)) : MemLp f 2 dxᵥ := f.continuous.memLp_of_hasCompactSupport f.hasCompactSupport
   exact { toFun := fun f => (mem f).toLp _, map_add' := fun f g => MemLp.toLp_add (mem f) (mem g)
@@ -86,7 +91,7 @@ theorem hat_parseval (f g : C_c(K, ℂ)) :
   · filter_upwards [aeB f, aeB g] with x hf hg
     simp [hf,hg, RCLike.inner_apply,mul_comm]
 
-private theorem localValue_neg_conj (x : K) :
+theorem localValue_neg_conj (x : K) :
     d.character.localValue F v (-x) = conj (d.character.localValue F v x) := by
   apply mul_left_cancel₀ (a := d.character.localValue F v x)
     (by intro h; have := d.character.norm_localValue v x; simp [h] at this)
@@ -94,7 +99,7 @@ private theorem localValue_neg_conj (x : K) :
     d.character.norm_localValue]
   simp
 
-private theorem compact_hat_pair [LocallyCompactSpace K] [SecondCountableTopology K] (f g : C_c(K, ℂ)) :
+theorem compact_hat_pair [LocallyCompactSpace K] [SecondCountableTopology K] (f g : C_c(K, ℂ)) :
     (∫ x, d.hat v f x * d.hat v g x ∂dxᵥ) = ∫ x, f (-x) * g x ∂dxᵥ := by
   letI : (dxᵥ).IsAddHaarMeasure := (existsUnique_selfDual F d.character v).exists.choose_spec.1
   let h : C_c(K, ℂ) :=

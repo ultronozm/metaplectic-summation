@@ -1,8 +1,12 @@
-import MetaplecticSummation.RamifiedGauss
-import MetaplecticSummation.GaussProduct
-import MetaplecticSummation.CharacterScaling
+module
+
+public import MetaplecticSummation.RamifiedGauss
+public import MetaplecticSummation.GaussProduct
+public import MetaplecticSummation.CharacterScaling
 
 /-! The local conductor factors in the epsilon constant of the twisted formula. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -39,7 +43,7 @@ private theorem norm_twist_argument {K : Type*} [NormedField K] (B P : Kˣ) {q :
   rw [Units.val_inv_eq_inv_val,Units.val_mul,Units.val_pow_eq_pow_val,norm_inv,
     norm_mul,norm_pow,hB,hP,one_mul,inv_pow,inv_inv,← pow_mul,mul_comm e]
 
-private theorem symbol_twist_argument (p : Prime F) (hp : p.asIdeal.absNorm.Coprime n)
+theorem symbol_twist_argument (p : Prime F) (hp : p.asIdeal.absNorm.Coprime n)
     (B P x : (LocalField F (.inr p))ˣ) (hB : ‖B.val‖ = 1) (hx : ‖x.val‖ = 1) :
     d.symbol (.inr p) (B*P^(n-1))⁻¹ x = d.symbol (.inr p) P x := by
   have hn : P^(n-1)*P = P^n := by rw [← pow_succ,Nat.sub_add_cancel (NeZero.pos n)]
@@ -50,7 +54,7 @@ private theorem symbol_twist_argument (p : Prime F) (hp : p.asIdeal.absNorm.Copr
   rw [map_mul,map_mul,map_pow,MonoidHom.mul_apply,MonoidHom.mul_apply,MonoidHom.pow_apply,
     d.unitPairing_pow,d.unitPairing_tame_units p hp B x hB hx,mul_one,mul_one]
 
-private theorem epsilon_factor {S : Finset (Place F)} (h : d.ClassicalSetting S)
+theorem epsilon_factor {S : Finset (Place F)} (h : d.ClassicalSetting S)
     (f b : NonzeroInteger S) (T : Twist (n := n) S f) (hb : IsCoprime b.val f.val) (p : T.primes) :
     let v : Place F := .inr p.val
     let P := atPlace v (fieldUnit f)
@@ -177,7 +181,9 @@ theorem compact_open_integralUnits (p : Prime F) :
   have hopen : IsOpen (U : Set Kˣ) := by
     have ho := IsUltrametricDist.isOpen_sphere (0 : K) (one_ne_zero : (1 : ℝ) ≠ 0)
     change IsOpen (Units.val ⁻¹' {y : K | ‖y‖ = 1})
-    simpa only [Metric.sphere,dist_zero_right] using ho.preimage Units.continuous_val
+    have h2 := ho.preimage (Units.continuous_val (M := K))
+    simp only [Metric.sphere,dist_zero_right] at h2
+    exact h2
   have hcomp : IsCompact (U : Set Kˣ) := by
     apply Units.isEmbedding_val₀.isCompact_iff.mpr
     have hi : Units.val '' (U : Set Kˣ) = Metric.sphere (0 : K) 1 := by

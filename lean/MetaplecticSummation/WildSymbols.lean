@@ -1,10 +1,14 @@
-import MetaplecticSummation.PlaceApproximation
-import MetaplecticSummation.TameSymbols
-import Mathlib.Analysis.AbsoluteValue.Equivalence
-import Mathlib.NumberTheory.NumberField.ProductFormula
+module
+
+public import MetaplecticSummation.PlaceApproximation
+public import MetaplecticSummation.TameSymbols
+public import Mathlib.Analysis.AbsoluteValue.Equivalence
+public import Mathlib.NumberTheory.NumberField.ProductFormula
 
 /-! Isolating a finite-place Steinberg symbol by reciprocity. The weak
 approximation argument follows GroundTheory.GlobalFields.Adele.WeakApprox. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson
@@ -15,7 +19,7 @@ namespace Datum
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)
 
 /-- Perturbing a nonzero pair with fixed sum one preserves its symbol. -/
-private theorem eventually_same_pair (v : Place F) (a b : (LocalField F v)ˣ)
+theorem eventually_same_pair (v : Place F) (a b : (LocalField F v)ˣ)
     (hab : a.val + b.val = 1) :
     ∀ᶠ x in 𝓝 a.val, ∃ u z : (LocalField F v)ˣ, u.val = x ∧ z.val = 1 - x ∧
       d.unitPairing v u z = d.unitPairing v a b := by

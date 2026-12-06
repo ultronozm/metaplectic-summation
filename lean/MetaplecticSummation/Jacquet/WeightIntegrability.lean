@@ -1,7 +1,12 @@
-import MetaplecticSummation.LocalCharacterScaling
-import MetaplecticSummation.MultiplicativeMeasure
+module
+
+public import MetaplecticSummation.LocalCharacterScaling
+public import MetaplecticSummation.MultiplicativeMeasure
 
 /-! Integrability of weights with power decay on local units. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open MeasureTheory Set Metric

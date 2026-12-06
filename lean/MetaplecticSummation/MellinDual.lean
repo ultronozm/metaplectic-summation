@@ -1,9 +1,11 @@
-import MetaplecticSummation.TateLocal
-import MetaplecticSummation.Jacquet.ArchWeak
-import MetaplecticSummation.Jacquet.Convergence
-import MetaplecticSummation.PowerHaar
-import MetaplecticSummation.LocalPowerClasses
-import MetaplecticSummation.Marginals.Density
+module
+
+public import MetaplecticSummation.TateLocal
+public import MetaplecticSummation.Jacquet.ArchWeak
+public import MetaplecticSummation.Jacquet.Convergence
+public import MetaplecticSummation.PowerHaar
+public import MetaplecticSummation.LocalPowerClasses
+public import MetaplecticSummation.Marginals.Density
 
 /-! Proposition 10.20: the Mellin transform of W^∨ for W supported on one class βKˣⁿ.
 
@@ -12,6 +14,8 @@ the root-Fourier formula gives W^∨(dμⁿ) = |n|^{-1/2} {β,−d} |μ| V̂_d(�
 V_d(τ) = H(−τⁿ/d). Splitting Z(W^∨, ω, s) over the finitely many classes dKˣⁿ, Tate's
 equation for ω⁻ⁿ turns each piece into an integral of H over the class −d⁻¹Kˣⁿ.
 Summing, and applying Tate's equation for η = ω{β,·} to H, gives the proposition. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

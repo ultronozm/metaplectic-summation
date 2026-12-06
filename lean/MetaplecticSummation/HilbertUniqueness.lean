@@ -1,14 +1,19 @@
-import MetaplecticSummation.PlaceApproximation
-import MetaplecticSummation.HilbertTame
+module
+
+public import MetaplecticSummation.PlaceApproximation
+public import MetaplecticSummation.HilbertTame
 
 /-! Weak approximation at a finite set of finite and infinite places. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open NumberField IsDedekindDomain Filter Set
 open scoped Topology
 variable {F : Type} [Field F] [NumberField F]
 
-private def placeAbs : Place F → AbsoluteValue F ℝ
+def placeAbs : Place F → AbsoluteValue F ℝ
   | .inl w => w.1
   | .inr p => NumberField.HeightOneSpectrum.adicAbv F p
 
@@ -37,13 +42,19 @@ theorem denseRange_diagonal_places (S : Finset (Place F)) :
     DenseRange (fun x : F => fun v : S => diagonal F v.val x) := by
   let φ (v : Place F) : WithAbs (placeAbs v) → LocalField F v :=
     (diagonal F v) ∘ (WithAbs.equiv (placeAbs v))
+  have hφ (w : InfinitePlace F) : φ (.inl w) = ((↑) : WithAbs w.1 → w.Completion) := by
+    funext x
+    change algebraMap F w.Completion (WithAbs.equiv w.1 x) = _
+    rw [AbsoluteValue.Completion.algebraMap_def, WithAbs.algebraMap_right_apply,
+      Algebra.algebraMap_self_apply]
+    rfl
   have hc (v : Place F) : Continuous (φ v) := by
     cases v with
-    | inl w => exact InfinitePlace.Completion.continuous_coe w
+    | inl w => rw [hφ]; exact AbsoluteValue.Completion.continuous_coe w.1
     | inr p => exact (FinitePlace.isometry_algebraMap_adicCompletion p).continuous
   have hd (v : Place F) : DenseRange (φ v) := by
     cases v with
-    | inl w => exact InfinitePlace.Completion.denseRange_coe w
+    | inl w => rw [hφ]; exact AbsoluteValue.Completion.denseRange_coe w.1
     | inr p =>
       change DenseRange ((algebraMap F (p.adicCompletion F)) ∘ (WithAbs.equiv (placeAbs (.inr p))))
       have hd := HeightOneSpectrum.denseRange_algebraMap (K := F) p

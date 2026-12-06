@@ -1,8 +1,12 @@
-import Mathlib.Topology.Algebra.Group.Quotient
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+module
+
+public import Mathlib.Topology.Algebra.Group.Quotient
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 
 /-! Openness of the subgroup of n-th powers (§2(e)). -/
+
+@[expose] public section
 
 namespace MetaplecticPoisson
 open Filter Set

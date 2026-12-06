@@ -1,8 +1,12 @@
-import MetaplecticSummation.SmoothFiniteLines
-import MetaplecticSummation.LocalCharacters
+module
+
+public import MetaplecticSummation.SmoothFiniteLines
+public import MetaplecticSummation.LocalCharacters
 
 /-! Absolute convergence and smoothness of Definition 4.4 on finite-place
 test functions. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

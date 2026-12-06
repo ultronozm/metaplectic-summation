@@ -1,7 +1,12 @@
-import MetaplecticSummation.Places
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+module
+
+public import MetaplecticSummation.Places
+public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 
 /-! The normalized Hilbert pairing over all places of a number field. -/
+
+@[expose] public section
+
 namespace MetaplecticPoisson
 open NumberField IsDedekindDomain Filter
 variable (F : Type) [Field F] [NumberField F]

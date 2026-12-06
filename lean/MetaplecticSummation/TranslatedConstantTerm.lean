@@ -1,7 +1,12 @@
-import MetaplecticSummation.ConstantTermPoisson
-import MetaplecticSummation.RationalLifts
+module
+
+public import MetaplecticSummation.ConstantTermPoisson
+public import MetaplecticSummation.RationalLifts
 
 /-! The translated constant terms in the proof of Proposition B.6. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField Filter MeasureTheory
@@ -53,7 +58,7 @@ theorem translated_constant_coefficients_eq (Φ : ∀ v, d.schwartz v) (g : ∀ 
 local instance : MeasurableSpace (AdeleQuotient F) := borel _
 local instance : BorelSpace (AdeleQuotient F) := ⟨rfl⟩
 
-private theorem quotientIntegrand_zero_theta (Φ : ∀ v, d.schwartz v)
+theorem quotientIntegrand_zero_theta (Φ : ∀ v, d.schwartz v)
     (hf : ∀ᶠ v in cofinite, Φ v = d.basic v) (u : Adeles F) :
     d.quotientIntegrand Φ 0 (QuotientAddGroup.mk u) =
       d.theta (d.coverAction (d.upperLift u) (d.upperLift_restricted u) (d.pure Φ hf)) := by

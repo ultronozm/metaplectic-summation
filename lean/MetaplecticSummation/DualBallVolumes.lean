@@ -1,9 +1,14 @@
-import MetaplecticSummation.FourierOrthogonality
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Mathlib.Analysis.Normed.Field.Ultra
-import Mathlib.Topology.LocallyConstant.Basic
+module
+
+public import MetaplecticSummation.FourierOrthogonality
+public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
+public import Mathlib.Analysis.Normed.Field.Ultra
+public import Mathlib.Topology.LocallyConstant.Basic
 
 /-! Haar normalization by the volumes of a ball and its character annihilator. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open MeasureTheory MeasureTheory.Measure Metric Set Filter

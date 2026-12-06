@@ -1,8 +1,12 @@
-import MetaplecticSummation.HilbertTame
-import MetaplecticSummation.TameSymbols
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+module
+
+public import MetaplecticSummation.HilbertTame
+public import MetaplecticSummation.TameSymbols
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 
 /-! Nondegeneracy of the Hilbert pairing on power classes at tame finite places. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -14,8 +18,8 @@ local notation "K" => p.adicCompletion F
 local notation "O" => p.adicCompletionIntegers F
 local notation "k" => ResidueField O
 local notation "N" => p.asIdeal.absNorm - 1
-private abbrev residueUnits : Oˣ →* kˣ := Units.map (IsLocalRing.residue O).toMonoidHom
-private abbrev includeUnits : Oˣ →* Kˣ := Units.map (p.adicCompletionIntegers F).subtype.toMonoidHom
+abbrev residueUnits : Oˣ →* kˣ := Units.map (IsLocalRing.residue O).toMonoidHom
+abbrev includeUnits : Oˣ →* Kˣ := Units.map (p.adicCompletionIntegers F).subtype.toMonoidHom
 local notation "red" => residueUnits p
 local notation "inc" => includeUnits p
 
@@ -86,7 +90,7 @@ private theorem tame_coordinates (hp : p.asIdeal.absNorm.Coprime n) (π : Kˣ)
 
 /-- Tame normalization pairs a uniformizer and a residue generator to an
 element of exact order n. Reduction detects that order. -/
-private theorem tame_generator_order (hp : p.asIdeal.absNorm.Coprime n) (π : Kˣ)
+theorem tame_generator_order (hp : p.asIdeal.absNorm.Coprime n) (π : Kˣ)
     (hπ : ‖π.val‖ = (p.asIdeal.absNorm : ℝ)⁻¹) (G : Oˣ) (hg : ∀ x, x ∈ Subgroup.zpowers (red G)) :
     orderOf (d.unitPairing (.inr p) π (inc G)) = n := by
   have hgorder : orderOf (red G) = N := by

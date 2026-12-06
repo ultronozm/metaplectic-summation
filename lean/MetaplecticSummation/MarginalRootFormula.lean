@@ -1,5 +1,9 @@
-import MetaplecticSummation.Marginals.RootSum
-import MetaplecticSummation.MarginalConvergence
+module
+
+public import MetaplecticSummation.Marginals.RootSum
+public import MetaplecticSummation.MarginalConvergence
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

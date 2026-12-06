@@ -1,6 +1,11 @@
-import MetaplecticSummation.Reduction.CompactBounds
+module
+
+public import MetaplecticSummation.Reduction.CompactBounds
 
 /-! Local sizes of rows in the cusp and the compact set of conjugated upper unipotents. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open NumberField IsDedekindDomain Set Filter

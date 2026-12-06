@@ -1,7 +1,11 @@
-import MetaplecticSummation.BasicShears
-import MetaplecticSummation.RayFourier
+module
+
+public import MetaplecticSummation.BasicShears
+public import MetaplecticSummation.RayFourier
 
 /-! The primitive layer of the explicit basic vector in §6. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -12,17 +16,17 @@ variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F 
 local notation "v" => (Sum.inr p : Place F)
 local notation "K" => LocalField F v
 local notation "q" => (p.asIdeal.absNorm : ℝ)
-private def shellRadius (k : ℕ) := (q^(n*k))⁻¹
-private def shellValue (k : ℕ) := (p.asIdeal.absNorm : ℂ)^((n-1)*k)
-private def basicWeight (r : ℝ) := ∑' k, if r = shellRadius (n := n) p k then shellValue (n := n) p k else 0
-local notation "R" => shellRadius (n := n) p
-local notation "W" => shellValue (n := n) p
-local notation "w" => basicWeight (n := n) p
+def primitiveShellRadius (k : ℕ) := (q^(n*k))⁻¹
+def primitiveShellValue (k : ℕ) := (p.asIdeal.absNorm : ℂ)^((n-1)*k)
+def primitiveBasicWeight (r : ℝ) := ∑' k, if r = primitiveShellRadius (n := n) p k then primitiveShellValue (n := n) p k else 0
+local notation "R" => primitiveShellRadius (n := n) p
+local notation "W" => primitiveShellValue (n := n) p
+local notation "w" => primitiveBasicWeight (n := n) p
 
-private def basicPhase (x : Kˣ) (y : K) : ℂ := if ‖y‖ ≤ ‖x.val‖ then 1 else if hy : y ≠ 0 then d.symbol v x (Units.mk0 y hy) else 0
+def primitiveBasicPhase (x : Kˣ) (y : K) : ℂ := if ‖y‖ ≤ ‖x.val‖ then 1 else if hy : y ≠ 0 then d.symbol v x (Units.mk0 y hy) else 0
 
-private theorem basic_X_weight (x : Kˣ) (y : K) :
-    (d.basicCharts p).1 x y = w (max ‖x.val‖ ‖y‖) * d.basicPhase p x y := by
+theorem basic_X_weight (x : Kˣ) (y : K) :
+    (d.basicCharts p).1 x y = w (max ‖x.val‖ ‖y‖) * d.primitiveBasicPhase p x y := by
   rfl
 
 private theorem weighted_chart_lc {L : Type} [NontriviallyNormedField L] [IsUltrametricDist L]
@@ -50,8 +54,8 @@ private theorem weighted_chart_lc {L : Type} [NontriviallyNormedField L] [IsUltr
     simp only [liftUnit,dif_pos hn,dif_pos hz] at hs
     simp only [ha,hb,dif_pos hn,dif_pos hz,hs]
 
-private theorem weighted_chart_locallyConstant (V : ℝ → ℂ) :
-    IsLocallyConstant (fun z : Kˣ × K => V (max ‖z.1.val‖ ‖z.2‖) * d.basicPhase p z.1 z.2) := by
+theorem weighted_chart_locallyConstant (V : ℝ → ℂ) :
+    IsLocallyConstant (fun z : Kˣ × K => V (max ‖z.1.val‖ ‖z.2‖) * d.primitiveBasicPhase p z.1 z.2) := by
   letI := FinitePlace.nontriviallyNormedCompletion p
   exact weighted_chart_lc (L := p.adicCompletion F) (d.symbol v) ((d.locallyConstant_unitPairing v).comp Units.val) V
 
@@ -68,15 +72,15 @@ theorem basicCharts_locallyConstant :
 
 /-- The restriction of the basic vector to the primitive vectors of the local integers. -/
 def primitiveCharts : Charts K :=
-  (fun x y => if max ‖x.val‖ ‖y‖ = 1 then d.basicPhase p x y else 0,
-    fun x y => if max ‖y.val‖ ‖x‖ = 1 then d.basicPhase p y x else 0)
+  (fun x y => if max ‖x.val‖ ‖y‖ = 1 then d.primitiveBasicPhase p x y else 0,
+    fun x y => if max ‖y.val‖ ‖x‖ = 1 then d.primitiveBasicPhase p y x else 0)
 
 private theorem weight_eq_one : w 1 = 1 := by
   have hq : 1 < q := by exact_mod_cast NumberField.HeightOneSpectrum.one_lt_absNorm p
   have hzero (k : ℕ) (hk : k ≠ 0) : (1 : ℝ) ≠ R k :=
     ne_of_gt (inv_lt_one_of_one_lt₀ (one_lt_pow₀ hq (Nat.mul_ne_zero (NeZero.ne n) hk)))
-  rw [basicWeight,tsum_eq_single 0 (fun k hk => if_neg (hzero k hk))]
-  simp [shellRadius,shellValue]
+  rw [primitiveBasicWeight,tsum_eq_single 0 (fun k hk => if_neg (hzero k hk))]
+  simp [primitiveShellRadius,primitiveShellValue]
 
 theorem primitive_test (hp : p.asIdeal.absNorm.Coprime n) : d.primitiveCharts p ∈ d.testSet v := by
   let V (r : ℝ) : ℂ := if r = 1 then 1 else 0
@@ -125,24 +129,24 @@ private theorem weight_recursion (r : ℝ) :
         (fun h => hj (Finset.mem_singleton.mpr (hanti.injective (h.symm.trans hk)))))
     · exact summable_of_ne_finset_zero (s := ∅) (fun j _ => if_neg (not_exists.mp h j))
   have hr (k : ℕ) : q^n*r = R k ↔ r = R (k+1) := by
-    rw [shellRadius,shellRadius,Nat.mul_succ,pow_add,mul_inv_rev]
+    rw [primitiveShellRadius,primitiveShellRadius,Nat.mul_succ,pow_add,mul_inv_rev]
     constructor <;> intro h <;> field_simp at h ⊢ <;> linear_combination h
   have hs (k : ℕ) : Q * (if q^n*r = R k then W k else 0) = term (k+1) := by
     simp only [term,if_congr (hr k) rfl rfl,mul_ite,mul_zero]
     congr 1
-    rw [show W (k+1) = W k * Q by simp only [Q,shellValue,Nat.mul_succ,pow_add],mul_comm]
+    rw [show W (k+1) = W k * Q by simp only [Q,primitiveShellValue,Nat.mul_succ,pow_add],mul_comm]
   change (∑' k, term k) - Q * (∑' k, if q^n*r = R k then W k else 0) = _
   rw [← tsum_mul_left]
   simp_rw [hs]
   rw [← ht.sum_add_tsum_nat_add 1,Finset.sum_range_one,add_sub_cancel_right]
-  simp [term,shellRadius,shellValue]
+  simp [term,primitiveShellRadius,primitiveShellValue]
 
-private theorem phase_dilate (a x : Kˣ) (y : K) : d.basicPhase p (a^n*x) (a.val^n*y) = d.basicPhase p x y := by
+theorem phase_dilate (a x : Kˣ) (y : K) : d.primitiveBasicPhase p (a^n*x) (a.val^n*y) = d.primitiveBasicPhase p x y := by
   let H := d.unitPairing v
   have ht (r s : Kˣ) : (H r s)^n = 1 := d.unitPairing_pow _ _ _
   have he : ‖a.val^n*y‖ ≤ ‖(a^n*x).val‖ ↔ ‖y‖ ≤ ‖x.val‖ := by
     simp only [Units.val_mul,Units.val_pow_eq_pow_val,norm_mul,norm_pow,mul_le_mul_iff_right₀ (pow_pos (norm_pos_iff.mpr a.ne_zero) n)]
-  unfold basicPhase
+  unfold primitiveBasicPhase
   rw [if_congr he rfl rfl]
   by_cases h : ‖y‖ ≤ ‖x.val‖
   · simp [h]

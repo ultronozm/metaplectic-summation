@@ -1,4 +1,6 @@
-import MetaplecticSummation.ArchimedeanSmoothness
+module
+
+public import MetaplecticSummation.ArchimedeanSmoothness
 
 /-! Proposition 8.1 at real and complex places: uniform bounds for the normalized rays.
 
@@ -8,6 +10,8 @@ chart and μ ∈ F^×. For a test section this is the rapid decay of the chart a
 and at infinity. For a transformed test section the ray formula identifies the ray with the
 Fourier transform of the Radon slice. Its derivatives in v are the Fourier transforms of the
 v-derivatives of the slice, and these form a bounded Schwartz family by Lemma 4.2(iii). -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

@@ -1,7 +1,11 @@
-import MetaplecticSummation.WildSymbols
-import MetaplecticSummation.LocalCharacters
+module
+
+public import MetaplecticSummation.WildSymbols
+public import MetaplecticSummation.LocalCharacters
 
 /-! The Fourier transform along an n-th-power ray (§4.3). -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

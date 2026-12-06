@@ -1,6 +1,10 @@
-import MetaplecticSummation.SmoothFiniteLines
+module
+
+public import MetaplecticSummation.SmoothFiniteLines
 
 /-! Integral unipotent invariance of the tame basic vector (§6). -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -13,7 +17,7 @@ local notation "v" => (Sum.inr p : Place F)
 local notation "K" => LocalField F v
 local instance : IsUltrametricDist K := inferInstanceAs (IsUltrametricDist (p.adicCompletion F))
 
-private abbrev radialWeight (r : ℝ) : ℂ := ∑' k : ℕ,
+abbrev radialWeight (r : ℝ) : ℂ := ∑' k : ℕ,
   if r = ((p.asIdeal.absNorm : ℝ)^(n*k))⁻¹ then (p.asIdeal.absNorm : ℂ)^((n-1)*k) else 0
 
 /-- Multiplying either argument by an n-th power leaves the symbol unchanged. -/
@@ -34,7 +38,7 @@ theorem symbol_one_of_norm_powers (hp : p.asIdeal.absNorm.Coprime n) (x y s t : 
   rw [← d.symbol_div_powers p x y s t]
   exact congrArg Units.val (d.unitPairing_tame_units p hp _ _ (h x s hx) (h y t hy))
 
-private theorem basic_X_shear (hp : p.asIdeal.absNorm.Coprime n) (u : K) (hu : ‖u‖ ≤ 1)
+theorem basic_X_shear (hp : p.asIdeal.absNorm.Coprime n) (u : K) (hu : ‖u‖ ≤ 1)
     (x : Kˣ) (y : K) : (d.basicCharts p).1 x (y+u*x.val) = (d.basicCharts p).1 x y := by
   have hux : ‖u*x.val‖ ≤ ‖x.val‖ := by
     rw [norm_mul]

@@ -1,7 +1,12 @@
-import MetaplecticSummation.Cusp.Orbit
-import Mathlib.Analysis.Normed.Group.FunctionSeries
+module
+
+public import MetaplecticSummation.Cusp.Orbit
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
 
 /-! Regularity in the unfolding from products of pairs of rational evaluations. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField Filter Set MeasureTheory

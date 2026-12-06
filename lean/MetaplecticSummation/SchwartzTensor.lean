@@ -3,12 +3,16 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in licenses/TauCeti-Apache-2.0.txt.
 Authors: The Tau Ceti contributors
 -/
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
-import Mathlib.Analysis.Normed.Operator.Prod
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
+public import Mathlib.Analysis.Normed.Operator.Prod
 
 /-! Complex-valued products of independent Schwartz functions. The derivative bound and
 binary product proof are adapted from Tau Ceti's CompLinear and SchwartzSpace.Prod. -/
+
+@[expose] public section
 
 noncomputable section
 open scoped ContDiff SchwartzMap
@@ -22,7 +26,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 /-- Precomposition with a continuous linear map `g` multiplies the norm of the `i`-th iterated
 derivative by at most `‖g‖ ^ i`. -/
-private theorem derivative_comp_bound (g : G →L[𝕜] E) {f : E → F} (hf : ContDiff 𝕜 n f)
+theorem derivative_comp_bound (g : G →L[𝕜] E) {f : E → F} (hf : ContDiff 𝕜 n f)
     (x : G) {i : ℕ} (hi : i ≤ n) :
     ‖iteratedFDeriv 𝕜 i (f ∘ g) x‖ ≤ ‖iteratedFDeriv 𝕜 i f (g x)‖ * ‖g‖ ^ i := by
   rw [g.iteratedFDeriv_comp_right hf x hi]

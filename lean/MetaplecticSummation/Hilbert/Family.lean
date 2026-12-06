@@ -1,5 +1,9 @@
-import MetaplecticSummation.Hilbert.InfiniteLaws
-import MetaplecticSummation.Hilbert.FiniteLaws
+module
+
+public import MetaplecticSummation.Hilbert.InfiniteLaws
+public import MetaplecticSummation.Hilbert.FiniteLaws
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Hilbert

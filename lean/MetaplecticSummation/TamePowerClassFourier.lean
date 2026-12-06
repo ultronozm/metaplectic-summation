@@ -1,6 +1,11 @@
-import MetaplecticSummation.PowerClassFourier
+module
+
+public import MetaplecticSummation.PowerClassFourier
 
 /-! The unramified test in the multiplicative Poisson formula of Appendix B. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open Classical NumberField IsDedekindDomain
@@ -38,7 +43,7 @@ theorem integralUnitClasses_orthogonal (ht : p.asIdeal.absNorm.Coprime n) (c : G
 def unitClassTest (n : ℕ) (c : PowerClass n v) : ℂ :=
   if c ∈ integralUnitClasses p n then 1 else 0
 
-private theorem powerClassTransform_unit_multiple (ht : p.asIdeal.absNorm.Coprime n) (y : G) :
+theorem powerClassTransform_unit_multiple (ht : p.asIdeal.absNorm.Coprime n) (y : G) :
     d.powerClassTransform v (unitClassTest p n) y =
       ((n : ℂ)⁻¹ * Nat.card (integralUnitClasses p n)) * unitClassTest p n y := by
   let := finite_power_classes (n := n) v

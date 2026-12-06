@@ -1,14 +1,34 @@
-import MetaplecticSummation.Reduction.CuspIdele
-import ClassFieldTheory.AlgebraicNumberTheory.Idele.FiniteMathlibTopologyComparison
-import MetaplecticSummation.Reduction.UnipotentFiber
-import GroundTheory.GlobalFields.TateThesis.AdeleScaling
+module
+
+public import MetaplecticSummation.Reduction.CuspIdele
+public import Nyll.ClassFieldTheory.AlgebraicNumberTheory.Idele.Topology
+public import MetaplecticSummation.Reduction.UnipotentFiber
+public import GroundTheory.GlobalFields.TateThesis.AdeleScaling
 
 /-! The diagonal torus, rational reduction of its idele parameter, and the cusp Haar factor. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open Set NumberField Topology
 open scoped Matrix MatrixGroups
 variable (F : Type) [Field F] [NumberField F]
+
+namespace IdeleGroup
+variable {K : Type*} [Field K] [NumberField K]
+
+/-- The ideles as the units of the adele ring.  The class field theory library now defines
+`IdeleGroup K` as these units, so this is the identity; it keeps the name of the equivalence
+used with earlier versions of the library. -/
+abbrev equivAdeleRingUnits : IdeleGroup K ≃* (NumberField.AdeleRing (𝓞 K) K)ˣ :=
+  MulEquiv.refl _
+
+variable (K) in
+theorem continuous_equivAdeleRingUnits : Continuous (equivAdeleRingUnits (K := K)) :=
+  continuous_id
+
+end IdeleGroup
 
 /-- The split torus in SL₂ over a commutative ring. -/
 def diagonalSL {R : Type} [CommRing R] : Rˣ →* SL(2,R) where

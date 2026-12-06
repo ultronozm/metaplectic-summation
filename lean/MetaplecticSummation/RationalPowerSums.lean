@@ -1,7 +1,12 @@
-import MetaplecticSummation.PowerClassPairing
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
+module
+
+public import MetaplecticSummation.PowerClassPairing
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
 
 /-! Regrouping absolutely convergent rational sums in Proposition B.4. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField
@@ -9,7 +14,7 @@ open Classical
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)
 
 include d in
-private theorem tsum_on_powers (g : (powMonoidHom n : Fˣ →* Fˣ).range → ℂ) (hg : Summable g) :
+theorem tsum_on_powers (g : (powMonoidHom n : Fˣ →* Fˣ).range → ℂ) (hg : Summable g) :
     (∑' u : Fˣ, g ((powMonoidHom n : Fˣ →* Fˣ).rangeRestrict u)) = (n : ℂ) * ∑' b, g b := by
   let P := (powMonoidHom n : Fˣ →* Fˣ).rangeRestrict
   have hk : P.ker = rootsOfUnity n F := by

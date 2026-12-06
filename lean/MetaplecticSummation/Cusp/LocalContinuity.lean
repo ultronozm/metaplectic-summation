@@ -1,7 +1,12 @@
-import MetaplecticSummation.Cusp.Localization
-import MetaplecticSummation.Schwartz.ChartFamilies
+module
+
+public import MetaplecticSummation.Cusp.Localization
+public import MetaplecticSummation.Schwartz.ChartFamilies
 
 /-! A section of the local cover near the identity with continuous chart evaluations. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField Filter Set

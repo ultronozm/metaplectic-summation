@@ -1,8 +1,13 @@
-import MetaplecticSummation.Jacquet.PowerAverage
-import MetaplecticSummation.FiniteGerms
-import Mathlib.LinearAlgebra.Isomorphisms
+module
+
+public import MetaplecticSummation.Jacquet.PowerAverage
+public import MetaplecticSummation.FiniteGerms
+public import Mathlib.LinearAlgebra.Isomorphisms
 
 /-! The image of the leading term at a finite place (§8). -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain
@@ -184,7 +189,7 @@ section Cutoff
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
 
 /-- Select a coordinate of maximal norm, using the first in case of a tie. -/
-private def pivot (x y : K) : Kˣ := liftUnit (if ‖y‖ ≤ ‖x‖ then x else y)
+def pivot (x y : K) : Kˣ := liftUnit (if ‖y‖ ≤ ‖x‖ then x else y)
 
 omit [IsUltrametricDist K] in
 private theorem pivot_ne {x y : K} (h : x ≠ 0 ∨ y ≠ 0) :
@@ -276,7 +281,7 @@ end Cutoff
 
 /-- Each power class has a compact test of mass one. Translating makes a
 single cutoff work in every direction of the punctured plane. -/
-private theorem finite_cutoff_mass (p : HeightOneSpectrum (𝓞 F)) :
+theorem finite_cutoff_mass (p : HeightOneSpectrum (𝓞 F)) :
     let v : Place F := .inr p
     ∃ W : Weight v, HasCompactSupport W ∧ IsLocallyConstant W ∧
       ∀ x : (LocalField F v)ˣ, d.lineIntegral v (fun a =>

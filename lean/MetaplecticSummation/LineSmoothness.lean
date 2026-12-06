@@ -1,4 +1,6 @@
-import MetaplecticSummation.ArchimedeanSlice
+module
+
+public import MetaplecticSummation.ArchimedeanSlice
 
 /-! Joint smoothness of the archimedean line integrals of §4 (Lemma 4.2(iii), Proposition 4.5).
 
@@ -8,6 +10,8 @@ majorant for every derivative on sets where U is bounded away from zero then let
 derivatives pass under the integral (`smooth_fiber_integral_on`). The Fourier integral in
 the determinant variable is handled the same way, with the parameter W = 1/x′ scaling the
 last coordinate linearly. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

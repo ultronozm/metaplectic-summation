@@ -1,5 +1,9 @@
-import MetaplecticSummation.Reduction.FundamentalDomain
-import MetaplecticSummation.FourierCoefficients.Orbits
+module
+
+public import MetaplecticSummation.Reduction.FundamentalDomain
+public import MetaplecticSummation.FourierCoefficients.Orbits
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

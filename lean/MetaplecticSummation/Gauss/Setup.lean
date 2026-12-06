@@ -1,4 +1,8 @@
-import MetaplecticSummation.SArithmetic
+module
+
+public import MetaplecticSummation.SArithmetic
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

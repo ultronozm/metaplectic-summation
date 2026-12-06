@@ -1,7 +1,12 @@
-import MetaplecticSummation.RadonConvergence
+module
+
+public import MetaplecticSummation.RadonConvergence
 
 /-! Absolute convergence and joint continuity of both finite-place Radon
 charts on the entire Schwartz space, including the zero-determinant fiber. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Set

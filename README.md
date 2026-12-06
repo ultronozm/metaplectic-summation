@@ -59,13 +59,12 @@ Python 3; for the check, Node 22 or later and Chrome.
 
 ### The Lean project
 
-Lean v4.35.0-rc2, Mathlib at the `v4.35.0-rc2` tag:
+Lean v4.36.0, Mathlib at `fc4f59e` (the revision pinned by the ClassFieldTheory dependency):
 
 ```sh
 cd lean
 lake exe cache get
 lake build                       # development, Challenge and Solution
-lake env lean experiments/class-field-theory/MainAudit.lean   # admission and axiom audit
 ```
 
 To check `Solution` against `Challenge` as Palomar does (Linux with `bwrap`),
@@ -109,7 +108,7 @@ same checks without the sandbox.
   Schwartz–Bruhat functions; and the boundedness in Proposition 10.8 of the
   kernels H_c as W varies over a bounded set.
 - `lake comparator` accepts the solution with Lean's kernel, NanoDa and
-  con-ron (run locally without the sandbox, 2026-11-25).
+  con-ron (run locally without the sandbox, 2026-12-06).
 
 ## Links between paper and Lean
 
@@ -143,7 +142,7 @@ history before pushing), or be re-pinned afterwards.
 
 ## Next steps
 
-- Palomar (submit with project path `lean`): every `.lean` file must use Lean's module system.  The port is not mechanical: a module cannot import a non-module file, and the development imports 14 modules of the pinned dependency `FiniteAbelianGlobalReciprocityv2`, whose import closure is 877 files (about 376,000 lines), of which 18 are modules.  That dependency must be ported first; then the development, `Challenge.lean` and `Solution.lean`, and Comparator rerun.  `Challenge.lean` (406 lines, of which 319 are definitions) still needs a human audit against the paper.
+- Palomar (submit with project path `lean`): every `.lean` file must use Lean's module system.  The development, `Challenge.lean`, `Solution.lean` and the vendored GroundTheory modules are modules, and the project depends on N. Yamaguchi's ClassFieldTheory library, which is itself ported.  After the port, Comparator (Lean's kernel, nanoda and con-ron) accepts `Solution` against `Challenge` locally on macOS without the sandbox; the sandboxed check has not been run.  `Challenge.lean` (406 lines, of which 319 are definitions) still needs a human audit against the paper.
 - [Lean Pool](https://github.com/LeanPool/lean-pool) prefers projects already registered in Palomar.
 - When the Lean code changes, re-pin the paper's links with `scripts/lean-links.py --commit` and rebuild with `./preview-site.sh`.
 

@@ -1,5 +1,7 @@
-import MetaplecticSummation.PowerRootSums
-import MetaplecticSummation.RadonConvergence
+module
+
+public import MetaplecticSummation.PowerRootSums
+public import MetaplecticSummation.RadonConvergence
 
 /-! The integral kernel of the local transform (the root-kernel lemma of §4).
 The line integrand is jointly integrable in the line parameter and the coordinate,
@@ -7,6 +9,8 @@ by the chart bound (4.2) after splitting the exponent between the two variables.
 Integrating first over the line parameter and changing variables z = τⁿ and
 z = xy′ − x′y expresses the transform as an absolutely convergent integral of
 the X-chart against the sum over the n-th roots of the determinant. -/
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

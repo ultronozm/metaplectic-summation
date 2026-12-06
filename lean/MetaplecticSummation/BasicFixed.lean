@@ -1,7 +1,11 @@
-import MetaplecticSummation.BasicShells
-import MetaplecticSummation.Marginals.Basic
+module
+
+public import MetaplecticSummation.BasicShells
+public import MetaplecticSummation.Marginals.Basic
 
 /-! Fourier invariance of the explicit unramified basic vector, Proposition 6.3(i). -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -13,9 +17,9 @@ local notation "K" => LocalField F v
 local notation "q" => (p.asIdeal.absNorm : ℝ)
 local notation "dx" => selfDual F d.character v
 local notation "ψ" => d.character.localValue F v
-private abbrev shell (k : ℕ) := (q^(n*k))⁻¹
+abbrev shell (k : ℕ) := (q^(n*k))⁻¹
 local notation "R" => shell (n := n) p
-private abbrev value (k : ℕ) := (p.asIdeal.absNorm : ℂ)^((n-1)*k)
+abbrev value (k : ℕ) := (p.asIdeal.absNorm : ℂ)^((n-1)*k)
 local notation "W" => value (n := n) p
 
 omit [NeZero n] in
@@ -39,7 +43,7 @@ private theorem shell_inj {i j : ℕ} : R i = R j ↔ i = j := by
   have hq : 1 < q := by exact_mod_cast NumberField.HeightOneSpectrum.one_lt_absNorm p
   simp only [shell,inv_inj,pow_right_inj₀ (zero_lt_one.trans hq) hq.ne',Nat.mul_right_inj (NeZero.ne n)]
 
-private theorem axis_basic_value (y : Kˣ) : (d.basicCharts p).2 0 y =
+theorem axis_basic_value (y : Kˣ) : (d.basicCharts p).2 0 y =
     ∑' j, if ‖y.val‖ = R j then W j else 0 := by simp [basicCharts,shell,value]
 
 omit [NeZero n] in
@@ -69,7 +73,7 @@ private theorem ratio_in_shell_iff (t y b : Kˣ) (hy : ‖y.val‖ = ‖b.val‖
     obtain ⟨j,hj⟩ := integral_norm_power p (t/b) (iff'.mpr h)
     exact ⟨j,congrArg (·^n) hj⟩
 
-private theorem basic_radon_axis (hp : p.asIdeal.absNorm.Coprime n) (hψ : d.UnramifiedAt v)
+theorem basic_radon_axis (hp : p.asIdeal.absNorm.Coprime n) (hψ : d.UnramifiedAt v)
     (y t : Kˣ) :
     (radon n (d.symbol v) (modulus F v) dx (d.basicCharts p) t.val).2 0 y =
       d.symbol v (-1) y / (‖y.val‖ : ℂ) * (if ∃ k, ‖(t^n/y).val‖ = R k then 1 else 0) := by

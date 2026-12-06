@@ -1,6 +1,10 @@
-import MetaplecticSummation.LocalGauss
+module
+
+public import MetaplecticSummation.LocalGauss
 
 /-! The basic Jacquet function as a generating series for local Gauss sums. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -12,12 +16,12 @@ section Shell
 variable (p : Prime F)
 local notation "K" => p.adicCompletion F
 
-private def jacquetPhase (c : Kˣ) (y : K) : ℂ :=
+def jacquetPhase (c : Kˣ) (y : K) : ℂ :=
   (if ‖y‖ ≤ ‖c.val‖ then 1 else
     if hy : y ≠ 0 then d.symbol (.inr p) c (Units.mk0 y hy) else 0) *
       d.character.localValue F (.inr p) (-y / c.val)
 
-private theorem primitive_eq_phase
+theorem primitive_eq_phase
     (hψ : ∀ x : K, ‖x‖ ≤ 1 → d.character.localValue F (.inr p) x = 1)
     (c : Kˣ) (y : K) : d.primitiveJacquet p c y =
       if max ‖c.val‖ ‖y‖ = 1 then d.jacquetPhase p c y else 0 := by
@@ -41,7 +45,7 @@ private theorem primitive_eq_phase
         simp only [primitiveJacquet, if_pos hc, if_neg hbig.not_ge, if_neg hy]
       · simp only [primitiveJacquet, if_neg hc, hy, and_false, if_false]
 
-private theorem phase_div_pow (c t : Kˣ) (y : K) :
+theorem phase_div_pow (c t : Kˣ) (y : K) :
     d.jacquetPhase p (c/t^n) (y/t.val^n) = d.jacquetPhase p c y := by
   have ht := pow_ne_zero n t.ne_zero
   have hnorm : 0 < ‖t.val‖^n := pow_pos (norm_pos_iff.mpr t.ne_zero) _
@@ -66,7 +70,7 @@ private theorem phase_div_pow (c t : Kˣ) (y : K) :
   rw [hu]
   simp only [map_div, map_pow, MonoidHom.div_apply, MonoidHom.pow_apply, hn, div_one]
 
-private theorem primitive_div_pow
+theorem primitive_div_pow
     (hψ : ∀ x : K, ‖x‖ ≤ 1 → d.character.localValue F (.inr p) x = 1)
     (c t : Kˣ) (y : K) : d.primitiveJacquet p (c/t^n) (y/t.val^n) =
       if max ‖c.val‖ ‖y‖ = ‖t.val‖^n then d.jacquetPhase p c y else 0 := by
@@ -78,7 +82,7 @@ private theorem primitive_div_pow
 local instance : MeasurableSpace K := borel _
 local instance : BorelSpace K := ⟨rfl⟩
 
-private theorem scaled_primitive_integral (hp : p.asIdeal.absNorm.Coprime n)
+theorem scaled_primitive_integral (hp : p.asIdeal.absNorm.Coprime n)
     (hψ : ∀ x : K, ‖x‖ ≤ 1 → d.character.localValue F (.inr p) x = 1)
     (μ : Measure K) [μ.IsAddHaarMeasure] [μ.Regular] (c t : Kˣ) :
     Integrable (fun y : K => d.primitiveJacquet p (c/t) (y/t.val)) μ ∧
@@ -103,7 +107,7 @@ private theorem scaled_primitive_integral (hp : p.asIdeal.absNorm.Coprime n)
         have hn : (‖t.val‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.mpr t.ne_zero
         field_simp
 
-private theorem basic_shell_sum (hp : p.asIdeal.absNorm.Coprime n)
+theorem basic_shell_sum (hp : p.asIdeal.absNorm.Coprime n)
     (hψ : ∀ x : K, ‖x‖ ≤ 1 → d.character.localValue F (.inr p) x = 1)
     (π c : Kˣ) (hπ : ‖π.val‖ = (p.asIdeal.absNorm : ℝ)⁻¹)
     (N : ℕ) (hN : ∀ k ≥ N, ‖π.val‖^(n*k) < ‖c.val‖) (y : K) :
@@ -130,7 +134,7 @@ private theorem basic_shell_sum (hp : p.asIdeal.absNorm.Coprime n)
   intro k _
   split_ifs <;> simp [w]
 
-private theorem jacquet_basic_local (hp : p.asIdeal.absNorm.Coprime n)
+theorem jacquet_basic_local (hp : p.asIdeal.absNorm.Coprime n)
     (hψ : ∀ x : K, ‖x‖ ≤ 1 → d.character.localValue F (.inr p) x = 1)
     (π c : Kˣ) (hπ : ‖π.val‖ = (p.asIdeal.absNorm : ℝ)⁻¹) :
     let v : Place F := .inr p

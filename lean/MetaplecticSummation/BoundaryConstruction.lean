@@ -1,9 +1,14 @@
-import MetaplecticSummation.AdelicFourier
-import MetaplecticSummation.BoundaryDilation
-import MetaplecticSummation.FiniteInversion
-import MetaplecticSummation.TensorDescent
+module
+
+public import MetaplecticSummation.AdelicFourier
+public import MetaplecticSummation.BoundaryDilation
+public import MetaplecticSummation.FiniteInversion
+public import MetaplecticSummation.TensorDescent
 
 /-! The descent and reconstruction of the Poisson boundary functional in Appendix B. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField Filter
@@ -14,7 +19,7 @@ local instance : AddCommGroup d.Schwartz := Module.addCommMonoidToAddCommGroup �
 
 local instance : AddCommGroup d.Boundary := Module.addCommMonoidToAddCommGroup ℂ
 
-private theorem good_update (f : ∀ v, d.schwartz v) (hf : ∀ᶠ v in cofinite, f v = d.basic v)
+theorem good_update (f : ∀ v, d.schwartz v) (hf : ∀ᶠ v in cofinite, f v = d.basic v)
     (w : Place F) (x : d.schwartz w) : ∀ᶠ v in cofinite, Function.update f w x v = d.basic v := by
   filter_upwards [hf,eventually_cofinite_ne w] with v h hv
   simpa only [Function.update_of_ne hv] using h
@@ -25,7 +30,7 @@ def modifyAt (w : Place F) (Q : d.schwartz w →ₗ[ℂ] d.schwartz w) : d.Schwa
     filter_upwards [eventually_cofinite_ne w] with v hv
     simp only [Function.update_of_ne hv,LinearMap.id_apply])
 
-private theorem modifyAt_pure (w : Place F) (Q : d.schwartz w →ₗ[ℂ] d.schwartz w)
+theorem modifyAt_pure (w : Place F) (Q : d.schwartz w →ₗ[ℂ] d.schwartz w)
     (f : ∀ v, d.schwartz v) (hf) :
     d.modifyAt w Q (d.pure f hf) =
       d.pure (Function.update f w (Q (f w))) (d.good_update f hf w _) := by
@@ -38,7 +43,7 @@ private theorem modifyAt_pure (w : Place F) (Q : d.schwartz w →ₗ[ℂ] d.schw
   · subst v; simp
   · simp [Function.update_of_ne h]
 
-private theorem pure_sub_modifyAt (w : Place F) (Q : d.schwartz w →ₗ[ℂ] d.schwartz w)
+theorem pure_sub_modifyAt (w : Place F) (Q : d.schwartz w →ₗ[ℂ] d.schwartz w)
     (f : ∀ v, d.schwartz v) (hf) :
     d.pure f hf - d.modifyAt w Q (d.pure f hf) =
       d.pure (Function.update f w (f w - Q (f w))) (d.good_update f hf w _) := by
@@ -54,7 +59,7 @@ def VanishesOnLocalKernels (D : d.Schwartz →ₗ[ℂ] ℂ) : Prop :=
 
 /-- Descent of the modified difference through the adelic leading-term map
 (Lemma B.10 and the construction following it). -/
-private theorem boundary_descend (D : d.Schwartz →ₗ[ℂ] ℂ) (hD : d.VanishesOnLocalKernels D)
+theorem boundary_descend (D : d.Schwartz →ₗ[ℂ] ℂ) (hD : d.VanishesOnLocalKernels D)
     (p : Prime F) (π : (LocalField F (.inr p))ˣ) (hπ : ‖π.val‖ = (p.asIdeal.absNorm : ℝ)⁻¹) :
     ∃ B : d.Boundary →ₗ[ℂ] ℂ, B.comp d.adelicLeading = -(D.comp (d.modifyAt (.inr p) (d.boundaryModification p π))) := by
   let w : Place F := .inr p
@@ -85,7 +90,7 @@ theorem boundary_well_defined (D : d.Schwartz →ₗ[ℂ] ℂ) (hD : d.VanishesO
   rw [hΦ,B.map_zero] at h
   exact neg_eq_zero.mp h.symm
 
-private theorem boundary_observation (D : d.Schwartz →ₗ[ℂ] ℂ) (hD : d.VanishesOnLocalKernels D)
+theorem boundary_observation (D : d.Schwartz →ₗ[ℂ] ℂ) (hD : d.VanishesOnLocalKernels D)
     (p : Prime F) (π : (LocalField F (.inr p))ˣ) (hπ : ‖π.val‖ = (p.asIdeal.absNorm : ℝ)⁻¹)
     (B : d.Boundary →ₗ[ℂ] ℂ)
     (hb : ∀ Φ, B (d.adelicLeading Φ) = -D (d.modifyAt (.inr p) (d.boundaryModification p π) Φ))

@@ -1,4 +1,8 @@
-import MetaplecticSummation.Schwartz.Local
+module
+
+public import MetaplecticSummation.Schwartz.Local
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

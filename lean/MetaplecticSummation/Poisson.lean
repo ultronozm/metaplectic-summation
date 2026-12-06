@@ -1,5 +1,9 @@
-import MetaplecticSummation.BoundaryConstruction
-import MetaplecticSummation.Cusp.LocalContinuity
+module
+
+public import MetaplecticSummation.BoundaryConstruction
+public import MetaplecticSummation.Cusp.LocalContinuity
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson
@@ -14,7 +18,7 @@ def IsPoissonBoundary (B : d.Boundary →ₗ[ℂ] ℂ) : Prop :=
     (∑' v, d.evaluation Φ v) + B (d.adelicLeading Φ) =
       (∑' v, d.evaluation (d.adelicFourier Φ) v) + B (d.adelicLeading (d.adelicFourier Φ))
 
-private theorem boundary_agree_of_zero {B C : d.Boundary →ₗ[ℂ] ℂ}
+theorem boundary_agree_of_zero {B C : d.Boundary →ₗ[ℂ] ℂ}
     (hB : d.IsPoissonBoundary B) (hC : d.IsPoissonBoundary C) (Φ : d.Schwartz)
     (h : d.adelicLeading (d.adelicFourier Φ) = 0) : B (d.adelicLeading Φ) = C (d.adelicLeading Φ) := by
   have hb := (hB Φ).2.2

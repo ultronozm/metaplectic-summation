@@ -1,6 +1,11 @@
-import MetaplecticSummation.ResidueCRT
+module
+
+public import MetaplecticSummation.ResidueCRT
 
 /-! Reciprocity of power residue symbols in the normalization of §10. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain Set
@@ -21,7 +26,6 @@ theorem residue_pow_degree {S : Finset (Place F)} (c : Fˣ) (h : NonzeroInteger 
     obtain ⟨p,hp,hu⟩ := hu
     rw [Finset.prod_eq_zero hp (if_neg hu),zero_pow (NeZero.ne n)]
 
-set_option maxHeartbeats 800000 in
 /-- Interchanging two nonzero integral arguments inserts the product of the
 Hilbert symbols at S. Both sides vanish if the arguments share a prime outside S. -/
 theorem residue_reciprocity {S : Finset (Place F)} (hS : d.GoodOutside S) (a b : NonzeroInteger S) :

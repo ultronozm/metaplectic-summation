@@ -1,8 +1,13 @@
-import MetaplecticSummation.Cusp.Lifts
-import MetaplecticSummation.Cusp.Decay
-import MetaplecticSummation.Reduction.SiegelIntegral
+module
+
+public import MetaplecticSummation.Cusp.Lifts
+public import MetaplecticSummation.Cusp.Decay
+public import MetaplecticSummation.Reduction.SiegelIntegral
 
 /-! The functions δ and θ of Proposition B.6 on the arithmetic quotient. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField Filter Set
@@ -17,7 +22,7 @@ local notation "ι" => rationalSLMap F
 def thetaAbs (Φ : d.Schwartz) : ℝ :=
   ∑' p, (‖d.evaluation Φ p‖ + ‖d.evaluation (d.adelicFourier Φ) p‖)
 
-private theorem thetaAbs_smul {c : ℂ} (hc : ‖c‖ = 1) (Φ : d.Schwartz) :
+theorem thetaAbs_smul {c : ℂ} (hc : ‖c‖ = 1) (Φ : d.Schwartz) :
     d.thetaAbs (c • Φ) = d.thetaAbs Φ := by
   unfold thetaAbs
   apply tsum_congr
@@ -28,7 +33,7 @@ private theorem thetaAbs_smul {c : ℂ} (hc : ‖c‖ = 1) (Φ : d.Schwartz) :
 def liftedAction (Φ : d.Schwartz) (m : G) : d.Schwartz :=
   d.coverAction (d.exists_restricted_lift m).choose (d.exists_restricted_lift m).choose_spec.1 Φ
 
-private theorem quantities_of_lift {m : G} {g : ∀ v, d.cover v} (hg : d.IsRestrictedCover g)
+theorem quantities_of_lift {m : G} {g : ∀ v, d.cover v} (hg : d.IsRestrictedCover g)
     (hm : d.LiftsAdelicMatrix m g) (Φ : d.Schwartz) :
     (‖d.thetaDifference (d.liftedAction Φ m)‖,d.thetaAbs (d.liftedAction Φ m)) =
       (‖d.thetaDifference (d.coverAction g hg Φ)‖,d.thetaAbs (d.coverAction g hg Φ)) := by
@@ -47,7 +52,7 @@ theorem LiftsAdelicMatrix.mul {a b : G} {g h : ∀ v, d.cover v}
     (pg : d.LiftsAdelicMatrix a g) (ph : d.LiftsAdelicMatrix b h) :
     d.LiftsAdelicMatrix (a*b) (fun v => g v * h v) := fun v => by rw [map_mul,pg,ph,map_mul]
 
-private theorem quantities_rational (Φ : d.Schwartz) (γ : SL(2,F)) (m : G) :
+theorem quantities_rational (Φ : d.Schwartz) (γ : SL(2,F)) (m : G) :
     (‖d.thetaDifference (d.liftedAction Φ (ι γ*m))‖,d.thetaAbs (d.liftedAction Φ (ι γ*m))) =
       (‖d.thetaDifference (d.liftedAction Φ m)‖,d.thetaAbs (d.liftedAction Φ m)) := by
   obtain ⟨r,hr,pr,ev,th⟩ := d.exists_rational_lift γ

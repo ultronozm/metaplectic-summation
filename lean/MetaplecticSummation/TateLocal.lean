@@ -1,7 +1,9 @@
-import MetaplecticSummation.Jacquet.Kernel
-import MetaplecticSummation.Jacquet.TestBump
-import MetaplecticSummation.RootKernel
-import MetaplecticSummation.ArchimedeanDifference
+module
+
+public import MetaplecticSummation.Jacquet.Kernel
+public import MetaplecticSummation.Jacquet.TestBump
+public import MetaplecticSummation.RootKernel
+public import MetaplecticSummation.ArchimedeanDifference
 
 /-! Tate's local functional equation (§10.4) in the form used by Proposition 10.20.
 
@@ -10,6 +12,8 @@ Z(a, χ, z) Z(b̂, χ⁻¹, 1−z) = Z(b, χ, z) Z(â, χ⁻¹, 1−z)
 holds for Schwartz–Bruhat functions a and b. A test bump with nonvanishing zeta
 integral then produces one constant γ with Z(ĝ, χ⁻¹, 1−z) = γ Z(g, χ, z) for every
 test weight and every Schwartz–Bruhat function. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

@@ -1,6 +1,10 @@
-import MetaplecticSummation.Hilbert.TameComparison
-import MetaplecticSummation.PowerSubgroup
-import MetaplecticSummation.FinitePlaceNorm
+module
+
+public import MetaplecticSummation.Hilbert.TameComparison
+public import MetaplecticSummation.PowerSubgroup
+public import MetaplecticSummation.FinitePlaceNorm
+
+@[expose] public section
 
 noncomputable section
 open NumberField IsDedekindDomain MetaplecticPoisson ClassFieldTheory Filter Set
@@ -11,7 +15,7 @@ variable {F : Type} [Field F] [NumberField F] (n : ℕ+) {ζ : F} (hζ : IsPrimi
 variable (p : HeightOneSpectrum (𝓞 F))
 local notation "D" => IsDedekindDomain.HeightOneSpectrum.adicCompletion F p
 
-private def onClasses : PowerClassGroup D n →* PowerClassGroup D n →* Mu F (n : ℕ) := by
+def onClasses : PowerClassGroup D n →* PowerClassGroup D n →* Mu F (n : ℕ) := by
   letI : NeZero (n : ℕ) := ⟨n.ne_zero⟩
   let hm : (primitiveRoots (n : ℕ) F).Nonempty := ⟨ζ,(mem_primitiveRoots n.pos).2 hζ⟩
   let e := rootsOfUnityEquivOfPrimitiveRoots (algebraMap F D).injective hm

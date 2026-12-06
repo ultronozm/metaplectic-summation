@@ -1,7 +1,11 @@
-import MetaplecticSummation.Gauss.Setup
-import MetaplecticSummation.MultiplicativeMeasure
+module
+
+public import MetaplecticSummation.Gauss.Setup
+public import MetaplecticSummation.MultiplicativeMeasure
 
 /-! Character Gauss integrals on the unit group of a finite completion. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

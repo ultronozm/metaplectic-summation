@@ -1,4 +1,8 @@
-import MetaplecticSummation.RationalEvaluation
+module
+
+public import MetaplecticSummation.RationalEvaluation
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

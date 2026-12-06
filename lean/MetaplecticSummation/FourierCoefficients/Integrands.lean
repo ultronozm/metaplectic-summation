@@ -1,11 +1,15 @@
-import MetaplecticSummation.TransformedMarginals
-import MetaplecticSummation.AdeleLattice
-import MetaplecticSummation.MarginalDifference
-import MetaplecticSummation.LeadingAction
-import MetaplecticSummation.LineMoments
-import MetaplecticSummation.PowerClassPoisson
-import MetaplecticSummation.PowerClassIntegrals
-import MetaplecticSummation.RationalPowerSums
+module
+
+public import MetaplecticSummation.TransformedMarginals
+public import MetaplecticSummation.AdeleLattice
+public import MetaplecticSummation.MarginalDifference
+public import MetaplecticSummation.LeadingAction
+public import MetaplecticSummation.LineMoments
+public import MetaplecticSummation.PowerClassPoisson
+public import MetaplecticSummation.PowerClassIntegrals
+public import MetaplecticSummation.RationalPowerSums
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -15,7 +19,7 @@ open Classical
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)
 
 /-- Finitely supported normalizing factors whose product over the places is one. -/
-private def normalizations (F : Type) [Field F] [NumberField F] : Submonoid (Place F → ℂ) where
+def normalizations (F : Type) [Field F] [NumberField F] : Submonoid (Place F → ℂ) where
   carrier := {g | (∀ᶠ v in cofinite, g v = 1) ∧ ∏ᶠ v, g v = 1}
   one_mem' := by simp
   mul_mem' := by
@@ -89,7 +93,7 @@ theorem tsum_hat_scaled (b : Fˣ) (f : ∀ v : Place F, LocalField F v → ℂ) 
   simp only [d.hat_scaled,map_mul]
   exact remove_normalization hm _
 
-private theorem axisLine_normalization (y : Fˣ) :
+theorem axisLine_normalization (y : Fˣ) :
     (fun v => d.symbol v (-1) (atPlace v y) / (modulus F v (atPlace v y) : ℂ)) ∈ normalizations F := by
   simp_rw [div_eq_mul_inv]
   apply (normalizations F).mul_mem _ (normalization_map (modulus_normalization y) invMonoidHom)
@@ -275,12 +279,12 @@ def translatedValue (Φ : ∀ v, d.schwartz v) (u : Adeles F) (p : RationalPoint
 def translatedTheta (Φ : ∀ v, d.schwartz v) (u : Adeles F) : ℂ :=
   ∑' p : RationalPoint F, d.translatedValue Φ u p
 
-private def rationalShear (t : F) (p : RationalPoint F) : RationalPoint F :=
+def rationalShear (t : F) (p : RationalPoint F) : RationalPoint F :=
   ⟨(p.val.1,p.val.2+t*p.val.1),fun h => p.property (by
     have h₁ : p.val.1 = 0 := congrArg Prod.fst h
     exact Prod.ext h₁ (by simpa [h₁] using congrArg Prod.snd h))⟩
 
-private def rationalShearEquiv (t : F) : RationalPoint F ≃ RationalPoint F where
+def rationalShearEquiv (t : F) : RationalPoint F ≃ RationalPoint F where
   toFun := rationalShear t
   invFun := rationalShear (-t)
   left_inv p := by apply Subtype.ext; ext <;> simp [rationalShear]

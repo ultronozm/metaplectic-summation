@@ -1,6 +1,10 @@
-import ClassFieldTheory.GlobalClassFieldTheory.Reciprocity.FinitePlaceAdicLocalField
-import ClassFieldTheory.Theorems.HilbertSymbols.PowerClassEqOneIff
-import MetaplecticSummation.HilbertData
+module
+
+public import Nyll.ClassFieldTheory.GlobalClassFieldTheory.Reciprocity.FinitePlaceAdicLocalField
+public import Nyll.ClassFieldTheory.Theorems.HilbertSymbols.PowerClassEqOneIff
+public import MetaplecticSummation.HilbertData
+
+@[expose] public section
 
 noncomputable section
 open NumberField IsDedekindDomain ClassFieldTheory MetaplecticPoisson
@@ -11,7 +15,7 @@ variable (p : HeightOneSpectrum (𝓞 F))
 local notation "K" => LocalField F (Sum.inr p)
 
 include hζ in
-private theorem hasRoots : (primitiveRoots (n : ℕ) F).Nonempty :=
+theorem hasRoots : (primitiveRoots (n : ℕ) F).Nonempty :=
   ⟨ζ,(mem_primitiveRoots n.pos).2 hζ⟩
 
 /-- The inverted coherent finite-place pairing, valued in the project's global roots. -/

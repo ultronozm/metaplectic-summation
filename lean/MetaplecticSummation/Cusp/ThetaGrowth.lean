@@ -1,8 +1,13 @@
-import MetaplecticSummation.Cusp.LocalBounds
-import MetaplecticSummation.Cusp.Rows
-import MetaplecticSummation.Cusp.Majorant
+module
+
+public import MetaplecticSummation.Cusp.LocalBounds
+public import MetaplecticSummation.Cusp.Rows
+public import MetaplecticSummation.Cusp.Majorant
 
 /-! Growth of the translated theta series and rapid decay of its off-axis terms. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain Filter Set
@@ -17,7 +22,7 @@ local notation "A" => Adeles F
 def LiftsAdelicMatrix (m : G) (g : ∀ v, d.cover v) : Prop :=
   ∀ v, d.coverProjection v (g v) = localMatrix F v m
 
-private theorem translated_norm_factors (Φ : ∀ v, d.schwartz v) (hf : ∀ᶠ v in cofinite, Φ v = d.basic v)
+theorem translated_norm_factors (Φ : ∀ v, d.schwartz v) (hf : ∀ᶠ v in cofinite, Φ v = d.basic v)
     {m : G} {g : ∀ v, d.cover v} (hg : d.IsRestrictedCover g) (hm : d.LiftsAdelicMatrix m g) (p : RationalPoint F) :
     let f := fun v => d.sectionNorm v (Φ v) (diagonalRow F v p ᵥ* (localMatrix F v m).val)
     (∀ᶠ v in cofinite, f v = 1) ∧ ‖d.evaluation (d.coverAction g hg (d.pure Φ hf)) p‖ = ∏ᶠ v, f v := by
@@ -171,7 +176,7 @@ theorem weighted_cusp_theta (Φ : ∀ v, d.schwartz v) (hf : ∀ᶠ v in cofinit
   rw [tsum_mul_left,σ.tsum_eq β,mul_assoc]
   exact mul_le_mul_of_nonneg_left bound hV
 
-private theorem cusp_theta_norm (Φ : ∀ v, d.schwartz v) (hf : ∀ᶠ v in cofinite, Φ v = d.basic v)
+theorem cusp_theta_norm (Φ : ∀ v, d.schwartz v) (hf : ∀ᶠ v in cofinite, Φ v = d.basic v)
     (w : P) (K : Set G) (hK : IsCompact K) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ (u : A) (k : ℕ), ∀ ω ∈ K, ∀ g : ∀ v, d.cover v, ∀ hg : d.IsRestrictedCover g,
       d.LiftsAdelicMatrix (adelicUpper F u * ideleDiagonal F (cuspIdele F w)^k * ω) g →

@@ -1,7 +1,12 @@
-import MetaplecticSummation.Jacquet.Local
-import MetaplecticSummation.LocalGrowth
+module
+
+public import MetaplecticSummation.Jacquet.Local
+public import MetaplecticSummation.LocalGrowth
 
 /-! Absolute convergence and linearity of the Jacquet integral on the local Schwartz space. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Filter Set

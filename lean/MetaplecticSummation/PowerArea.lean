@@ -1,8 +1,12 @@
-import MetaplecticSummation.PowerJacobian
-import MetaplecticSummation.RayFourier
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+module
+
+public import MetaplecticSummation.PowerJacobian
+public import MetaplecticSummation.RayFourier
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 /-! Integration over the fibers of the power map on a finite completion. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson
@@ -60,7 +64,7 @@ private instance finiteProper (p : HeightOneSpectrum (𝓞 F)) : ProperSpace (Lo
   exact .of_nontriviallyNormedField_of_weaklyLocallyCompactSpace (p.adicCompletion F)
 
 omit [NeZero n] in
-private theorem integral_scaled_ball (p : HeightOneSpectrum (𝓞 F)) (a b : LocalField F (.inr p))
+theorem integral_scaled_ball (p : HeightOneSpectrum (𝓞 F)) (a b : LocalField F (.inr p))
     (k : (LocalField F (.inr p))ˣ) (r : ℝ) (c : ℂ) :
     let dx := selfDual F d.character (.inr p)
     (∫ y, (closedBall b (‖k.val‖*r)).indicator (fun _ => c) y ∂dx) =

@@ -1,8 +1,12 @@
-import MetaplecticSummation.Marginals.Basic
-import MetaplecticSummation.DualBallVolumes
-import MetaplecticSummation.FieldFourierIntegral
+module
+
+public import MetaplecticSummation.Marginals.Basic
+public import MetaplecticSummation.DualBallVolumes
+public import MetaplecticSummation.FieldFourierIntegral
 
 /-! One-dimensional Fourier inversion with the self-dual Haar measure at finite places. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -31,8 +35,12 @@ private theorem fourierIntegral_test {K : Type*} [NormedField K] [ProperSpace K]
       (fun _ _ => ⟨tsupport f,hk,fun _ _ _ hz => image_eq_zero_of_notMem_tsupport hz⟩)
   have out := fam.fourier μ hl ha hn
   obtain ⟨C,hC,ho⟩ := (out.2 {()} isCompact_singleton).2.1
-  exact ⟨out.1.comp_continuous ((continuous_const (y := ())).prodMk (continuous_id : Continuous (id : K → K))),
-    HasCompactSupport.intro hC (ho () (mem_singleton ()))⟩
+  have hF : (Function.uncurry (fun (p : Unit) (u : K) => ∫ t, g p t * ψ (u * t) ∂μ) ∘
+      fun x : K => ((), x)) = fourierIntegral μ ψ f := rfl
+  have hz : ∀ t ∉ C, fourierIntegral μ ψ f t = 0 := fun t ht => ho () (mem_singleton ()) t ht
+  refine ⟨?_, HasCompactSupport.intro hC hz⟩
+  rw [← hF]
+  exact out.1.comp_continuous ((continuous_const (y := ())).prodMk continuous_id)
 
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)
 

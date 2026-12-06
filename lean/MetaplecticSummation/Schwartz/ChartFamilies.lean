@@ -1,6 +1,11 @@
-import MetaplecticSummation.SmoothFiniteLines
+module
+
+public import MetaplecticSummation.SmoothFiniteLines
 
 /-! Continuity of a family of genuine sections under shears with varying parameter. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open Filter Set

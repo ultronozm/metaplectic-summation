@@ -1,9 +1,13 @@
-import MetaplecticSummation.PowerRootSums
-import MetaplecticSummation.Marginals.Basic
-import MetaplecticSummation.RadonConvergence
+module
+
+public import MetaplecticSummation.PowerRootSums
+public import MetaplecticSummation.Marginals.Basic
+public import MetaplecticSummation.RadonConvergence
 
 /-! The change of variables y = −rⁿ/s at real and complex places, which turns a
 sum over the roots of −sy into an integral against the axis density. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

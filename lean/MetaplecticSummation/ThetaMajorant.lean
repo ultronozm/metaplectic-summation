@@ -1,6 +1,11 @@
-import MetaplecticSummation.ThetaEstimate
+module
+
+public import MetaplecticSummation.ThetaEstimate
 
 /-! The theta bound of Lemma B.1, including the idele norm and the singularity at zero. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField Filter
@@ -63,7 +68,7 @@ private theorem arch_decay {κ s : ℝ} (hk : κ ≤ 1) (hs : 0 < s) :
   · rw [max_eq_right h,inv_pow,← Real.rpow_natCast,← Real.rpow_neg hs.le,← Real.rpow_add hs]
     exact (min_le_right ..).trans (Real.rpow_le_rpow_of_exponent_le h (by push_cast; linarith))
 
-private def archDecay (s : Place F → ℝ) : Place F → ℝ
+def archDecay (s : Place F → ℝ) : Place F → ℝ
   | .inl w => (max 1 (s (.inl w)))⁻¹^3
   | .inr _ => 1
 
@@ -76,7 +81,7 @@ private theorem archDecay_prod (s : Place F → ℝ) :
     · exact (hw rfl).elim),Finset.prod_map]
   rfl
 
-private def cutoff (C : Place F → ℝ) : Place F → ℝ
+def thetaMajorantCutoff (C : Place F → ℝ) : Place F → ℝ
   | .inl _ => 1
   | .inr p => C (.inr p)
 
@@ -97,18 +102,18 @@ theorem localThetaBound_nonneg (κ : ℝ) (v : Place F) {C s : ℝ} (hc : 0 ≤ 
     · exact mul_nonneg hc (Real.rpow_nonneg hs.le _)
     · exact le_rfl
 
-/-- Equation (B.2) after absorbing the finite cutoff constants into the box radii. -/
+/-- Equation (B.2) after absorbing the finite thetaMajorantCutoff constants into the box radii. -/
 private theorem thetaMajorant_le {κ : ℝ} (hκ : 0 ≤ κ) (hk : κ ≤ 1) (C a : Place F → ℝ)
     (hC : ∀ v, 0 ≤ C v) (hc : ∀ᶠ v in cofinite, C v = 1)
     (ha : ∀ v, 0 < a v) (h₁ : ∀ᶠ v in cofinite, a v = 1) (z : RationalPoint F) :
-    thetaMajorant κ C a z ≤ ((∏ᶠ v, C v)*(∏ᶠ v, a v)^(-κ)) * boxWeight (fun v => cutoff C v/a v) z := by
+    thetaMajorant κ C a z ≤ ((∏ᶠ v, C v)*(∏ᶠ v, a v)^(-κ)) * boxWeight (fun v => thetaMajorantCutoff C v/a v) z := by
   let s (v : Place F) := a v*vectorModulus v z
   have hs (v) : 0 < s v := mul_pos (ha v) (vectorModulus_pos _ _)
   have hs' : ∀ᶠ v in cofinite, s v = 1 := by
     filter_upwards [h₁,vectorModulus_cofinite z] with v h h'; simp [s,h,h']
   have hr : ∀ᶠ v in cofinite, (s v)^(-κ) = 1 := hs'.mono fun v h => by simp [h]
   have hf := localThetaBound_cofinite κ hc h₁ z
-  let r v := cutoff C v/a v
+  let r v := thetaMajorantCutoff C v/a v
   by_cases hg : ∀ p : Prime F, vectorModulus (.inr p) z ≤ r (.inr p)
   · have hd : ∀ᶠ v in cofinite, archDecay s v = 1 := eventually_place_of_finite (.of_forall fun _ => rfl)
     have H : ∀ᶠ v in cofinite, C v*(s v)^(-κ) = 1 := by filter_upwards [hc,hr] with v h h'; rw [h,h',mul_one]
@@ -132,7 +137,7 @@ private theorem thetaMajorant_le {κ : ℝ} (hκ : 0 ≤ κ) (hk : κ ≤ 1) (C 
       rw [archDecay_prod,boxWeight,if_pos hg]
       apply Finset.prod_congr rfl
       intro w _
-      simp [r,cutoff,s,mul_comm]
+      simp [r,thetaMajorantCutoff,s,mul_comm]
     have hCprod : 0 ≤ ∏ᶠ v, C v := by classical exact finprod_nonneg hC
     have hdec₀ : 0 ≤ ∏ᶠ v, archDecay s v := by
       rw [archDecay_prod]
@@ -152,17 +157,17 @@ theorem theta_majorant_bound {κ : ℝ} (hκ : 0 ≤ κ) (hk : κ ≤ 1) (C : Pl
       Summable (thetaMajorant κ C a) ∧ (∑' z, thetaMajorant κ C a z) ≤ M*(∏ᶠ v, a v)^(-2-κ) := by
   obtain ⟨B,hB,hbox⟩ := theta_box_estimate (F := F)
   let V := ∏ᶠ v, C v
-  let U := ∏ᶠ v, cutoff C v
-  have hcut (v) : 0 < cutoff C v := by
+  let U := ∏ᶠ v, thetaMajorantCutoff C v
+  have hcut (v) : 0 < thetaMajorantCutoff C v := by
     cases v with
     | inl w => exact zero_lt_one
     | inr p => exact zero_lt_one.trans_le (hfin p)
-  have hcf : ∀ᶠ v in cofinite, cutoff C v = 1 := hc.mono (fun v h => by cases v <;> simp [cutoff,h])
+  have hcf : ∀ᶠ v in cofinite, thetaMajorantCutoff C v = 1 := hc.mono (fun v h => by cases v <;> simp [thetaMajorantCutoff,h])
   have hV : 0 ≤ V := finprod_nonneg hC
   refine ⟨V*B*U^2,by positivity,?_⟩
   intro a ha h₁
   let A := ∏ᶠ v, a v
-  let r (v : Place F) := cutoff C v/a v
+  let r (v : Place F) := thetaMajorantCutoff C v/a v
   have hA := finprod_pos_real h₁ ha
   have hr : ∀ᶠ v in cofinite, r v = 1 := by filter_upwards [hcf,h₁] with v h h'; simp [r,h,h']
   obtain ⟨hs,hb⟩ := hbox r (fun v => div_pos (hcut _) (ha _)) hr

@@ -1,8 +1,13 @@
-import MetaplecticSummation.Jacquet.Basic
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Topology.LocallyConstant.Algebra
+module
+
+public import MetaplecticSummation.Jacquet.Basic
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Topology.LocallyConstant.Algebra
 
 /-! Compact test weights supported in an arbitrary open subset of the local units. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open MeasureTheory NumberField Filter Set Metric

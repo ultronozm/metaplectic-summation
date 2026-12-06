@@ -1,10 +1,15 @@
-import MetaplecticSummation.FourierCoefficients.Basic
-import MetaplecticSummation.FourierCoefficients.LocalFactors
-import MetaplecticSummation.Jacquet.ArchWeak
-import MetaplecticSummation.Jacquet.DegreeOne
-import MetaplecticSummation.Jacquet.PowerAverage
+module
+
+public import MetaplecticSummation.FourierCoefficients.Basic
+public import MetaplecticSummation.FourierCoefficients.LocalFactors
+public import MetaplecticSummation.Jacquet.ArchWeak
+public import MetaplecticSummation.Jacquet.DegreeOne
+public import MetaplecticSummation.Jacquet.PowerAverage
 
 /-! The local Jacquet identities and the adelic weights on the two sides of the line formula. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 namespace Datum

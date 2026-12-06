@@ -1,7 +1,12 @@
-import GroundTheory.GlobalFields.TateThesis.AdelePoisson
-import MetaplecticSummation.Places
+module
+
+public import GroundTheory.GlobalFields.TateThesis.AdelePoisson
+public import MetaplecticSummation.Places
 
 /-! The additive adelic Poisson theorem used twice in Proposition B.4. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Character
 variable {F : Type} [Field F] [NumberField F]

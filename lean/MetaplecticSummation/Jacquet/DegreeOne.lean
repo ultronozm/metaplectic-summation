@@ -1,7 +1,12 @@
-import MetaplecticSummation.Jacquet.Kernel
-import MetaplecticSummation.BasicConductor
+module
+
+public import MetaplecticSummation.Jacquet.Kernel
+public import MetaplecticSummation.BasicConductor
 
 /-! The local degree-one Jacquet transform for test weights and basic vectors. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open MeasureTheory NumberField IsDedekindDomain
@@ -41,7 +46,7 @@ theorem dualWeight_degree_one (d : Datum F 1) (v : Place F) {W : Weight v} (hw :
   rw [d.kernelAmplitude_unit,hs,mul_one,show modulus F v (-c.val)⁻¹ = _ by simpa only [Units.val_inv_eq_inv_val,Units.val_neg] using hm,Complex.ofReal_inv]
   field_simp [Complex.ofReal_ne_zero.mpr (modulus_ne_zero v c)]
 
-private theorem basicCharts_degree_one (d : Datum F 1) (p : Prime F)
+theorem basicCharts_degree_one (d : Datum F 1) (p : Prime F)
     (c : (LocalField F (.inr p))ˣ) (y : LocalField F (.inr p)) :
     (d.basicCharts p).1 c y = if ‖c.val‖ ≤ 1 ∧ ‖y‖ ≤ 1 then 1 else 0 := by
   classical
@@ -68,7 +73,7 @@ private theorem basicCharts_degree_one (d : Datum F 1) (p : Prime F)
       if_neg hy,dif_pos hy₀,hs,mul_one,Units.val_mk0,and_iff_right_of_imp (fun h => (le_of_not_ge hy).trans h)]
     congr!
 
-private theorem jacquet_basic_degree_one (d : Datum F 1) (p : Prime F)
+theorem jacquet_basic_degree_one (d : Datum F 1) (p : Prime F)
     (b c : (LocalField F (.inr p))ˣ)
     (hb : ∀ x : LocalField F (.inr p), (∀ y, ‖y‖ ≤ 1 → d.character.localValue F (.inr p) (x*y) = 1) ↔ ‖x*b.val‖ ≤ 1) :
     d.jacquet (.inr p) (d.basic (.inr p)) c =

@@ -1,7 +1,11 @@
-import MetaplecticSummation.DiagonalTransform
-import MetaplecticSummation.Marginals.FiniteTestInversion
-import MetaplecticSummation.Marginals.Density
-import MetaplecticSummation.Marginals.ArchimedeanTestInversion
+module
+
+public import MetaplecticSummation.DiagonalTransform
+public import MetaplecticSummation.Marginals.FiniteTestInversion
+public import MetaplecticSummation.Marginals.Density
+public import MetaplecticSummation.Marginals.ArchimedeanTestInversion
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

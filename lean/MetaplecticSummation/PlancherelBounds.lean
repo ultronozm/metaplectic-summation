@@ -1,4 +1,6 @@
-import MetaplecticSummation.RootKernel
+module
+
+public import MetaplecticSummation.RootKernel
 
 /-! Estimates for the Plancherel part of Theorem 7.1. Every local Schwartz section is
 square integrable, and its product with the root kernel and a second section is
@@ -6,6 +8,8 @@ absolutely integrable on the product of two planes. The integral of the chart bo
 against |[v,w]|^(-1+1/n) over v is at most a constant over the chart radius of w plus
 a constant, by the weighted bound in one variable after an affine change. A symbol
 identity gives the adjoint relation of the root kernel. -/
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

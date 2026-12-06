@@ -1,9 +1,14 @@
-import MetaplecticSummation.Jacquet.FiniteShear
-import MetaplecticSummation.Marginals.FrequencyTest
-import Mathlib.Topology.LocallyConstant.Algebra
+module
+
+public import MetaplecticSummation.Jacquet.FiniteShear
+public import MetaplecticSummation.Marginals.FrequencyTest
+public import Mathlib.Topology.LocallyConstant.Algebra
 
 /-! The tested Jacquet identity of §10. The two exchanges of integrals use
 different bounds, in the frequency and the determinant parameter respectively. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Filter Set
@@ -14,7 +19,7 @@ local notation "dx" => selfDual F d.character v
 local notation "ψ" => d.character.localValue F v
 local notation "m" => modulus F v
 
-private theorem integrable_tested_radon_frequency (Φ : d.schwartz v) (c : Kˣ) {ρ : K → ℂ}
+theorem integrable_tested_radon_frequency (Φ : d.schwartz v) (c : Kˣ) {ρ : K → ℂ}
     (hc : Continuous ρ) (hs : HasCompactSupport ρ) (hz : 0 ∉ tsupport ρ) :
     let R (y t : K) := (d.radonAt v Φ.val t).1 c y
     Integrable (fun z : K × K => (d.hat v (R z.1) z.2 * ρ z.2) * ψ (-z.1/c.val)) ((dx).prod dx) := by
@@ -119,7 +124,7 @@ local notation "L" => LocalField F vp
 local notation "μ" => selfDual F d.character vp
 
 omit [NeZero n] in
-private theorem finite_test_at_one {A : Lˣ → ℂ} {g : L → ℂ}
+theorem finite_test_at_one {A : Lˣ → ℂ} {g : L → ℂ}
     (hA : IsLocallyConstant A) (hg : IsLocallyConstant g)
     (h : ∀ ρ : L → ℂ, Bruhat vp ρ → 0 ∉ tsupport ρ →
       d.lineIntegral vp (fun u => A u * ρ u.val) = ∫ x, g x * ρ x ∂μ) :

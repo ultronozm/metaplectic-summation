@@ -1,8 +1,13 @@
-import MetaplecticSummation.BasicProduct
-import MetaplecticSummation.GaussRamanujan
-import MetaplecticSummation.PowerDivisors
+module
+
+public import MetaplecticSummation.BasicProduct
+public import MetaplecticSummation.GaussRamanujan
+public import MetaplecticSummation.PowerDivisors
 
 /-! Identification of the product of the basic Jacquet functions with the global power-divisor sum. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField
@@ -10,10 +15,10 @@ open Classical
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)
 variable {S : Finset (Place F)}
 
-private def localArgument (p : Prime F) (a : NonzeroInteger S) : (p.adicCompletion F)ˣ :=
+def localArgument (p : Prime F) (a : NonzeroInteger S) : (p.adicCompletion F)ˣ :=
   atPlace (.inr p) (fieldUnit a)
 
-private theorem gaussSeries_eq_sum (p : Prime F) (hp : Sum.inr p ∉ S) (c : NonzeroInteger S)
+theorem gaussSeries_eq_sum (p : Prime F) (hp : Sum.inr p ∉ S) (c : NonzeroInteger S)
     (π : (p.adicCompletion F)ˣ) (hπ : ‖π.val‖ = (p.asIdeal.absNorm : ℝ)⁻¹) :
     let C : (p.adicCompletion F)ˣ := localArgument p c
     d.gaussSeries p π C = ∑ k : Fin (primeOrder p c.val / n + 1),
@@ -111,7 +116,7 @@ private theorem norm_monomial {c : NonzeroInteger S} [IsPrincipalIdealRing (SInt
   rw [Finset.prod_inv_distrib,inv_inj] at H
   exact_mod_cast H
 
-private theorem monomial_term (h : d.ClassicalSetting S) (b c : NonzeroInteger S)
+theorem monomial_term (h : d.ClassicalSetting S) (b c : NonzeroInteger S)
     (π : (p : Prime F) → (p.adicCompletion F)ˣ) (hπ : ∀ p, ‖(π p).val‖ = (p.asIdeal.absNorm : ℝ)⁻¹)
     (k : DivisorExponents c n) :
     letI := h.principal

@@ -1,9 +1,14 @@
-import MetaplecticSummation.CharacterNontrivial
-import MetaplecticSummation.FiniteLeading
-import Mathlib.Algebra.Group.ForwardDiff
+module
+
+public import MetaplecticSummation.CharacterNontrivial
+public import MetaplecticSummation.FiniteLeading
+public import Mathlib.Algebra.Group.ForwardDiff
 
 /-! Fourier decay from integral bounds for forward differences of the Radon
 slices. Translation works with the actual local additive character. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open Metric
@@ -94,7 +99,7 @@ theorem integrable_phase {g : K → ℂ} (hg : Integrable g dxᵥ) (u : K) :
   exact .of_forall fun t => by simp
 
 omit [NeZero n] in
-private theorem integrable_translate {g : K → ℂ} (hg : Integrable g dxᵥ) (h : K) :
+theorem integrable_translate {g : K → ℂ} (hg : Integrable g dxᵥ) (h : K) :
     Integrable (fun t => g (t+h)) dxᵥ := by
   letI : (dxᵥ).IsAddHaarMeasure := (existsUnique_selfDual F d.character v).exists.choose_spec.1
   exact (measurePreserving_add_right dxᵥ h).integrable_comp_of_integrable hg

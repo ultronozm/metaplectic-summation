@@ -1,6 +1,10 @@
-import MetaplecticSummation.TwistedGaussFactors
-import MetaplecticSummation.SexticResidue
-import MetaplecticSummation.QuadraticTwist
+module
+
+public import MetaplecticSummation.TwistedGaussFactors
+public import MetaplecticSummation.SexticResidue
+public import MetaplecticSummation.QuadraticTwist
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -22,7 +26,7 @@ theorem scaled_one : d.scaled 1 = d := by
   have hc := extChar _ _ he
   exact congrArg (fun ψ => {d with character := ψ}) hc
 
-private theorem globalWeight_untwisted {S : Finset (Place F)} (h : d.ClassicalSetting S)
+theorem globalWeight_untwisted {S : Finset (Place F)} (h : d.ClassicalSetting S)
     (W : Weights S) (dual : Bool) (c : Fˣ) :
     d.globalWeight W dual c = (if dual then d.sDual W c else sWeight W c) *
       (if hc : (c : F) ∈ SIntegers S then d.normalizedGauss S 1 ⟨_,hc⟩ else 0) := by
@@ -103,7 +107,7 @@ theorem tsum_twistedGauss_original {S : Finset (Place F)} (h : d.ClassicalSettin
   ring_nf
   rfl
 
-private theorem globalWeight_integer {S : Finset (Place F)} (h : d.ClassicalSetting S)
+theorem globalWeight_integer {S : Finset (Place F)} (h : d.ClassicalSetting S)
     (W : Weights S) (dual : Bool) (c : NonzeroInteger S) :
     d.globalWeight W dual (fieldUnit c) =
       (if dual then d.sDual W (fieldUnit c) else sWeight W (fieldUnit c)) *
@@ -127,7 +131,7 @@ theorem summable_untwistedGauss {S : Finset (Place F)} (h : d.ClassicalSetting S
   exact (hs.comp_injective (fieldUnit_injective (S := S))).congr
     (fun c => congrArg norm (d.globalWeight_integer h W dual c))
 
-private theorem tsum_globalWeight_untwisted {S : Finset (Place F)} (h : d.ClassicalSetting S)
+theorem tsum_globalWeight_untwisted {S : Finset (Place F)} (h : d.ClassicalSetting S)
     (W : Weights S) (dual : Bool) :
     (∑' c : Fˣ, d.globalWeight W dual c) =
       ∑' c : NonzeroInteger S, (if dual then d.sDual W (fieldUnit c) else sWeight W (fieldUnit c)) *
@@ -181,7 +185,7 @@ theorem tsum_twistedGauss_dual {S : Finset (Place F)} (h : d.ClassicalSetting S)
   ring_nf
   rfl
 
-private theorem globalWeight_empty_twist {S : Finset (Place F)} {f : NonzeroInteger S}
+theorem globalWeight_empty_twist {S : Finset (Place F)} {f : NonzeroInteger S}
     (T : Twist (n := n) S f) (empty : T.primes = ∅) (W : Weights S) (dual : Bool) (c : Fˣ) :
     d.globalWeight (T.weights W) dual c = d.globalWeight W dual c := by
   unfold globalWeight

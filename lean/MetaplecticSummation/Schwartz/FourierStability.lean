@@ -1,8 +1,13 @@
-import MetaplecticSummation.ArchimedeanDiagonal
-import MetaplecticSummation.Marginals.TestInversion
-import MetaplecticSummation.RadonDecay
+module
+
+public import MetaplecticSummation.ArchimedeanDiagonal
+public import MetaplecticSummation.Marginals.TestInversion
+public import MetaplecticSummation.RadonDecay
 
 /-! Construction of the local Fourier endomorphism from inversion on test sections. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField

@@ -1,9 +1,13 @@
-import MetaplecticSummation.FiniteLeading
-import MetaplecticSummation.CharacterNontrivial
-import MetaplecticSummation.FiniteLocalCharacter
+module
+
+public import MetaplecticSummation.FiniteLeading
+public import MetaplecticSummation.CharacterNontrivial
+public import MetaplecticSummation.FiniteLocalCharacter
 
 /-! One-dimensional Fourier transforms of bounded families of Schwartz–Bruhat
 functions over a finite completion, as used in §§4 and 8. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

@@ -1,10 +1,14 @@
-import MetaplecticSummation.FourierCoefficients
+module
+
+public import MetaplecticSummation.FourierCoefficients
 
 /-! The degree-one boundary value after Theorem 9.1. Every local leading term
 is constant, since the frequency-zero Radon integral of a test section is its
 integral over the plane. Averaging the Poisson formula over adelic upper
 unipotents and applying the constant-term identity then evaluates the boundary
 functional on the Y-axis. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -142,7 +146,7 @@ theorem integrable_charts_degree_one (Φ : d.schwartz v) :
 private theorem modulus_pos {x : K} (hx : x ≠ 0) : 0 < modulus F v x := by
   cases v <;> simp [modulus,norm_pos_iff.mpr hx,pow_pos]
 
-private theorem integrable_affine {f : K → ℂ} (hf : Integrable f dx) (k : Kˣ) (b : K) :
+theorem integrable_affine {f : K → ℂ} (hf : Integrable f dx) (k : Kˣ) (b : K) :
     Integrable (fun z => f (k.val*z+b)) dx := by
   let : (dx).IsAddHaarMeasure := (existsUnique_selfDual F d.character v).exists.choose_spec.1
   let e := MeasurableEquiv.smul (α := K) k
@@ -152,7 +156,7 @@ private theorem integrable_affine {f : K → ℂ} (hf : Integrable f dx) (k : K�
   rw [d.map_local_mul]
   exact hi.smul_measure_nnreal
 
-private theorem integral_affine {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem integral_affine {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : K → E) (k : Kˣ) (b : K) :
     (∫ z, f (k.val*z+b) ∂dx) = (modulus F v k.val)⁻¹ • ∫ z, f z ∂dx := by
   let : (dx).IsAddHaarMeasure := (existsUnique_selfDual F d.character v).exists.choose_spec.1

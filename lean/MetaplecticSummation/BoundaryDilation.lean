@@ -1,8 +1,12 @@
-import MetaplecticSummation.Schwartz.Local
-import MetaplecticSummation.Dilations
-import MetaplecticSummation.FiniteGerms
+module
+
+public import MetaplecticSummation.Schwartz.Local
+public import MetaplecticSummation.Dilations
+public import MetaplecticSummation.FiniteGerms
 
 /-! The local modification used to construct the boundary functional in Appendix B. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -19,7 +23,7 @@ def finiteDilation (a : Kˣ) : d.schwartz v →ₗ[ℂ] d.schwartz v where
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-private theorem leading_dilate (a : Kˣ) (f : d.schwartz v) :
+theorem leading_dilate (a : Kˣ) (f : d.schwartz v) :
     d.leading v (d.finiteDilation p a f) = (‖a.val‖ : ℂ)^(-(n-1 : ℕ) : ℤ) • d.leading v f := by
   letI : NontriviallyNormedField K := FinitePlace.nontriviallyNormedCompletion p
   letI : NeBot (comap (fun u : Kˣ => u.val) (𝓝 0)) := units_neBot_at_zero
@@ -40,7 +44,7 @@ private theorem leading_dilate (a : Kˣ) (f : d.schwartz v) :
   · exact funext fun x => funext fun y => (eq_inv_mul_iff_mul_eq₀ ha).mpr (hs.1.2 x y a)
   · exact funext fun x => funext fun y => (eq_inv_mul_iff_mul_eq₀ ha).mpr (hs.2.2 x y a)
 
-private theorem fourier_dilate (a : Kˣ) (f : d.schwartz v) :
+theorem fourier_dilate (a : Kˣ) (f : d.schwartz v) :
     d.fourier v (d.finiteDilation p a f) = ((‖a.val‖ : ℂ)^(2*n))⁻¹ • d.finiteDilation p a⁻¹ (d.fourier v f) := by
   apply Subtype.ext
   rw [d.fourier_apply]

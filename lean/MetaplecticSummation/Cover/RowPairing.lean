@@ -1,7 +1,12 @@
-import MetaplecticSummation.SmoothFiniteLines
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+module
+
+public import MetaplecticSummation.SmoothFiniteLines
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 
 /-! Comparison of the two chart trivializations on pairs of rows of determinant one. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open scoped Matrix MatrixGroups

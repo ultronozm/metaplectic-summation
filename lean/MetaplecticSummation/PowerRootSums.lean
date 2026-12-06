@@ -1,10 +1,14 @@
-import MetaplecticSummation.PowerHaar
+module
+
+public import MetaplecticSummation.PowerHaar
 
 /-! Sums over the n-th roots of the integration variable. Under the power map the
 multiplicative Haar measure pushes forward to a multiple of its restriction to the
 open subgroup of powers. The root sum is continuous there, because the power map is
 proper onto that subgroup, and its integral is the normalized modulus of n times the
 integral of the summand. The additive form gives the change of variables z = τⁿ. -/
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Polynomial

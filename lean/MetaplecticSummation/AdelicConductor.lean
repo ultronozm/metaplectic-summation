@@ -1,7 +1,12 @@
-import MetaplecticSummation.AdelicAnnihilator
-import MetaplecticSummation.LocalCharacterScaling
+module
+
+public import MetaplecticSummation.AdelicAnnihilator
+public import MetaplecticSummation.LocalCharacterScaling
 
 /-! The conductor at almost every finite place. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField Filter Set

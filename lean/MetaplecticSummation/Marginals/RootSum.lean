@@ -1,7 +1,11 @@
-import MetaplecticSummation.Marginals.DifferenceConvergence
-import MetaplecticSummation.TamePowers
+module
+
+public import MetaplecticSummation.Marginals.DifferenceConvergence
+public import MetaplecticSummation.TamePowers
 
 /-! The root-sum form of the reverse marginal formula (Appendix A). -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -10,7 +14,7 @@ open scoped Topology
 open Classical
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)
 
-private theorem difference_root_sum (p : HeightOneSpectrum (𝓞 F)) {f ρ : LocalField F (.inr p) → ℂ}
+theorem difference_root_sum (p : HeightOneSpectrum (𝓞 F)) {f ρ : LocalField F (.inr p) → ℂ}
     (hf : Bruhat (.inr p) f) (hρ : Bruhat (.inr p) ρ) (h₀ : ρ 0 = 0) (a : (LocalField F (.inr p))ˣ)
     (hpow : (∀ u, d.symbol (.inr p) u a = 1) → ∃ b, b^n = a) :
     let v : Place F := .inr p
@@ -90,7 +94,7 @@ theorem axis_roots_bounded (p : HeightOneSpectrum (𝓞 F)) (Φ : d.schwartz (.i
 omit [NeZero n] in
 /-- Localize frequency to a compact open ball on which the marginal and all
 phases with root in C are constant. The ball has positive multiplicative mass. -/
-private theorem root_frequency_test (p : HeightOneSpectrum (𝓞 F)) (μ₀ : (LocalField F (.inr p))ˣ)
+theorem root_frequency_test (p : HeightOneSpectrum (𝓞 F)) (μ₀ : (LocalField F (.inr p))ˣ)
     (m : (LocalField F (.inr p))ˣ → ℂ) (hm : IsLocallyConstant m)
     (C : Set (LocalField F (.inr p))) (hC : IsCompact C) :
     let v : Place F := .inr p

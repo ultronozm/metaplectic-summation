@@ -1,8 +1,12 @@
-import MetaplecticSummation.MultiplicativeMeasure
-import MetaplecticSummation.FiniteFourierInversion
-import MetaplecticSummation.MarginalRoots
+module
+
+public import MetaplecticSummation.MultiplicativeMeasure
+public import MetaplecticSummation.FiniteFourierInversion
+public import MetaplecticSummation.MarginalRoots
 
 /-! The linear-factor calculation of Appendix A at finite places. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -140,7 +144,7 @@ theorem finite_difference_pair_integrable (p : HeightOneSpectrum (𝓞 F)) {f h 
     simp [hz]
 
 omit [NeZero n] in
-private theorem integrable_weight_div_norm (p : HeightOneSpectrum (𝓞 F)) {ρ : LocalField F (.inr p) → ℂ}
+theorem integrable_weight_div_norm (p : HeightOneSpectrum (𝓞 F)) {ρ : LocalField F (.inr p) → ℂ}
     (hρ : Bruhat (.inr p) ρ) (h₀ : ρ 0 = 0) :
     Integrable (fun x => ‖ρ x‖ / ‖x‖) (selfDual F d.character (.inr p)) := by
   let dx := selfDual F d.character (.inr p)

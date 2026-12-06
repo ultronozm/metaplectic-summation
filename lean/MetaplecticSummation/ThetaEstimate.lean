@@ -1,6 +1,10 @@
-import MetaplecticSummation.ThetaBoxes
+module
+
+public import MetaplecticSummation.ThetaBoxes
 
 /-! Dyadic summation of the rational box estimate in Lemma B.1. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -47,7 +51,7 @@ private theorem sum_levels_le {I : Type*} [Fintype I] (J : Finset (I → ℕ)) :
     _ ≤ ∏ _ : I, (2:ℝ) := Finset.prod_le_prod₀ (fun i _ => Finset.sum_nonneg (fun _ _ => by positivity)) (fun i _ => hT i)
     _ = (2:ℝ)^(Fintype.card I) := by simp
 
-private def archScale (j : InfinitePlace F → ℕ) : Place F → ℝ
+def archScale (j : InfinitePlace F → ℕ) : Place F → ℝ
   | .inl w => 2^j w
   | .inr _ => 1
 

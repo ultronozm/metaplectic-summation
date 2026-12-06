@@ -1,4 +1,8 @@
-import MetaplecticSummation.Hilbert.Product
+module
+
+public import MetaplecticSummation.Hilbert.Product
+
+@[expose] public section
 
 noncomputable section
 open NumberField IsDedekindDomain MetaplecticPoisson Set Filter
@@ -8,7 +12,7 @@ namespace MetaplecticPoisson.Hilbert
 variable {F : Type} [Field F] [NumberField F] (n : ℕ+) (w : InfinitePlace F)
 local notation "K" => LocalField F (Sum.inl w)
 
-private def signPair (a b : ℝ) : F := if a < 0 ∧ b < 0 then -1 else 1
+def signPair (a b : ℝ) : F := if a < 0 ∧ b < 0 then -1 else 1
 
 private theorem signPair_symm (a b : ℝ) : signPair (F := F) a b = signPair b a := by
   simp only [signPair,and_comm]

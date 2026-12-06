@@ -1,7 +1,11 @@
-import MetaplecticSummation.Schwartz.Charts
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
+module
+
+public import MetaplecticSummation.Schwartz.Charts
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 
 /-! Rapid decay at the origin and at infinity under linear changes of variables. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

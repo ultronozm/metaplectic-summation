@@ -1,4 +1,8 @@
-import MetaplecticSummation.Schwartz.FourierStability
+module
+
+public import MetaplecticSummation.Schwartz.FourierStability
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

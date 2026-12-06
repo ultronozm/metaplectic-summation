@@ -1,6 +1,11 @@
-import MetaplecticSummation.ThetaMajorant
+module
+
+public import MetaplecticSummation.ThetaMajorant
 
 /-! The uniform growth bound for the contracted scalar majorant in the cusp. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField Filter

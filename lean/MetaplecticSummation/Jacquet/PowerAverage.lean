@@ -1,9 +1,14 @@
-import MetaplecticSummation.Dilations
-import MetaplecticSummation.Jacquet.Local
-import MetaplecticSummation.LineMoments
-import MetaplecticSummation.Jacquet.LeadingKernel
+module
+
+public import MetaplecticSummation.Dilations
+public import MetaplecticSummation.Jacquet.Local
+public import MetaplecticSummation.LineMoments
+public import MetaplecticSummation.Jacquet.LeadingKernel
 
 /-! The power average of a test lift and the leading term of its transform. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open MeasureTheory

@@ -1,8 +1,12 @@
-import MetaplecticSummation.BasicShears
-import MetaplecticSummation.ConductorMeasure
-import MetaplecticSummation.TamePowers
+module
+
+public import MetaplecticSummation.BasicShears
+public import MetaplecticSummation.ConductorMeasure
+public import MetaplecticSummation.TamePowers
 
 /-! The vertical marginal of the explicit tame basic charts on all valuation shells. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -13,10 +17,10 @@ local notation "v" => (Sum.inr p : Place F)
 local notation "K" => LocalField F v
 local notation "q" => (p.asIdeal.absNorm : ℝ)
 local notation "dx" => selfDual F d.character v
-private abbrev radius (j : ℕ) := (q^(n*j))⁻¹
-private abbrev weight (j : ℕ) := (p.asIdeal.absNorm : ℂ)^((n-1)*j)
-local notation "R" => radius (n := n) p
-local notation "W" => weight (n := n) p
+abbrev basicShellRadius (j : ℕ) := (q^(n*j))⁻¹
+abbrev basicShellWeight (j : ℕ) := (p.asIdeal.absNorm : ℂ)^((n-1)*j)
+local notation "R" => basicShellRadius (n := n) p
+local notation "W" => basicShellWeight (n := n) p
 
 private theorem radius_anti : StrictAnti R := by
   have hq : 1 < q := by exact_mod_cast NumberField.HeightOneSpectrum.one_lt_absNorm p
@@ -37,9 +41,9 @@ theorem basic_marginal_off_shell (hp : p.asIdeal.absNorm.Coprime n) (x : Kˣ)
     filter_upwards with y
     have he j : max ‖x.val‖ ‖y‖ ≠ R j := by
       apply ne_of_gt
-      have h₀ : R 0 = 1 := by simp [radius]
+      have h₀ : R 0 = 1 := by simp [basicShellRadius]
       exact ((h₀ ▸ (radius_anti (n := n) p).antitone (Nat.zero_le j)).trans_lt hbig).trans_le (le_max_left _ _)
-    simp only [radius] at he
+    simp only [basicShellRadius] at he
     simp [basicCharts,he]
   have hpow : ¬ ∃ t : Kˣ, ‖x.val‖ = ‖t.val‖^n := by
     rintro ⟨t,ht⟩
@@ -74,7 +78,7 @@ theorem basic_marginal_off_shell (hp : p.asIdeal.absNorm.Coprime n) (x : Kˣ)
 
 /-- On a power shell the two Hilbert-symbol arguments have valuation divisible
 by n wherever the outer part of the basic chart contributes. -/
-private theorem basic_slice_on_shell (hp : p.asIdeal.absNorm.Coprime n) (π x : Kˣ)
+theorem basic_slice_on_shell (hp : p.asIdeal.absNorm.Coprime n) (π x : Kˣ)
     (hπ : ‖π.val‖ = q⁻¹) (k : ℕ) (hx : ‖x.val‖ = R k) (y : K) :
     (d.basicCharts p).1 x y =
       (∑ j ∈ Finset.range k, if ‖y‖ = R j then W j else 0) +
@@ -138,7 +142,7 @@ theorem ball_integrable (r : ℝ) : Integrable (ballValue p r) dx := by
     Metric.isClosed_closedBall.measurableSet
 
 omit [NeZero n] in
-private theorem ball_integral (hψ : d.UnramifiedAt v) (t : Kˣ) :
+theorem ball_integral (hψ : d.UnramifiedAt v) (t : Kˣ) :
     (∫ y, ballValue p ‖t.val‖ y ∂dx) = (‖t.val‖ : ℂ) := by
   have he (y : K) : ballValue p 1 (t⁻¹.val*y) = ballValue p ‖t.val‖ y := by
     simp only [ballValue,Units.val_inv_eq_inv_val,← div_eq_inv_mul,norm_div,
@@ -168,7 +172,7 @@ theorem sphereValue_eq_sub (π t : Kˣ) (hπ : ‖π.val‖ = q⁻¹) :
   · simp only [ballValue,if_neg h.ne',if_neg h.not_ge,if_neg (hlt.not.mp h.not_gt),sub_self]
 
 omit [NeZero n] in
-private theorem sphere_integral (hψ : d.UnramifiedAt v) (π t : Kˣ) (hπ : ‖π.val‖ = q⁻¹) :
+theorem sphere_integral (hψ : d.UnramifiedAt v) (π t : Kˣ) (hπ : ‖π.val‖ = q⁻¹) :
     let s := fun y : K => if ‖y‖ = ‖t.val‖ then (1:ℂ) else 0
     Integrable s dx ∧ (∫ y, s y ∂dx) = (‖t.val‖ : ℂ) * (1-(q : ℂ)⁻¹) := by
   let s (y : K) : ℂ := if ‖y‖ = ‖t.val‖ then 1 else 0
@@ -207,7 +211,7 @@ theorem basicCharts_marginal (hp : p.asIdeal.absNorm.Coprime n) (hψ : d.Unramif
         exact_mod_cast (Nat.zero_lt_one.trans (NumberField.HeightOneSpectrum.one_lt_absNorm p)).ne'
       have hexp : n*j = (n-1)*j+j := by
         conv_lhs => rw [← Nat.sub_add_cancel (NeZero.pos n),Nat.add_mul,Nat.one_mul]
-      simp only [radius,weight,Complex.ofReal_inv,Complex.ofReal_pow,Complex.ofReal_natCast]
+      simp only [basicShellRadius,basicShellWeight,Complex.ofReal_inv,Complex.ofReal_pow,Complex.ofReal_natCast]
       rw [hexp,pow_add,mul_inv_rev]
       field_simp
     have hg (j : ℕ) := (hs j).1.const_mul (W j)

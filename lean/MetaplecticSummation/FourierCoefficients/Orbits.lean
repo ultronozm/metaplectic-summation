@@ -1,6 +1,11 @@
-import MetaplecticSummation.FourierCoefficients.Periodization
+module
+
+public import MetaplecticSummation.FourierCoefficients.Periodization
 
 /-! The rational upper-unipotent orbits in the constant and nonconstant coefficients. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField Filter MeasureTheory IsDedekindDomain
@@ -33,14 +38,14 @@ by slope so that rational translations add to the adelic parameter. -/
 def adelicSlopeSlice (Φ : ∀ v, d.schwartz v) (x : Fˣ) (u : Adeles F) : ℂ :=
   ∏ᶠ v, (Φ v).val.1 (atPlace v x) ((atPlace v x).val * component u v)
 
-private theorem translated_axis (Φ : ∀ v, d.schwartz v) (u : Adeles F) (y : Fˣ) :
+theorem translated_axis (Φ : ∀ v, d.schwartz v) (u : Adeles F) (y : Fˣ) :
     d.translatedValue Φ u (rationalShearOrbits F (.inl y)) = ∏ᶠ v, d.axis v (Φ v) (atPlace v y) := by
   apply finprod_congr
   intro v
   simp [rationalShearOrbits,diagonalPoint,yChart,axis,atPlace]
   exact congrArg ((Φ v).val.2 0) (Units.ext rfl)
 
-private theorem translated_slope (Φ : ∀ v, d.schwartz v) (u : Adeles F) (x : Fˣ) (t : F) :
+theorem translated_slope (Φ : ∀ v, d.schwartz v) (u : Adeles F) (x : Fˣ) (t : F) :
     d.translatedValue Φ u (rationalShearOrbits F (.inr (x,t))) =
       d.adelicSlopeSlice Φ x (u + algebraMap F (Adeles F) t) := by
   apply finprod_congr

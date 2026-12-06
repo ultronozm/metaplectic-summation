@@ -1,9 +1,14 @@
-import MetaplecticSummation.FiniteAdelicIntegrals
-import MetaplecticSummation.AdelicTests
-import MetaplecticSummation.ArchimedeanInversion
-import MetaplecticSummation.ArchimedeanFourierSchwartz
+module
+
+public import MetaplecticSummation.FiniteAdelicIntegrals
+public import MetaplecticSummation.AdelicTests
+public import MetaplecticSummation.ArchimedeanInversion
+public import MetaplecticSummation.ArchimedeanFourierSchwartz
 
 /-! Comparison of the adelic Fourier integral with the product of the local self-dual transforms. -/
+
+@[expose] public section
+
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace MetaplecticPoisson.Character
@@ -66,7 +71,7 @@ theorem exists_infinite_integral_factor :
   rfl
 
 
-private theorem exists_adelicHat_factor :
+theorem exists_adelicHat_factor :
     ∃ c : ℝ, 0 < c ∧ ∀ (f : (v : Place F) → LocalField F v → ℂ)
       (_ : ∀ p : Prime F, Bruhat (.inr p) (f (.inr p)))
       (_ : ∀ᶠ p : Prime F in cofinite, ∀ t, f (.inr p) t = if ‖t‖ ≤ 1 then 1 else 0)

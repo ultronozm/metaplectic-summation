@@ -1,8 +1,12 @@
-import MetaplecticSummation.AdelicConductor
-import MetaplecticSummation.FourierOrthogonality
-import MetaplecticSummation.FiniteRayFourier
+module
+
+public import MetaplecticSummation.AdelicConductor
+public import MetaplecticSummation.FourierOrthogonality
+public import MetaplecticSummation.FiniteRayFourier
 
 /-! Volumes and Fourier integrals of local integer rings for a given conductor. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

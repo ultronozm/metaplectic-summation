@@ -1,5 +1,9 @@
-import MetaplecticSummation.Schwartz.Charts
-import MetaplecticSummation.SymbolOnLines
+module
+
+public import MetaplecticSummation.Schwartz.Charts
+public import MetaplecticSummation.SymbolOnLines
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -34,7 +38,7 @@ theorem unitPairing_pow (v : Place F) (a b : (LocalField F v)ˣ) :
     ‖d.symbol v a b‖ = 1 :=
   Complex.norm_eq_one_of_pow_eq_one (congrArg Units.val (d.unitPairing_pow v a b)) (NeZero.ne n)
 
-private theorem locallyConstant_family (v : Place F) :
+theorem locallyConstant_family (v : Place F) :
     IsLocallyConstant (fun p : (LocalField F v)ˣ × (LocalField F v)ˣ => d.family v p.1 p.2) := by
   let e (z : Mu F n) := diagonal F v ((z.val : Fˣ) : F)
   letI : TopologicalSpace (Mu F n) := TopologicalSpace.induced e inferInstance

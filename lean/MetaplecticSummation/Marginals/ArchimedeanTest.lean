@@ -1,7 +1,11 @@
-import MetaplecticSummation.ArchimedeanSlice
-import MetaplecticSummation.Marginals.Basic
+module
+
+public import MetaplecticSummation.ArchimedeanSlice
+public import MetaplecticSummation.Marginals.Basic
 
 /-! Schwartz regularity of the axis density of an archimedean test section. -/
+
+@[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
@@ -191,7 +195,7 @@ variable (w : InfinitePlace F)
 local notation "vₐ" => (Sum.inl w : Place F)
 local notation "K" => LocalField F vₐ
 
-private theorem axisDensity_test_coordinates {L : Type} [RCLike L] (e : w.Completion ≃+* L) (he : Isometry e)
+theorem axisDensity_test_coordinates {L : Type} [RCLike L] (e : w.Completion ≃+* L) (he : Isometry e)
     (weight : ∀ g : SchwartzMap L ℂ, (∀ j, iteratedFDeriv ℝ j g 0 = 0) →
       ∃ G : SchwartzMap L ℂ, ∀ t, G t = ((‖t‖^w.mult : ℝ) : ℂ)^(n-1)*g t)
     (Φ : d.schwartz vₐ) (hΦ : Φ.val ∈ d.testSet vₐ) (hT : archTest e Φ.val) (x : Kˣ) :

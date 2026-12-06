@@ -1,6 +1,10 @@
-import MetaplecticSummation.BasicWeights
+module
+
+public import MetaplecticSummation.BasicWeights
 
 /-! Local Gauss–Ramanujan sums in §10.3. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

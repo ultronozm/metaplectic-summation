@@ -1,9 +1,14 @@
-import GroundTheory.GlobalFields.TateThesis.SchwartzBruhatFinite
-import MetaplecticSummation.PowerClassIntegrals
-import MetaplecticSummation.TransformedMarginals
-import Mathlib.Topology.LocallyConstant.Algebra
+module
+
+public import GroundTheory.GlobalFields.TateThesis.SchwartzBruhatFinite
+public import MetaplecticSummation.PowerClassIntegrals
+public import MetaplecticSummation.TransformedMarginals
+public import Mathlib.Topology.LocallyConstant.Algebra
 
 /-! Finite parts of decomposable additive Schwartz–Bruhat functions in Proposition B.4. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain Filter Set

@@ -1,8 +1,13 @@
-import MetaplecticSummation.FinitePlaceNorm
-import MetaplecticSummation.Places
-import MetaplecticSummation.PowerSubgroup
+module
+
+public import MetaplecticSummation.FinitePlaceNorm
+public import MetaplecticSummation.Places
+public import MetaplecticSummation.PowerSubgroup
 
 /-! Finiteness of the groups of local power classes in a number field. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField
@@ -11,10 +16,14 @@ variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n]
 abbrev nontrivialArchNorm (w : InfinitePlace F) : NontriviallyNormedField w.Completion where
   non_trivial := by
     refine ⟨algebraMap F w.Completion (2 : F), ?_⟩
-    have h := InfinitePlace.Completion.norm_coe w ((WithAbs.equiv w.1).symm (2 : F))
-    change 1 < ‖algebraMap F w.Completion (2 : F)‖
-    rw [show ‖algebraMap F w.Completion (2 : F)‖ = w (2 : F) from h]
-    simpa only [← Nat.cast_ofNat (R := F) (n := 2), w.map_natCast] using (by norm_num : (1:ℝ) < (2:ℕ))
+    rw [AbsoluteValue.Completion.algebraMap_def, AbsoluteValue.Completion.norm_coe,
+      WithAbs.algebraMap_right_apply, Algebra.algebraMap_self_apply, WithAbs.ofAbs_toAbs]
+    have h2 : w.1 (2 : F) = 2 := by
+      have h := w.map_natCast 2
+      rw [Nat.cast_ofNat, Nat.cast_ofNat] at h
+      exact h
+    rw [h2]
+    norm_num
 
 abbrev PowerClass (n : ℕ) (v : Place F) := (LocalField F v)ˣ ⧸ (powMonoidHom n :
   (LocalField F v)ˣ →* (LocalField F v)ˣ).range

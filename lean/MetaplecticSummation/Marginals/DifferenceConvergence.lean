@@ -1,6 +1,10 @@
-import MetaplecticSummation.Marginals.TestedRadon
+module
+
+public import MetaplecticSummation.Marginals.TestedRadon
 
 /-! Joint absolute convergence in the finite-place reverse marginal identity. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson
@@ -49,7 +53,7 @@ def chartDifference (v : Place F) (f : Charts (LocalField F v)) (s u : (LocalFie
   if hy : y ≠ 0 then d.symbol v u (-(s*Units.mk0 y hy)) *
     (f.2 ((t^n+s.val*y)*u.val) (Units.mk0 y hy) - f.2 u.val (Units.mk0 y hy)) else 0
 
-private theorem small_chartDifference (p : HeightOneSpectrum (𝓞 F)) {f : Charts (LocalField F (.inr p))}
+theorem small_chartDifference (p : HeightOneSpectrum (𝓞 F)) {f : Charts (LocalField F (.inr p))}
     (hf : f ∈ d.testSet (.inr p)) (s : (LocalField F (.inr p))ˣ) {h : LocalField F (.inr p) → ℂ}
     (hk : HasCompactSupport h) : ∃ ε > (0 : ℝ), ∀ u : (LocalField F (.inr p))ˣ, ‖u.val‖ < ε →
       ∀ t y, h t * d.chartDifference (.inr p) f s u t y = 0 := by
@@ -122,7 +126,7 @@ private instance finiteProper (p : HeightOneSpectrum (𝓞 F)) : ProperSpace (Lo
   letI : NontriviallyNormedField (p.adicCompletion F) := FinitePlace.nontriviallyNormedCompletion p
   exact .of_nontriviallyNormedField_of_weaklyLocallyCompactSpace (p.adicCompletion F)
 
-private theorem finite_chart_bounds (p : HeightOneSpectrum (𝓞 F)) {f : Charts (LocalField F (.inr p))}
+theorem finite_chart_bounds (p : HeightOneSpectrum (𝓞 F)) {f : Charts (LocalField F (.inr p))}
     (hf : f ∈ d.testSet (.inr p)) :
     let K := LocalField F (.inr p)
     ∃ (B R : ℝ) (χ : K → ℝ), 0 ≤ B ∧ 0 < R ∧ Continuous χ ∧ HasCompactSupport χ ∧ (∀ z, 0 ≤ χ z) ∧
@@ -162,7 +166,7 @@ private theorem finite_chart_bounds (p : HeightOneSpectrum (𝓞 F)) {f : Charts
       rw [hz,norm_zero]
       exact mul_nonneg (mul_nonneg (mul_nonneg hB₀ hR.le) (inv_nonneg.mpr (norm_nonneg _))) (χpos _)
 
-private theorem chartSection_bound (p : HeightOneSpectrum (𝓞 F)) {f : Charts (LocalField F (.inr p))}
+theorem chartSection_bound (p : HeightOneSpectrum (𝓞 F)) {f : Charts (LocalField F (.inr p))}
     (hf : f ∈ d.testSet (.inr p)) (s : (LocalField F (.inr p))ˣ) :
     let v : Place F := .inr p
     let dx := selfDual F d.character v

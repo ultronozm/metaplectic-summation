@@ -1,7 +1,12 @@
-import MetaplecticSummation.Cover.Operators
-import MetaplecticSummation.Cover.RowPairing
+module
+
+public import MetaplecticSummation.Cover.Operators
+public import MetaplecticSummation.Cover.RowPairing
 
 /-! Matrix and root-of-unity data for the local action on genuine sections. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField
@@ -12,7 +17,8 @@ local notation "K" => LocalField F v
 local notation "M" => SL(2,K)
 local notation "R" => Fin 2 → K
 
-private noncomputable local instance : NontriviallyNormedField K := {localNormedField F v with
+noncomputable local instance rowActionNormedField : NontriviallyNormedField K :=
+  {localNormedField F v with
   non_trivial := by cases v with
     | inl w => exact (archNontriviallyNormedCompletion w).non_trivial
     | inr p => exact (FinitePlace.nontriviallyNormedCompletion p).non_trivial }
@@ -21,15 +27,15 @@ private noncomputable local instance : NontriviallyNormedField K := {localNormed
 def rowEval (Φ : d.schwartz v) (p : R) : ℂ :=
   if p 0 = 0 then yChart Φ.val (p 0,p 1) else xChart Φ.val (p 0,p 1)
 
-private def rowEvalY (Φ : d.schwartz v) (p : R) : ℂ :=
+def rowEvalY (Φ : d.schwartz v) (p : R) : ℂ :=
   if p 1 = 0 then xChart Φ.val (p 0,p 1) else yChart Φ.val (p 0,p 1)
 
-private def transition (p : R) := d.family v (liftUnit (p 0)) (liftUnit (p 1))
-private def pairX (p q : R) := d.family v (liftUnit (p 0)) (-liftUnit (q 0))
-private def pairY (p q : R) := d.family v (-liftUnit (p 1)) (liftUnit (q 1))
+def rowActionTransition (p : R) := d.family v (liftUnit (p 0)) (liftUnit (p 1))
+def rowActionPairX (p q : R) := d.family v (liftUnit (p 0)) (-liftUnit (q 0))
+def rowActionPairY (p q : R) := d.family v (-liftUnit (p 1)) (liftUnit (q 1))
 
-private theorem transition_pair (p q : R) (h : RowPairing.det p q = 1) :
-    d.transition v p * d.pairX v p q = d.transition v q * d.pairY v p q := by
+theorem transition_pair (p q : R) (h : RowPairing.det p q = 1) :
+    d.rowActionTransition v p * d.rowActionPairX v p q = d.rowActionTransition v q * d.rowActionPairY v p q := by
   apply d.injective
   simp only [map_mul]
   let H := d.lineSymbol v (by cases v with
@@ -37,19 +43,19 @@ private theorem transition_pair (p q : R) (h : RowPairing.det p q = 1) :
     | inr t => exact d.finite_steinberg t)
   exact H.row_pairing p q h
 
-private theorem rowEval_transition (Φ : d.schwartz v) (p : R) :
-    d.rowEval v Φ p = (d.embedding (d.transition v p) : ℂˣ).val * d.rowEvalY v Φ p := by
+theorem rowEval_transition (Φ : d.schwartz v) (p : R) :
+    d.rowEval v Φ p = (d.embedding (d.rowActionTransition v p) : ℂˣ).val * d.rowEvalY v Φ p := by
   change _ = (d.unitPairing v (liftUnit (p 0)) (liftUnit (p 1))).val * _
   by_cases hx : p 0 = 0 <;> by_cases hy : p 1 = 0
   all_goals try simp [rowEval,rowEvalY,hx,hy,xChart,yChart,liftUnit,map_one]
   exact d.schwartz_glues v Φ (Units.mk0 _ hx) (Units.mk0 _ hy)
 
-private theorem rowEval_smul (c : ℂ) (Φ : d.schwartz v) (p : R) :
+theorem rowEval_smul (c : ℂ) (Φ : d.schwartz v) (p : R) :
     d.rowEval v (c • Φ) p = c * d.rowEval v Φ p := by
   by_cases hx : p 0 = 0 <;> by_cases hy : p 1 = 0 <;>
     simp [rowEval,xChart,yChart,hx,hy,smul_eq_mul]
 
-private theorem ext_rowEval {Φ Ψ : d.schwartz v} (h : ∀ p, p ≠ 0 → d.rowEval v Φ p = d.rowEval v Ψ p) :
+theorem ext_rowEval {Φ Ψ : d.schwartz v} (h : ∀ p, p ≠ 0 → d.rowEval v Φ p = d.rowEval v Ψ p) :
     Φ = Ψ := by
   have hx (x : Kˣ) (y : K) := h ![x.val,y] (fun e => x.ne_zero (congrFun e 0))
   apply Subtype.ext
@@ -67,7 +73,7 @@ def HasRowAction (g : d.Operators v) (m : M) : Prop :=
   ∃ c : R → Mu F n,
     (∀ Φ p, d.rowEval v (g Φ) p = (d.embedding (c p)).val * d.rowEval v Φ (p ᵥ* m.val)) ∧
     ∀ p q, RowPairing.det p q = 1 →
-      c p * d.pairX v p q = c q * d.pairX v (p ᵥ* m.val) (q ᵥ* m.val)
+      c p * d.rowActionPairX v p q = c q * d.rowActionPairX v (p ᵥ* m.val) (q ᵥ* m.val)
 
 /-- Every lift with identity matrix acts by a single global root of unity. -/
 theorem isCentralScalar_of_rowAction_one {g : d.Operators v} (h : d.HasRowAction v g 1) :
@@ -91,8 +97,8 @@ protected theorem HasRowAction.mul {g h : d.Operators v} {A B : M}
   · have hr := rb (p ᵥ* A.val) (q ᵥ* A.val) ((RowPairing.det_vecMul _ _ _).trans hpq)
     rw [Matrix.vecMul_vecMul,Matrix.vecMul_vecMul] at hr
     calc
-      _ = b (p ᵥ* A.val) * (a p * d.pairX v p q) := by dsimp only; ac_rfl
-      _ = a q * (b (p ᵥ* A.val) * d.pairX v (p ᵥ* A.val) (q ᵥ* A.val)) := by rw [ra p q hpq]; ac_rfl
+      _ = b (p ᵥ* A.val) * (a p * d.rowActionPairX v p q) := by dsimp only; ac_rfl
+      _ = a q * (b (p ᵥ* A.val) * d.rowActionPairX v (p ᵥ* A.val) (q ᵥ* A.val)) := by rw [ra p q hpq]; ac_rfl
       _ = _ := by rw [hr,mul_assoc]; rfl
 
 protected theorem HasRowAction.inv {g : d.Operators v} {A : M} (ha : d.HasRowAction v g A) :
@@ -111,9 +117,9 @@ protected theorem HasRowAction.inv {g : d.Operators v} {A : M} (ha : d.HasRowAct
     rw [h,map_inv,← mul_assoc,← Units.val_mul,inv_mul_cancel,Units.val_one,one_mul]
   · have hr := ra (back p) (back q) ((RowPairing.det_vecMul _ _ A⁻¹).trans hpq)
     rw [cancel,cancel] at hr
-    change (a (back p))⁻¹ * d.pairX v p q = (a (back q))⁻¹ * d.pairX v (back p) (back q)
+    change (a (back p))⁻¹ * d.rowActionPairX v p q = (a (back q))⁻¹ * d.rowActionPairX v (back p) (back q)
     calc
-      _ = (a (back p) * a (back q))⁻¹ * (a (back q) * d.pairX v p q) := by simp [mul_assoc,mul_left_comm,mul_comm]
+      _ = (a (back p) * a (back q))⁻¹ * (a (back q) * d.rowActionPairX v p q) := by simp [mul_assoc,mul_left_comm,mul_comm]
       _ = _ := by rw [← hr]; simp [mul_assoc,mul_left_comm,mul_comm]
 
 theorem rowAction_of_scalar {g : d.Operators v} (hg : d.IsCentralScalar v g) :
@@ -138,7 +144,7 @@ theorem lower_row (p : R) (u : K) :
 
 theorem rowAction_of_upper {g : d.Operators v} {u : K} (hg : d.IsUpper v u g) :
     d.HasRowAction v g (upperMatrix v u) := by
-  refine ⟨fun _ => 1,fun Φ p => ?_,fun p q _ => by simp [pairX,upper_row]⟩
+  refine ⟨fun _ => 1,fun Φ p => ?_,fun p q _ => by simp [rowActionPairX,upper_row]⟩
   rw [upper_row]
   by_cases hx : p 0 = 0
   · by_cases hy : p 1 = 0 <;> simp [rowEval,hx,hy,yChart,(hg Φ).2]
@@ -153,18 +159,18 @@ theorem rowAction_of_lower {g : d.Operators v} {u : K} (hg : d.IsLower v u g) :
     by_cases hy : p 1 = 0
     · by_cases hx : p 0 = 0 <;> simp [rowEvalY,hy,hx,xChart,(hg Φ).2]
     · simp [rowEvalY,hy,yChart,(hg Φ).1]
-  refine ⟨fun p => d.transition v p / d.transition v (shift p),fun Φ p => ?_,fun p q hpq => ?_⟩
+  refine ⟨fun p => d.rowActionTransition v p / d.rowActionTransition v (shift p),fun Φ p => ?_,fun p q hpq => ?_⟩
   · change _ = _ * d.rowEval v Φ (shift p)
     rw [d.rowEval_transition,ev,d.rowEval_transition,map_div,Units.val_div_eq_div_val,← mul_assoc,
       div_mul_cancel₀ _ (d.embedding _).ne_zero]
-  · have same : d.pairY v (shift p) (shift q) = d.pairY v p q := by simp [pairY,shift,lower_row]
+  · have same : d.rowActionPairY v (shift p) (shift q) = d.rowActionPairY v p q := by simp [rowActionPairY,shift,lower_row]
     have h := d.transition_pair v (shift p) (shift q) ((RowPairing.det_vecMul _ _ _).trans hpq)
     rw [same] at h
-    change _ = _ * d.pairX v (shift p) (shift q)
+    change _ = _ * d.rowActionPairX v (shift p) (shift q)
     calc
-      _ = (d.transition v (shift p))⁻¹ * (d.transition v p * d.pairX v p q) := by simp [div_eq_mul_inv,mul_assoc,mul_comm]
-      _ = (d.transition v q / d.transition v (shift q)) * ((d.transition v (shift p))⁻¹ *
-            (d.transition v (shift q) * d.pairY v p q)) := by rw [d.transition_pair v p q hpq]; simp [div_eq_mul_inv,mul_assoc,mul_left_comm,mul_comm]
+      _ = (d.rowActionTransition v (shift p))⁻¹ * (d.rowActionTransition v p * d.rowActionPairX v p q) := by simp [div_eq_mul_inv,mul_assoc,mul_comm]
+      _ = (d.rowActionTransition v q / d.rowActionTransition v (shift q)) * ((d.rowActionTransition v (shift p))⁻¹ *
+            (d.rowActionTransition v (shift q) * d.rowActionPairY v p q)) := by rw [d.transition_pair v p q hpq]; simp [div_eq_mul_inv,mul_assoc,mul_left_comm,mul_comm]
       _ = _ := by rw [← h]; simp [div_eq_mul_inv,mul_assoc,mul_comm]
 
 /-- Every word in the local cover generators has an underlying matrix and compatible

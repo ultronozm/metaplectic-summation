@@ -1,8 +1,13 @@
-import MetaplecticSummation.Jacquet.Convergence
-import MetaplecticSummation.RadonDecay
+module
+
+public import MetaplecticSummation.Jacquet.Convergence
+public import MetaplecticSummation.RadonDecay
 
 /-! The two regions of absolute convergence in the shear estimate that
 follow directly from (4.2), before using cancellation of differences. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Set

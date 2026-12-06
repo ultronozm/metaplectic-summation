@@ -1,5 +1,8 @@
-import MetaplecticSummation.LineSmoothness
-import Mathlib.Analysis.Distribution.TemperateGrowth
+module
+
+public import MetaplecticSummation.LineSmoothness
+public import Mathlib.Analysis.Distribution.TemperateGrowth
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 
 /-! Derivatives of the archimedean Radon charts in the original line parameter
 (Lemma 4.2(iii), "the same holds for all derivatives").
@@ -8,6 +11,8 @@ The Radon chart is the linearized line integral composed with (U, V, τ) ↦ (U,
 The derivatives of this map grow polynomially in τ, uniformly for U in a compact annulus,
 and the linearized integral decays rapidly in its last variable with all derivatives. The
 Faà di Bruno bound `norm_iteratedFDerivWithin_comp_le` combines the two. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

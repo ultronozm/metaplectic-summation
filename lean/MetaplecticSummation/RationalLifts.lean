@@ -1,7 +1,12 @@
-import MetaplecticSummation.Cover
-import MetaplecticSummation.RationalOrbits
+module
+
+public import MetaplecticSummation.Cover
+public import MetaplecticSummation.RationalOrbits
 
 /-! Restricted lifts and the action of rational matrices in Lemma B.5. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open NumberField IsDedekindDomain Filter
@@ -12,7 +17,7 @@ variable {F : Type} [Field F]
 namespace Datum
 variable [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)
 
-private theorem rational_upper_evaluation (t : F) (g : ∀ v, d.Operators v)
+theorem rational_upper_evaluation (t : F) (g : ∀ v, d.Operators v)
     (hg : ∀ v, d.IsUpper v (diagonal F v t) (g v))
     (f : ∀ v, d.schwartz v) (hf : ∀ᶠ v in cofinite, f v = d.basic v)
     (hgf : ∀ᶠ v in cofinite, g v (f v) = d.basic v)
@@ -32,7 +37,7 @@ private theorem rational_upper_evaluation (t : F) (g : ∀ v, d.Operators v)
     simp only [hzero,ne_eq,not_true_eq_false,ite_false,map_zero,mul_zero,add_zero,yChart,dite_eq_left h]
     exact (hg v (f v)).2 _
 
-private theorem rational_lower_evaluation (t : F) (g : ∀ v, d.Operators v)
+theorem rational_lower_evaluation (t : F) (g : ∀ v, d.Operators v)
     (hg : ∀ v, d.IsLower v (diagonal F v t) (g v))
     (f : ∀ v, d.schwartz v) (hf : ∀ᶠ v in cofinite, f v = d.basic v)
     (hgf : ∀ᶠ v in cofinite, g v (f v) = d.basic v)
@@ -133,13 +138,13 @@ theorem coverAction_fourier (g : ∀ v, d.cover v) (hg : d.IsRestrictedCover g) 
 def LiftsRationalMatrix (γ : SL(2,F)) (g : ∀ v, d.cover v) : Prop :=
   ∀ v, d.coverProjection v (g v) = Matrix.SpecialLinearGroup.map (diagonal F v) γ
 
-private def hasRationalLift (γ : SL(2,F)) : Prop := ∃ g : ∀ v, d.cover v,
+def hasRationalLift (γ : SL(2,F)) : Prop := ∃ g : ∀ v, d.cover v,
   d.IsRestrictedCover g ∧ d.LiftsRationalMatrix γ g ∧
   ∀ (f : ∀ v, d.schwartz v) (hf : ∀ᶠ v in cofinite, f v = d.basic v)
     (hgf : ∀ᶠ v in cofinite, (g v).val (f v) = d.basic v) (z : RationalPoint F),
       d.evaluation (d.pure (fun v => (g v).val (f v)) hgf) z = d.evaluation (d.pure f hf) (rationalRowPerm γ z)
 
-private theorem hasRationalLift_mul (A B : SL(2,F)) (hA : d.hasRationalLift A) (hB : d.hasRationalLift B) :
+theorem hasRationalLift_mul (A B : SL(2,F)) (hA : d.hasRationalLift A) (hB : d.hasRationalLift B) :
     d.hasRationalLift (A*B) := by
   obtain ⟨g,hg,pg,eg⟩ := hA
   obtain ⟨s,hs,ps,es⟩ := hB
@@ -153,7 +158,7 @@ private theorem hasRationalLift_mul (A B : SL(2,F)) (hA : d.hasRationalLift A) (
     rw [rationalRowPerm_mul]
     exact (eg _ hsf hgf z).trans (es f hf hsf _)
 
-private theorem hasRationalLift_upper (t : F) :
+theorem hasRationalLift_upper (t : F) :
     d.hasRationalLift (Matrix.SpecialLinearGroup.transvection (show (0 : Fin 2) ≠ 1 from zero_ne_one) t) := by
   choose s hs _ using fun v => d.exists_upper v (diagonal F v t)
   let g (v : Place F) : d.cover v := ⟨s v,Subgroup.subset_closure (Or.inr (Or.inl ⟨diagonal F v t,hs v⟩))⟩
@@ -171,7 +176,7 @@ private theorem hasRationalLift_upper (t : F) :
     apply d.rational_upper_evaluation t s hs f hf hgf
     rw [rationalRowPerm_val]
     simp [upperTransvection_matrix,mul_comm,add_comm]
-private theorem hasRationalLift_lower (t : F) :
+theorem hasRationalLift_lower (t : F) :
     d.hasRationalLift (Matrix.SpecialLinearGroup.transvection (show (1 : Fin 2) ≠ 0 from one_ne_zero) t) := by
   choose s hs _ using fun v => d.exists_lower v (diagonal F v t)
   let g (v : Place F) : d.cover v := ⟨s v,Subgroup.subset_closure (Or.inr (Or.inr ⟨diagonal F v t,hs v⟩))⟩

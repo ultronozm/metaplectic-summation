@@ -1,6 +1,11 @@
-import MetaplecticSummation.Reduction.FundamentalDomain
+module
+
+public import MetaplecticSummation.Reduction.FundamentalDomain
 
 /-! A fundamental set for the rational unipotent obtained by translating a fundamental set for SL₂(F). -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open MeasureTheory Set Topology NumberField

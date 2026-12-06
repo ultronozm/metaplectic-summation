@@ -1,8 +1,12 @@
-import MetaplecticSummation.FiniteTransform
-import MetaplecticSummation.RayFourier
+module
+
+public import MetaplecticSummation.FiniteTransform
+public import MetaplecticSummation.RayFourier
 
 /-! Construction of the leading term at a finite place from normalized
 ray limits, including the Radon integral formula of §8. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

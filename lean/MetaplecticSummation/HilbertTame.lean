@@ -1,8 +1,13 @@
-import MetaplecticSummation.HilbertData
-import MetaplecticSummation.FinitePlaceNorm
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+module
+
+public import MetaplecticSummation.HilbertData
+public import MetaplecticSummation.FinitePlaceNorm
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 
 /-! Tame reduction distinguishes the normalized values in the global roots of unity. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain IsLocalRing
@@ -54,7 +59,7 @@ theorem tame_root_reduction_injective_of_primitive {ζ : F} (hζ : IsPrimitiveRo
   exact ei.symm.trans ((congrArg (fun l : ℕ => z^l) (hr.pow_inj hi hj h)).trans ej)
 
 omit [NeZero n] in
-private theorem root_local_pow (z : Mu F n) :
+theorem root_local_pow (z : Mu F n) :
     (diagonal F (.inr p) (z.val : F))^n = 1 := by
   rw [← map_pow,show (z.val : F)^n = 1 from congrArg Units.val z.property,map_one]
 

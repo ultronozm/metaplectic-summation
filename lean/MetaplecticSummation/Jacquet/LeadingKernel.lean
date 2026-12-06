@@ -1,8 +1,13 @@
-import MetaplecticSummation.PowerHaar
-import MetaplecticSummation.RadonDecay
-import Mathlib.MeasureTheory.Group.Prod
+module
+
+public import MetaplecticSummation.PowerHaar
+public import MetaplecticSummation.RadonDecay
+public import Mathlib.MeasureTheory.Group.Prod
 
 /-! Absolute convergence and the exchange of integrals in the proof of Lemma 8.3. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open MeasureTheory NumberField Filter Set Function
@@ -46,7 +51,7 @@ private theorem modulus_units_continuous : Continuous (fun u : Kˣ => modulus F 
   | inl w => exact Units.continuous_val.norm.pow _
 
 /-- Absolute convergence of the two-variable integral before the n-th-power shear. -/
-private theorem integrable_leading_kernel {f : Kˣ → K → ℂ} (hf : RapidLineChart f)
+theorem integrable_leading_kernel {f : Kˣ → K → ℂ} (hf : RapidLineChart f)
     (c : Kˣ) (b s : K) (hs : ‖s‖ = 1) (phase : Kˣ → ℂ) (hc : Continuous phase) (hu : ∀ x, ‖phase x‖ = 1) :
     Integrable (fun z : Kˣ × Kˣ => (modulus F v z.1.val : ℂ) * (modulus F v z.2.val : ℂ) *
       (f z.2 ((z.2.val*b+s*z.1.val^n)/c.val) * phase z.2)) ((μ).prod μ) := by
@@ -54,7 +59,10 @@ private theorem integrable_leading_kernel {f : Kˣ → K → ℂ} (hf : RapidLin
   let m (x : Kˣ) := modulus F v x.val
   have mpos (x : Kˣ) : 0 ≤ m x := by cases v <;> simp [m,modulus,pow_nonneg]
   let g (x : Kˣ) := m x * ((1+‖x.val‖)^3)⁻¹
-  have hg : Integrable g μ := (d.lineMeasure_modulus v fun x => ((1+‖x‖)^3)⁻¹).1.mpr (d.integrable_local_inv_cube v)
+  have hg : Integrable g μ := by
+    have h := (d.lineMeasure_modulus v fun x => ((1+‖x‖)^3)⁻¹).1.mpr (d.integrable_local_inv_cube v)
+    simp only [smul_eq_mul] at h
+    exact h
   obtain ⟨B,H⟩ := hf.bound_on_lines (NeZero.pos n) c b s hs
   have bound (t x : Kˣ) : ‖f x ((x.val*b+s*t.val^n)/c.val)*phase x‖ ≤ B*((1+‖t.val‖)^3)⁻¹*((1+‖x.val‖)^3)⁻¹ := by
     simpa only [norm_mul,hu,mul_one] using H t x
@@ -72,7 +80,7 @@ private theorem integrable_leading_kernel {f : Kˣ → K → ℂ} (hf : RapidLin
     _ = _ := by dsimp [g,m]; ring
 
 omit [NeZero n] in
-private theorem integral_field_on_units (g : Kˣ → ℂ) :
+theorem integral_field_on_units (g : Kˣ → ℂ) :
     (∫ x : K, if hx : x ≠ 0 then g (Units.mk0 x hx) else 0 ∂dx) =
       ∫ x : Kˣ, (modulus F v x.val : ℂ) * g x ∂μ := by
   simpa only [dif_pos (Units.ne_zero _),Units.mk0_val,Complex.real_smul] using

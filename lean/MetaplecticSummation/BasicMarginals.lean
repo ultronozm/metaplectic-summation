@@ -1,8 +1,12 @@
-import MetaplecticSummation.Marginals.Basic
-import MetaplecticSummation.RationalEvaluation
-import MetaplecticSummation.ConductorMeasure
+module
+
+public import MetaplecticSummation.Marginals.Basic
+public import MetaplecticSummation.RationalEvaluation
+public import MetaplecticSummation.ConductorMeasure
 
 /-! The marginal kernels of the basic vector in Appendix A. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

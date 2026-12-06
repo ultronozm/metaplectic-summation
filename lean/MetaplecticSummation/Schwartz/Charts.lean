@@ -1,7 +1,11 @@
-import MetaplecticSummation.Arithmetic
-import MetaplecticSummation.Core
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Topology.LocallyConstant.Basic
+module
+
+public import MetaplecticSummation.Arithmetic
+public import MetaplecticSummation.Core
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Topology.LocallyConstant.Basic
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

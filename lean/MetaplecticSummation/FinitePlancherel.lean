@@ -1,9 +1,14 @@
-import MetaplecticSummation.DualBallVolumes
-import MetaplecticSummation.FieldFourierIntegral
-import Mathlib.Analysis.Convolution
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import MetaplecticSummation.DualBallVolumes
+public import MetaplecticSummation.FieldFourierIntegral
+public import Mathlib.Analysis.Convolution
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-! Fourier inversion with frequency cutoffs and Plancherel on an ultrametric local field. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open MeasureTheory Metric Set Filter

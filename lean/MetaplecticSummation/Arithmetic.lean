@@ -1,12 +1,17 @@
-import MetaplecticSummation.Hilbert.Family
-import MetaplecticSummation.HilbertUniqueness
-import MetaplecticSummation.ArchimedeanSelfDual
-import MetaplecticSummation.FinitePlancherel
-import MetaplecticSummation.FinitePlaceNorm
-import MetaplecticSummation.FiniteLocalCharacter
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+module
+
+public import MetaplecticSummation.Hilbert.Family
+public import MetaplecticSummation.HilbertUniqueness
+public import MetaplecticSummation.ArchimedeanSelfDual
+public import MetaplecticSummation.FinitePlancherel
+public import MetaplecticSummation.FinitePlaceNorm
+public import MetaplecticSummation.FiniteLocalCharacter
+public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 
 /-! Local measure and Hilbert-symbol normalizations for §9. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open NumberField IsDedekindDomain Filter MeasureTheory

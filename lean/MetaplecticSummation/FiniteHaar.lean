@@ -1,10 +1,14 @@
-import MetaplecticSummation.Arithmetic
-import MetaplecticSummation.LineMeasures
-import MetaplecticSummation.FinitePlaceNorm
+module
+
+public import MetaplecticSummation.Arithmetic
+public import MetaplecticSummation.LineMeasures
+public import MetaplecticSummation.FinitePlaceNorm
 
 /-! Haar scaling on a finite completion. The count of cosets follows
 GroundTheory.GlobalFields.TateThesis.FiniteAdeleScaling.
 The computation below takes place on the local additive group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.FinitePlace

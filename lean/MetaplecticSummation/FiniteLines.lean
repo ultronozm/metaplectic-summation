@@ -1,4 +1,8 @@
-import MetaplecticSummation.LocalSymbols
+module
+
+public import MetaplecticSummation.LocalSymbols
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

@@ -1,6 +1,10 @@
-import MetaplecticSummation.JacquetBasic
+module
+
+public import MetaplecticSummation.JacquetBasic
 
 /-! Unit covariance of the Gauss–Ramanujan sum and of the basic function. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -11,7 +15,7 @@ variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F 
 variable (p : Prime F)
 local notation "K" => p.adicCompletion F
 
-private theorem primitive_unit_mul (hp : p.asIdeal.absNorm.Coprime n)
+theorem primitive_unit_mul (hp : p.asIdeal.absNorm.Coprime n)
     (u c : Kˣ) (hu : ‖u.val‖ = 1) (y : K) :
     d.primitiveJacquet p (u*c) (u.val*y) = d.symbol (.inr p) c u * d.primitiveJacquet p c y := by
   let H : Kˣ →* Kˣ →* ℂˣ := d.unitPairing (.inr p)

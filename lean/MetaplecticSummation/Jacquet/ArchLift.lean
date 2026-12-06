@@ -1,8 +1,13 @@
-import MetaplecticSummation.Jacquet.Lift
-import MetaplecticSummation.RapidCharts
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+module
+
+public import MetaplecticSummation.Jacquet.Lift
+public import MetaplecticSummation.RapidCharts
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 
 /-! Smooth compact Jacquet lifts at real and complex places. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Filter Set
@@ -44,7 +49,7 @@ variable {L : Type} [NormedField L] [NormedAlgebra ℝ L] [FiniteDimensional ℝ
 
 include he
 omit [NeZero n] in
-private theorem arch_lift_auxiliary :
+theorem arch_lift_auxiliary :
     ∃ β : L → ℂ, ContDiff ℝ ∞ β ∧ HasCompactSupport β ∧
       (∫ x : Kᵥ, β (e x) * ψᵥ (-x) ∂dxᵥ) = 1 := by
   letI : (dxᵥ).IsAddHaarMeasure := (existsUnique_selfDual F d.character vᵥ).exists.choose_spec.1
@@ -77,7 +82,7 @@ private theorem arch_lift_auxiliary :
   exact inv_mul_cancel₀ hz
 
 omit [FiniteDimensional ℝ L] [MeasurableSpace L] [BorelSpace L] in
-private theorem arch_lift_test (hnorm : ∀ x : L, x ≠ 0 → ContDiffAt ℝ ∞ norm x) (W : Weight vᵥ) (hcW : HasCompactSupport W)
+theorem arch_lift_test (hnorm : ∀ x : L, x ≠ 0 → ContDiffAt ℝ ∞ norm x) (W : Weight vᵥ) (hcW : HasCompactSupport W)
     (hW : archSmooth e W) (β : L → ℂ) (hβ : ContDiff ℝ ∞ β) (hcβ : HasCompactSupport β) :
     archTest e (d.jacquetLift vᵥ W (fun u => β (e u))) := by
   let i : Kᵥ ≃ᵢ L := ⟨e.toEquiv,he⟩

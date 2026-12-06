@@ -1,7 +1,12 @@
-import MetaplecticSummation.ThetaMajorant
-import MetaplecticSummation.Schwartz.ChartGrowth
+module
+
+public import MetaplecticSummation.ThetaMajorant
+public import MetaplecticSummation.Schwartz.ChartGrowth
 
 /-! The local growth bounds for the theta estimate. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open NumberField IsDedekindDomain Filter Set
@@ -10,7 +15,7 @@ open Classical
 namespace Datum
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n)
 
-private theorem norm_localValue_dominant (z : RationalPoint F) (v : Place F) (f : d.schwartz v) :
+theorem norm_localValue_dominant (z : RationalPoint F) (v : Place F) (f : d.schwartz v) :
     let x := diagonal F v z.val.1
     let y := diagonal F v z.val.2
     (∀ a : (LocalField F v)ˣ, a.val = x → ‖y‖ ≤ ‖x‖ → ‖d.localValue z v f‖ = ‖f.val.1 a y‖) ∧

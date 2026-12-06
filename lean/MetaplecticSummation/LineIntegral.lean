@@ -1,4 +1,8 @@
-import MetaplecticSummation.RayFourier
+module
+
+public import MetaplecticSummation.RayFourier
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

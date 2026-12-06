@@ -1,7 +1,11 @@
-import MetaplecticSummation.LocalGauss
+module
+
+public import MetaplecticSummation.LocalGauss
 
 /-! The Chinese remainder decomposition of the S-integer residue ring
 into the local rings occurring in the Gauss sum. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

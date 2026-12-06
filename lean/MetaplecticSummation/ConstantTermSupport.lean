@@ -1,8 +1,13 @@
-import MetaplecticSummation.PowerClassPoisson
-import MetaplecticSummation.TransformedMarginals
-import MetaplecticSummation.PowerClassIntegrals
+module
+
+public import MetaplecticSummation.PowerClassPoisson
+public import MetaplecticSummation.TransformedMarginals
+public import MetaplecticSummation.PowerClassIntegrals
 
 /-! Finite support on rational power classes for the marginal and the leading term. -/
+
+@[expose] public section
+
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -79,7 +84,7 @@ theorem eventually_marginal_basic_zero :
   simpa [hat] using h
 
 set_option backward.isDefEq.respectTransparency true in
-private theorem marginal_factors_eventually_one (Φ : ∀ v, d.schwartz v)
+theorem marginal_factors_eventually_one (Φ : ∀ v, d.schwartz v)
     (hΦ : ∀ᶠ v in cofinite, Φ v = d.basic v) (a : Fˣ) :
     ∀ᶠ w in cofinite, d.marginal w (Φ w) (atPlace w a) = 1 := by
   refine eventually_place_of_finite (F := F) (P := fun w => d.marginal w (Φ w) (atPlace w a) = 1) ?_
@@ -93,7 +98,7 @@ private theorem marginal_factors_eventually_one (Φ : ∀ v, d.schwartz v)
 include d in
 /-- Outside finitely many rational classes, any restricted product supported
 locally on the integral-unit classes vanishes. -/
-private theorem supported_on_finite_classes
+theorem supported_on_finite_classes
     (f : (v : Place F) → (LocalField F v)ˣ → ℂ)
     (h₁ : ∀ a : Fˣ, ∀ᶠ v in cofinite, f v (atPlace v a) = 1)
     (h₀ : ∀ᶠ p : Prime F in cofinite, ∀ a : (LocalField F (.inr p))ˣ,

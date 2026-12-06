@@ -1,10 +1,15 @@
-import MetaplecticSummation.PowerArea
-import Mathlib.Topology.LocallyConstant.Algebra
-import MetaplecticSummation.MultiplicativeMeasure
-import MetaplecticSummation.PowerSubgroup
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+module
+
+public import MetaplecticSummation.PowerArea
+public import Mathlib.Topology.LocallyConstant.Algebra
+public import MetaplecticSummation.MultiplicativeMeasure
+public import MetaplecticSummation.PowerSubgroup
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 /-! Multiplicative Haar measure under the power map (§2). -/
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Metric Set Function
 open scoped Topology ENNReal NNReal
@@ -205,7 +210,7 @@ theorem finite_map_lineMeasure_pow :
   rw [hpush,← ce,Real.toNNReal_coe]
 end Datum
 
-private def annulus {K : Type*} [NormedField K] (R : ℝ) : Set Kˣ := {x | 1 ≤ ‖x.val‖ ∧ ‖x.val‖ < R}
+def annulus {K : Type*} [NormedField K] (R : ℝ) : Set Kˣ := {x | 1 ≤ ‖x.val‖ ∧ ‖x.val‖ < R}
 
 private theorem measurable_annulus {K : Type*} [NormedField K] [MeasurableSpace K] [BorelSpace K]
     (R : ℝ) : MeasurableSet (annulus (K := K) R) :=
@@ -284,7 +289,10 @@ private theorem arch_power_scalar {K : Type*} [NontriviallyNormedField K] [Prope
   have hp : μ.real (annulus ‖a.val‖) ≠ 0 := by
     apply (measureReal_eq_zero_iff (annulus_finite μ _)).not.mpr
     let U := {x : Kˣ | 1 < ‖x.val‖ ∧ ‖x.val‖ < ‖a.val‖}
-    have o : IsOpen U := (isOpen_lt continuous_const Units.continuous_val.norm).inter (isOpen_lt Units.continuous_val.norm continuous_const)
+    have o : IsOpen U := by
+      change IsOpen ({x : Kˣ | 1 < ‖x.val‖} ∩ {x : Kˣ | ‖x.val‖ < ‖a.val‖})
+      exact (isOpen_lt continuous_const Units.continuous_val.norm).inter
+        (isOpen_lt Units.continuous_val.norm continuous_const)
     exact ne_of_gt ((o.measure_pos μ ⟨b,hb,hab⟩).trans_le (measure_mono (fun x (hx : x ∈ U) => ⟨hx.1.le,hx.2⟩)))
   have hd : μ.real (annulus ‖a.val‖ ∩ H) ≠ 0 := fun hz => hp (by rw [index,hz,mul_zero])
   have ce : (c : ℝ) = l/n := by

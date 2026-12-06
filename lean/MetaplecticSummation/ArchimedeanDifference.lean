@@ -1,9 +1,14 @@
-import MetaplecticSummation.ArchimedeanFourierSchwartz
-import MetaplecticSummation.Jacquet.WeightIntegrability
-import MetaplecticSummation.LinearFactor
-import MetaplecticSummation.Hilbert.ArchimedeanRadical
+module
+
+public import MetaplecticSummation.ArchimedeanFourierSchwartz
+public import MetaplecticSummation.Jacquet.WeightIntegrability
+public import MetaplecticSummation.LinearFactor
+public import MetaplecticSummation.Hilbert.ArchimedeanRadical
 
 /-! Absolute convergence of the subtracted, one-root integral in Appendix A. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Set
@@ -59,7 +64,7 @@ theorem arch_bruhat_estimates {f : K → ℂ} (hf : Bruhat v f) :
   · exact go _ (InfinitePlace.Completion.isometry_extensionEmbeddingOfIsReal _) g hg
   · exact go _ (InfinitePlace.Completion.isometry_extensionEmbedding w) g hg
 
-private theorem affine_integrable {f : K → ℂ} (hf : Integrable f dx) (a : K) (u : Kˣ) :
+theorem affine_integrable {f : K → ℂ} (hf : Integrable f dx) (a : K) (u : Kˣ) :
     Integrable (fun t => f ((t-a)*u.val)) dx := by
   letI : (dx).IsAddHaarMeasure := (existsUnique_selfDual F d.character v).exists.choose_spec.1
   let e := MeasurableEquiv.smul (α := K) u

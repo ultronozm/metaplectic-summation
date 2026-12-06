@@ -1,7 +1,11 @@
-import MetaplecticSummation.ArchimedeanLines
-import MetaplecticSummation.FiniteHaar
+module
+
+public import MetaplecticSummation.ArchimedeanLines
+public import MetaplecticSummation.FiniteHaar
 
 /-! Gluing of the Radon integrals and of sections in the Schwartz space. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

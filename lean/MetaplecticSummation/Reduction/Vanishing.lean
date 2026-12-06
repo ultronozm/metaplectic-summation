@@ -1,6 +1,10 @@
-import MetaplecticSummation.Reduction.FiberIntegral
+module
+
+public import MetaplecticSummation.Reduction.FiberIntegral
 
 /-! The integral-to-pointwise vanishing argument at the end of Proposition B.6. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

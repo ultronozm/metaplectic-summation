@@ -1,7 +1,12 @@
-import MetaplecticSummation.Cusp.Regularity
-import MetaplecticSummation.BoundaryConstruction
+module
+
+public import MetaplecticSummation.Cusp.Regularity
+public import MetaplecticSummation.BoundaryConstruction
 
 /-! Reduction of continuity on adelic SL₂ to finitely many local evaluations. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField Filter Set

@@ -1,6 +1,10 @@
-import MetaplecticSummation.TorusCharts
+module
+
+public import MetaplecticSummation.TorusCharts
 
 /-! Covariance of the defining integral under the diagonal lifts of §5. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -9,7 +13,7 @@ open Classical
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F n) (v : Place F)
 
 omit [NeZero n] in
-private theorem integral_rescale_line (a b : (LocalField F v)ˣ) (c : ℂ) (f g : LocalField F v → ℂ)
+theorem integral_rescale_line (a b : (LocalField F v)ˣ) (c : ℂ) (f g : LocalField F v → ℂ)
     (h : ∀ x, f x = c * g (a.val*x)) :
     (∫ x, f x ∂selfDual F d.character v) / (modulus F v b.val : ℂ) =
       c * ((∫ x, g x ∂selfDual F d.character v) / (modulus F v (a*b).val : ℂ)) := by

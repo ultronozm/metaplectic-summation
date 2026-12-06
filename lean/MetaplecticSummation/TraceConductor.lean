@@ -1,8 +1,13 @@
-import MetaplecticSummation.AdditivePoisson
-import MetaplecticSummation.ConductorMeasure
-import MetaplecticSummation.RationalEvaluation
+module
+
+public import MetaplecticSummation.AdditivePoisson
+public import MetaplecticSummation.ConductorMeasure
+public import MetaplecticSummation.RationalEvaluation
 
 /-! The conductor and finite self-dual volumes for a rational multiple of the trace character. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Character
 open GroundTheory.Global NumberField IsDedekindDomain

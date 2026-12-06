@@ -1,13 +1,17 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Calculus.MeanValue
 
 /-! Real linear coordinates for continuous unitary additive characters.
 The real-line derivative and exponential proofs are adapted from
 OAI.RepresentationTheory.Weil.UnitarySplitting.RealCharacter in openai/math.
 The basis argument follows OAI.RepresentationTheory.Weil.AdelicSplitting.RealCharacters.
 See licenses/OpenAI-Lean-Apache-2.0.txt. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

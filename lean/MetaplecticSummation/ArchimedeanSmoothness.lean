@@ -1,7 +1,9 @@
-import MetaplecticSummation.LineSmoothness
-import MetaplecticSummation.RadonDerivatives
-import MetaplecticSummation.ArchimedeanFourierDecay
-import MetaplecticSummation.Schwartz
+module
+
+public import MetaplecticSummation.LineSmoothness
+public import MetaplecticSummation.RadonDerivatives
+public import MetaplecticSummation.ArchimedeanFourierDecay
+public import MetaplecticSummation.Schwartz
 
 /-! Smoothness at real and complex places (Lemma 4.2(iii), Proposition 4.5).
 
@@ -9,6 +11,8 @@ The Radon charts of a test section are jointly smooth in the point of the punctu
 and the line parameter, the charts of its transform are smooth, and hence every element of
 the local Schwartz space has smooth charts. The substitution x = x′z identifies each
 Radon chart with the linearized line integral of `LineSmoothness`. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

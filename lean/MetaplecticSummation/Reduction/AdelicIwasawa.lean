@@ -1,6 +1,11 @@
-import MetaplecticSummation.Reduction.LocalIwasawa
+module
+
+public import MetaplecticSummation.Reduction.LocalIwasawa
 
 /-! Local Iwasawa factors over all places and compact reduction with integer torus exponent. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open Set NumberField IsDedekindDomain Topology Filter
@@ -14,7 +19,7 @@ local notation "P" => HeightOneSpectrum (𝓞 F)
 abbrev localMatrix (v : Place F) : G →* SL(2,LocalField F v) :=
   Matrix.SpecialLinearGroup.map (Datum.componentHom v)
 
-private def adeleOfLocal (f : ∀ v, LocalField F v)
+def adeleOfLocal (f : ∀ v, LocalField F v)
     (h : ∀ᶠ p : P in cofinite, ‖f (.inr p)‖ ≤ 1) : A :=
   (fun w => f (.inl w), ⟨fun p => f (.inr p), h.mono fun p hp => (Datum.mem_localIntegers_iff p _).mpr hp⟩)
 

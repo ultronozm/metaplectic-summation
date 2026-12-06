@@ -1,4 +1,8 @@
-import MetaplecticSummation.TwistedSummation
+module
+
+public import MetaplecticSummation.TwistedSummation
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -127,10 +131,10 @@ theorem twistedGauss_dual_basic (h : d.ClassicalSetting S) (b : NonzeroInteger S
   have he := (hj.trans ht).trans (congrArg (· * db.jacquet v (db.basic v) X) symb)
   simpa only [B,P,X,v,db,atPlace,map_div,map_mul,map_pow] using he
 
-private def outsideSymbol (T : Twist (n := n) S f) (c : Fˣ) (v : Place F) :=
+def outsideSymbol (T : Twist (n := n) S f) (c : Fˣ) (v : Place F) :=
   if v ∈ T.places then 1 else d.symbol v (atPlace v c) (atPlace v (fieldUnit f))
 
-private theorem outsideSymbol_product (h : d.ClassicalSetting S) (T : Twist (n := n) S f)
+theorem outsideSymbol_product (h : d.ClassicalSetting S) (T : Twist (n := n) S f)
     (c : NonzeroInteger S) (ht : twistValue T (fieldUnit c) ≠ 0) :
     (∏ᶠ v, d.outsideSymbol T (fieldUnit c) v) = d.residue S (fieldUnit f) (fieldUnit c) := by
   let P := (modulusPrimes c).image (Sum.inr : Prime F → Place F)
@@ -161,7 +165,7 @@ private theorem outsideSymbol_product (h : d.ClassicalSetting S) (T : Twist (n :
   rw [outsideSymbol, if_neg (fun he => ((T.finite_mem_places p).mp he).elim hS hT),
     if_pos (T.unit_elsewhere p hS hT)]
 
-private theorem dual_scaled_shift (b : NonzeroInteger S) (W : Weights S) (hW : Admissible W)
+theorem dual_scaled_shift (b : NonzeroInteger S) (W : Weights S) (hW : Admissible W)
     (c : Fˣ) (v : S) :
     (d.scaled (fieldUnit b)).dualWeight v.val (W v)
       (atPlace _ (c/(fieldUnit b^n*fieldUnit f^(n-1)))) =

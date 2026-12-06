@@ -1,6 +1,10 @@
-import MetaplecticSummation.LocalCharacterScaling
+module
+
+public import MetaplecticSummation.LocalCharacterScaling
 
 /-! Change of additive character in the defining metaplectic integral. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

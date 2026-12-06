@@ -1,7 +1,12 @@
-import MetaplecticSummation.Jacquet.Lines
-import MetaplecticSummation.Jacquet.WeightIntegrability
+module
+
+public import MetaplecticSummation.Jacquet.Lines
+public import MetaplecticSummation.Jacquet.WeightIntegrability
 
 /-! The finite-place shear estimate of §10. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain MeasureTheory Filter Set Metric

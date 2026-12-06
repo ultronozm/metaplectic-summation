@@ -1,7 +1,12 @@
-import MetaplecticSummation.RadonConvergence
+module
+
+public import MetaplecticSummation.RadonConvergence
 
 /-! Rapid decay in the determinant parameter in Lemma 4.2(i), and absolute
 convergence of the outer Fourier integrals in Definition 4.4. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open NumberField MeasureTheory Set Metric
@@ -33,7 +38,7 @@ variable {F : Type} [Field F] [NumberField F] {n : ℕ} [NeZero n] (d : Datum F 
 local notation "K" => LocalField F v
 local notation "dx" => selfDual F d.character v
 
-private theorem rapid_radon_of_compact_change [ProperSpace K] {f g : Charts K}
+theorem rapid_radon_of_compact_change [ProperSpace K] {f g : Charts K}
     (cx : Continuous fun q : (Kˣ × K) × K => (d.radonAt v f q.2).1 q.1.1 q.1.2)
     (cy : Continuous fun q : (K × Kˣ) × K => (d.radonAt v f q.2).2 q.1.1 q.1.2)
     (hx : RapidRadonValues fun (q : Kˣ × K) t => (d.radonAt v g t).1 q.1 q.2)
@@ -55,31 +60,31 @@ private theorem rapid_radon_of_compact_change [ProperSpace K] {f g : Charts K}
     obtain ⟨B,hB⟩ := radon_eq_off_compact dx hc he n (d.symbol v) (modulus F v) (hT.image ci)
     exact ⟨B,fun q hq t ht => (hB t ht).2 q.1 q.2 (mem_image_of_mem i hq)⟩
 
-private def cutoff (r : ℝ) : ℝ := min 1 (max 0 (r-1))
+def radonDecayCutoff (r : ℝ) : ℝ := min 1 (max 0 (r-1))
 
 private theorem rapid_cutoff_chart {L : Type} [NormedField L] (f : Lˣ → L → ℂ)
     (hc : Continuous (Function.uncurry f))
     (hf : ∀ j : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ a b, let r := max ‖a.val‖ ‖b‖
       1 ≤ r → ‖f a b‖*r^j ≤ C) :
-    RapidLineChart (fun a b => (cutoff (max ‖a.val‖ ‖b‖) : ℂ) * f a b) := by
-  have cc : Continuous cutoff := continuous_const.min (continuous_const.max (continuous_id.sub continuous_const))
+    RapidLineChart (fun a b => (radonDecayCutoff (max ‖a.val‖ ‖b‖) : ℂ) * f a b) := by
+  have cc : Continuous radonDecayCutoff := continuous_const.min (continuous_const.max (continuous_id.sub continuous_const))
   refine ⟨(Complex.continuous_ofReal.comp (cc.comp ((Units.continuous_val.comp continuous_fst).norm.max
     continuous_snd.norm))).mul hc,?_⟩
   intro j
   obtain ⟨C,hC,H⟩ := hf j
   refine ⟨C*2^j,by positivity,fun a b => ?_⟩
   let r := max ‖a.val‖ ‖b‖
-  change ‖(cutoff r : ℂ)*f a b‖*(1+r)^j ≤ _
+  change ‖(radonDecayCutoff r : ℂ)*f a b‖*(1+r)^j ≤ _
   by_cases hr : 1 ≤ r
-  · have hc₀ : 0 ≤ cutoff r := le_min zero_le_one (le_max_left ..)
-    have hnorm : ‖(cutoff r : ℂ)*f a b‖ ≤ ‖f a b‖ := by
+  · have hc₀ : 0 ≤ radonDecayCutoff r := le_min zero_le_one (le_max_left ..)
+    have hnorm : ‖(radonDecayCutoff r : ℂ)*f a b‖ ≤ ‖f a b‖ := by
       rw [norm_mul,Complex.norm_real,Real.norm_of_nonneg hc₀]
       exact mul_le_of_le_one_left (norm_nonneg _) (min_le_left ..)
     calc
       _ ≤ ‖f a b‖*(r*2)^j := mul_le_mul hnorm (pow_le_pow_left₀ (by linarith) (by linarith) j)
           (pow_nonneg (by linarith) j) (norm_nonneg _)
       _ ≤ _ := by rw [mul_pow,← mul_assoc]; exact mul_le_mul_of_nonneg_right (H a b hr) (by positivity)
-  · have hz : cutoff r = 0 := by simp [cutoff,max_eq_left (sub_nonpos.mpr (le_of_not_ge hr))]
+  · have hz : radonDecayCutoff r = 0 := by simp [radonDecayCutoff,max_eq_left (sub_nonpos.mpr (le_of_not_ge hr))]
     rw [hz,Complex.ofReal_zero,zero_mul,norm_zero,zero_mul]
     positivity
 
@@ -151,8 +156,8 @@ theorem radon_decay_of_growth {f : Charts K}
     | inr p =>
       letI := FinitePlace.nontriviallyNormedCompletion p
       exact .of_nontriviallyNormedField_of_weaklyLocallyCompactSpace (p.adicCompletion F)
-  let g : Charts L := (fun a b => (cutoff (max ‖a.val‖ ‖b‖) : ℂ)*f.1 a b,
-    fun a b => (cutoff (max ‖b.val‖ ‖a‖) : ℂ)*f.2 a b)
+  let g : Charts L := (fun a b => (radonDecayCutoff (max ‖a.val‖ ‖b‖) : ℂ)*f.1 a b,
+    fun a b => (radonDecayCutoff (max ‖b.val‖ ‖a‖) : ℂ)*f.2 a b)
   have gx : RapidLineChart g.1 := by
     apply rapid_cutoff_chart _ hx
     intro j
@@ -170,7 +175,7 @@ theorem radon_decay_of_growth {f : Charts K}
   apply d.rapid_radon_of_compact_change v cx cy rx ry (isCompact_closedBall (0 : L × L) 2)
   intro z hz
   have hr : 2 < ‖z‖ := lt_of_not_ge (fun h => hz (mem_closedBall_zero_iff.mpr h))
-  have hc : cutoff (max ‖z.1‖ ‖z.2‖) = 1 :=
+  have hc : radonDecayCutoff (max ‖z.1‖ ‖z.2‖) = 1 :=
     min_eq_left ((show 1 ≤ ‖z‖-1 by linarith).trans (le_max_right ..))
   simp only [xChart,yChart,g,Units.val_mk0,max_comm ‖z.2‖ ‖z.1‖,hc,Complex.ofReal_one,one_mul,and_self]
 

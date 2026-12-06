@@ -1,7 +1,12 @@
-import MetaplecticSummation.FourierCoefficients.Integrands
-import MetaplecticSummation.Poisson
+module
+
+public import MetaplecticSummation.FourierCoefficients.Integrands
+public import MetaplecticSummation.Poisson
 
 /-! Equality of the Fourier coefficients as a consequence of the Poisson formula. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Filter

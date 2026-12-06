@@ -1,1 +1,5 @@
-import MetaplecticSummation.Cover.Projection
+module
+
+public import MetaplecticSummation.Cover.Projection
+
+@[expose] public section

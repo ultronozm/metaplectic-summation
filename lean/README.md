@@ -5,9 +5,7 @@ n-fold cover of SL₂*. The Poisson formula is stated in
 [`MetaplecticPoisson.Datum.poisson`](MetaplecticSummation/Poisson.lean),
 Theorem 9.1. For the global Gauss-sum formulas, start with
 [`twistedGaussSummation`, `quadraticDual`, and `sextic_to_quadratic`](MetaplecticSummation/Gauss.lean).
-Open the project with Lean v4.35.0-rc2 and run `lake build`.
-The [Hilbert-symbol bridge and Appendix A notes](experiments/class-field-theory/README.md)
-record the pin tests, the local proofs, and the quotient estimates needed in Proposition B.6.
+Open the project with Lean v4.36.0 and run `lake build`.
 
 The inputs are a number field, a positive cover degree, a primitive root, an
 embedding of its group of roots of unity in the complex units, and a nontrivial

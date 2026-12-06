@@ -1,7 +1,12 @@
-import MetaplecticSummation.Marginals.TestedRadon
-import MetaplecticSummation.RadonDecay
+module
+
+public import MetaplecticSummation.Marginals.TestedRadon
+public import MetaplecticSummation.RadonDecay
 
 /-! Testing the defining integral of the reverse marginal away from frequency zero. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Filter Set
@@ -11,7 +16,7 @@ local notation "K" => LocalField F v
 local notation "dx" => selfDual F d.character v
 local notation "m" => modulus F v
 
-private theorem radon_frequency_bound (Φ Ψ : d.schwartz v) (hΨ : Ψ.val = d.integralTransform v Φ.val) (c : Kˣ) :
+theorem radon_frequency_bound (Φ Ψ : d.schwartz v) (hΨ : Ψ.val = d.integralTransform v Φ.val) (c : Kˣ) :
     ∃ D : Kˣ → ℝ, Continuous D ∧ ∀ u y,
       ‖d.hat v (fun t => (d.radonAt v Φ.val t).1 c y) u.val‖ ≤ D u*((1+‖y‖)^3)⁻¹ := by
   let s : ℂ := Real.sqrt (m (n:K))

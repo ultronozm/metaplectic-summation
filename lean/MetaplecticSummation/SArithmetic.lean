@@ -1,7 +1,11 @@
-import MetaplecticSummation.Jacquet
-import MetaplecticSummation.AdeleLattice
-import Mathlib.RingTheory.DedekindDomain.SInteger
-import Mathlib.RingTheory.UniqueFactorizationDomain.Finite
+module
+
+public import MetaplecticSummation.Jacquet
+public import MetaplecticSummation.AdeleLattice
+public import Mathlib.RingTheory.DedekindDomain.SInteger
+public import Mathlib.RingTheory.UniqueFactorizationDomain.Finite
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

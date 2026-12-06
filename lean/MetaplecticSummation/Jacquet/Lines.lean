@@ -1,8 +1,13 @@
-import MetaplecticSummation.Jacquet.Kernel
-import MetaplecticSummation.Jacquet.Convergence
-import MetaplecticSummation.TestedMarginal
+module
+
+public import MetaplecticSummation.Jacquet.Kernel
+public import MetaplecticSummation.Jacquet.Convergence
+public import MetaplecticSummation.TestedMarginal
 
 /-! The absolutely convergent change of variables in the weak Jacquet formula. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Filter Set
@@ -14,7 +19,7 @@ local notation "ν" => d.lineMeasure v
 local notation "ψ" => d.character.localValue F v
 
 omit [NeZero n] in
-private theorem integrable_local_affine {f : K → ℂ} (hf : Integrable f dx) (k : Kˣ) (b : K) :
+theorem integrable_local_affine {f : K → ℂ} (hf : Integrable f dx) (k : Kˣ) (b : K) :
     Integrable (fun z => f (k.val*z+b)) dx := by
   letI : (dx).IsAddHaarMeasure := (existsUnique_selfDual F d.character v).exists.choose_spec.1
   let e := MeasurableEquiv.smul (α := K) k
@@ -25,7 +30,7 @@ private theorem integrable_local_affine {f : K → ℂ} (hf : Integrable f dx) (
   exact hi.smul_measure_nnreal
 
 omit [NeZero n] in
-private theorem integral_local_affine (f : K → ℂ) (k : Kˣ) (b : K) :
+theorem integral_local_affine (f : K → ℂ) (k : Kˣ) (b : K) :
     (∫ z, f (k.val*z+b) ∂dx) = (∫ z, f z ∂dx) / (modulus F v k.val : ℂ) := by
   letI : (dx).IsAddHaarMeasure := (existsUnique_selfDual F d.character v).exists.choose_spec.1
   exact (d.integral_local_mul v k (fun y => f (y+b))).trans (by rw [integral_add_right_eq_self])

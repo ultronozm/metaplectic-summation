@@ -1,6 +1,10 @@
-import MetaplecticSummation.UnitGauss
+module
+
+public import MetaplecticSummation.UnitGauss
 
 /-! Evaluation of the local transform of a ramified unit character. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -22,14 +26,14 @@ theorem hilbertUnitChar_pow (p : Prime F) (t : (p.adicCompletion F)ˣ) : (d.hilb
   ext u
   exact congrArg Units.val (d.unitPairing_pow (.inr p) t u.val)
 
-private def dualUnitChar (p : Prime F) (χ : UnitChar p) (c : (LocalField F (.inr p))ˣ) :=
+def dualUnitChar (p : Prime F) (χ : UnitChar p) (c : (LocalField F (.inr p))ˣ) :=
   χ⁻¹ * d.hilbertUnitChar p c
 
-private theorem dualUnitChar_pow (p : Prime F) (χ : UnitChar p) (c : (LocalField F (.inr p))ˣ) :
+theorem dualUnitChar_pow (p : Prime F) (χ : UnitChar p) (c : (LocalField F (.inr p))ˣ) :
     (d.dualUnitChar p χ c)^n = (χ^n)⁻¹ := by
   erw [dualUnitChar,mul_pow,d.hilbertUnitChar_pow p c,mul_one,inv_pow]
 
-private theorem charWeight_dualUnitChar (p : Prime F) (χ : UnitChar p) (c : (LocalField F (.inr p))ˣ) :
+theorem charWeight_dualUnitChar (p : Prime F) (χ : UnitChar p) (c : (LocalField F (.inr p))ˣ) :
     charWeight (d.dualUnitChar p χ c) = fun x => conj (charWeight χ x) * d.symbol (.inr p) c x := by
   funext x
   by_cases hx : x ∈ integralUnits p
@@ -40,7 +44,7 @@ private theorem charWeight_dualUnitChar (p : Prime F) (χ : UnitChar p) (c : (Lo
 
 /-- Multiplication of the conjugate character by the tame Hilbert symbol
 preserves the conductor exponent of the ramified n-th power. -/
-private theorem dualUnitChar_conductor (p : Prime F) (hp : p.asIdeal.absNorm.Coprime n)
+theorem dualUnitChar_conductor (p : Prime F) (hp : p.asIdeal.absNorm.Coprime n)
     (χ : UnitChar p) (c : (LocalField F (.inr p))ˣ) {e : ℕ} (he : 0 < e)
     (cond : IsLeast {j | trivialAtLevel (χ^n) j} e) :
     IsLeast {j | trivialAtLevel (d.dualUnitChar p χ c) j} e := by
@@ -71,7 +75,7 @@ private theorem dualUnitChar_conductor (p : Prime F) (hp : p.asIdeal.absNorm.Cop
     simp only [MonoidHom.pow_apply,MonoidHom.inv_apply,hk u hu,one_pow] at h
     simpa only [MonoidHom.pow_apply,inv_eq_one] using h.symm
 
-private theorem gauss_shell_evaluation (p : Prime F) (hp : p.asIdeal.absNorm.Coprime n)
+theorem gauss_shell_evaluation (p : Prime F) (hp : p.asIdeal.absNorm.Coprime n)
     (hψ : d.UnramifiedAt (.inr p)) (χ : UnitChar p) {e : ℕ} (he : 0 < e)
     (cond : IsLeast {j | trivialAtLevel (χ^n) j} e) (c t : (LocalField F (.inr p))ˣ)
     (ht : ‖-t.val^n/c.val‖ = (p.asIdeal.absNorm : ℝ)^e) :

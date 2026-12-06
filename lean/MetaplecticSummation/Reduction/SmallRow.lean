@@ -1,7 +1,11 @@
-import MetaplecticSummation.Reduction.AdelicIwasawa
-import MetaplecticSummation.Reduction.SecondCountable
+module
+
+public import MetaplecticSummation.Reduction.AdelicIwasawa
+public import MetaplecticSummation.Reduction.SecondCountable
 
 /-! A uniform small rational row from the covolume-one adelic lattice. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson
@@ -17,7 +21,7 @@ local notation "L" => AdeleRing.principalSubgroup (𝓞 F) F
 local notation "Λ" => AddSubgroup.prod L L
 local notation "I" => integralFiniteAdeles (𝓞 F) F
 
-private def rationalPair (q : F × F) : Λ :=
+def rationalPair (q : F × F) : Λ :=
   ⟨(ι q.1,ι q.2),⟨q.1,rfl⟩,⟨q.2,rfl⟩⟩
 
 private theorem rationalPair_surjective : Function.Surjective (rationalPair F) := by

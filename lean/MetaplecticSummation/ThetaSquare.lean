@@ -1,7 +1,12 @@
-import MetaplecticSummation.AdelicFourier
-import MetaplecticSummation.Inversion
+module
+
+public import MetaplecticSummation.AdelicFourier
+public import MetaplecticSummation.Inversion
 
 /-! Rational reindexing of the theta series under the square of the adelic Fourier transform. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField Filter
@@ -14,7 +19,7 @@ def torusPoint (a : Fˣ) (z : RationalPoint F) : RationalPoint F :=
     ((mul_eq_zero.mp (congrArg Prod.fst h)).resolve_left a.ne_zero)
     ((div_eq_zero_iff.mp (congrArg Prod.snd h)).resolve_right a.ne_zero))⟩
 
-private def torusPointEquiv (a : Fˣ) : Equiv.Perm (RationalPoint F) where
+def torusPointEquiv (a : Fˣ) : Equiv.Perm (RationalPoint F) where
   toFun := torusPoint a
   invFun := torusPoint a⁻¹
   left_inv z := by apply Subtype.ext; ext <;> simp [torusPoint,Units.val_inv_eq_inv_val]
@@ -26,7 +31,7 @@ private theorem mapped_sign (v : Place F) :
   apply Units.ext
   simp [atPlace,Units.val_pow_eq_pow_val]
 
-private theorem evaluation_square_pure (f : ∀ v, d.schwartz v) (hf) (z : RationalPoint F) :
+theorem evaluation_square_pure (f : ∀ v, d.schwartz v) (hf) (z : RationalPoint F) :
     d.evaluation (d.adelicFourier (d.adelicFourier (d.pure f hf))) z =
       d.evaluation (d.pure f hf) (torusPoint ((-1:Fˣ)^(n+1)) z) := by
   let a := (-1:Fˣ)^(n+1)

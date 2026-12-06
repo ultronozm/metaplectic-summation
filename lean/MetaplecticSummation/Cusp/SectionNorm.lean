@@ -1,6 +1,11 @@
-import MetaplecticSummation.RationalLifts
+module
+
+public import MetaplecticSummation.RationalLifts
 
 /-! Pointwise absolute values of genuine sections and their transformation under the cover. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField
@@ -29,7 +34,7 @@ theorem sectionNorm_diagonal (z : RationalPoint F) (Φ : d.schwartz v) :
     d.sectionNorm v Φ ![diagonal F v z.val.1,diagonal F v z.val.2] = ‖d.localValue z v Φ‖ := by
   by_cases hx : z.val.1 ≠ 0 <;> simp [sectionNorm,localValue,diagonalPoint,hx]
 
-private theorem sectionNorm_upper {g : d.Operators v} {u : K} (hg : d.IsUpper v u g)
+theorem sectionNorm_upper {g : d.Operators v} {u : K} (hg : d.IsUpper v u g)
     (Φ : d.schwartz v) (z : Fin 2 → K) :
     d.sectionNorm v (g Φ) z = d.sectionNorm v Φ (z ᵥ* !![1,u;0,1]) := by
   let y := z ᵥ* !![1,u;0,1]
@@ -46,7 +51,7 @@ private theorem sectionNorm_upper {g : d.Operators v} {u : K} (hg : d.IsUpper v 
       simp only [h₁']
     · simp [sectionNorm,yChart,h₀,h₁,hx₀,not_ne_iff.mp hy]
 
-private theorem sectionNorm_lower {g : d.Operators v} {u : K} (hg : d.IsLower v u g)
+theorem sectionNorm_lower {g : d.Operators v} {u : K} (hg : d.IsLower v u g)
     (Φ : d.schwartz v) (z : Fin 2 → K) :
     d.sectionNorm v (g Φ) z = d.sectionNorm v Φ (z ᵥ* !![1,0;u,1]) := by
   let y := z ᵥ* !![1,0;u,1]

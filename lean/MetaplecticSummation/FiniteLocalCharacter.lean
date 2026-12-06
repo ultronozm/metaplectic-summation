@@ -1,7 +1,12 @@
-import MetaplecticSummation.AdelicAnnihilator
-import Mathlib.Analysis.Normed.Field.Ultra
+module
+
+public import MetaplecticSummation.AdelicAnnihilator
+public import Mathlib.Analysis.Normed.Field.Ultra
 
 /-! Local constancy and nontriviality of the finite components of an adelic character. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open Filter Set MeasureTheory Metric

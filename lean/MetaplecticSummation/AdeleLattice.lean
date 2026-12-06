@@ -1,13 +1,17 @@
-import MetaplecticSummation.FiniteCompletionTopology
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Group.FundamentalDomain
+module
+
+public import MetaplecticSummation.FiniteCompletionTopology
+public import Mathlib.NumberTheory.NumberField.AdeleRing
+public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
 
 /-! The additive adelic lattice and its compact quotient. The approximation,
 archimedean lattice, and fundamental-domain proofs are adapted from
 GroundTheory.GlobalFields.Adele.{Approximation, IntegersLattice, Discrete, Compact}
 and the extracted ExistsValuationSubLeOne proof used there. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.AdeleLattice
@@ -190,7 +194,7 @@ theorem eq_zero_of_forall_infinitePlace_lt_one (z : 𝓞 K) (h : ∀ w : Infinit
 omit [NumberField K] in
 theorem norm_algebraMap_apply (k : K) (w : InfinitePlace K) :
     ‖algebraMap K (InfiniteAdeleRing K) k w‖ = w k := by
-  simp [InfiniteAdeleRing.algebraMap_apply, WithAbs.norm_toAbs_eq]
+  simp [InfiniteAdeleRing.algebraMap_apply, AbsoluteValue.Completion.norm_coe]
   rfl
 
 open scoped Classical
@@ -348,8 +352,9 @@ theorem isAddFundamentalDomain [MeasurableSpace (AdeleRing (𝓞 K) K)]
   have hi : IsOpen (Prod.snd ⁻¹' (integralFiniteAdeles (𝓞 K) K : Set (FiniteAdeleRing (𝓞 K) K)) :
       Set (AdeleRing (𝓞 K) K)) := isOpen_integralFiniteAdeles.preimage continuous_snd
   have hm : MeasurableSet (fundamentalSet K) := by
-    change MeasurableSet (((fun x : AdeleRing (𝓞 K) K => homeomorphMixedSpace K x.1) ⁻¹'
-      ZSpan.fundamentalDomain (mixedEmbedding.latticeBasis K)) ∩ (Prod.snd ⁻¹' _))
+    rw [show fundamentalSet K = ((fun x : AdeleRing (𝓞 K) K => homeomorphMixedSpace K x.1) ⁻¹'
+      ZSpan.fundamentalDomain (mixedEmbedding.latticeBasis K)) ∩
+        (Prod.snd ⁻¹' (integralFiniteAdeles (𝓞 K) K : Set (FiniteAdeleRing (𝓞 K) K))) from rfl]
     exact ((ZSpan.fundamentalDomain_measurableSet (mixedEmbedding.latticeBasis K)).preimage hc.measurable).inter hi.measurableSet
   apply MeasureTheory.IsAddFundamentalDomain.mk' hm.nullMeasurableSet
   intro x

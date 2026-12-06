@@ -1,6 +1,10 @@
-import MetaplecticSummation.TwistedWeights
+module
+
+public import MetaplecticSummation.TwistedWeights
 
 /-! Adelic line summation with a finite set of ramified unit-character components. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

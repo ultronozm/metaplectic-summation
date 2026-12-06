@@ -1,6 +1,11 @@
-import MetaplecticSummation.Reduction.Diagonal
+module
+
+public import MetaplecticSummation.Reduction.Diagonal
 
 /-! Bounded local factors of adelic SL₂ matrices for the reduction in Proposition B.6. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open scoped Matrix MatrixGroups

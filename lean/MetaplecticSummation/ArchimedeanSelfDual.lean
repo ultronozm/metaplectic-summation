@@ -1,7 +1,12 @@
-import MetaplecticSummation.AdelicAnnihilator
-import MetaplecticSummation.ArchimedeanPlancherel
+module
+
+public import MetaplecticSummation.AdelicAnnihilator
+public import MetaplecticSummation.ArchimedeanPlancherel
 
 /-! Construction of the self-dual measure on a number-field completion at infinity. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open NumberField MeasureTheory

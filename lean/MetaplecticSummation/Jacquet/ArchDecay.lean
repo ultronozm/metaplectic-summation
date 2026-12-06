@@ -1,4 +1,6 @@
-import MetaplecticSummation.Jacquet.ArchWeak
+module
+
+public import MetaplecticSummation.Jacquet.ArchWeak
 
 /-! Corollary 10.4 at real and complex places: the pointwise bound
 W(c) ≪ min(|c|^{1/n}, |c|^{-A}) for every Jacquet weight.
@@ -7,6 +9,8 @@ Following the paper, |W(c)| = |JΞ(c)| is at most ∫ |Ξ_X(c, y)| dy for the th
 difference Ξ. After the substitution y = cz, the chart growth bound (4.2) handles |c| ≥ 1 and
 the part of the line near the axis. On the rest of the line, the bound of order three on the
 far vertical cone (`ShearVerticalBound`) applies, as in the proof of Lemma 10.3. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

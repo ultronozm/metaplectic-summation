@@ -1,7 +1,11 @@
-import MetaplecticSummation.RapidCharts
-import MetaplecticSummation.Schwartz.ChartFamilies
+module
+
+public import MetaplecticSummation.RapidCharts
+public import MetaplecticSummation.Schwartz.ChartFamilies
 
 /-! Preservation of rapid test sections by the archimedean shear operators. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson

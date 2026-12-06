@@ -1,4 +1,8 @@
-import MetaplecticSummation.Marginals.Regularity
+module
+
+public import MetaplecticSummation.Marginals.Regularity
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

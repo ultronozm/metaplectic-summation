@@ -1,6 +1,11 @@
-import MetaplecticSummation.Jacquet.Basic
+module
+
+public import MetaplecticSummation.Jacquet.Basic
 
 /-! Compact test sections lifting a weight under the Jacquet integral. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Filter Set
@@ -80,7 +85,7 @@ local notation "vₚ" => (Sum.inr p : Place F)
 local notation "Kₚ" => LocalField F vₚ
 
 omit [NeZero n] in
-private theorem finite_lift_auxiliary :
+theorem finite_lift_auxiliary :
     ∃ β : Kₚ → ℂ, IsLocallyConstant β ∧ HasCompactSupport β ∧
       (∫ x, β x * d.character.localValue F vₚ (-x) ∂selfDual F d.character vₚ) = 1 := by
   letI : NontriviallyNormedField (p.adicCompletion F) := FinitePlace.nontriviallyNormedCompletion p
@@ -115,7 +120,7 @@ private theorem finite_lift_auxiliary :
     rw [integral_indicator hb.isClosed.measurableSet,integral_const,measureReal_restrict_apply_univ,
       Complex.real_smul,mul_inv_cancel₀ (Complex.ofReal_ne_zero.mpr hm)]
 
-private theorem finite_lift_test (W : Weight vₚ) (hW : TestWeight vₚ W)
+theorem finite_lift_test (W : Weight vₚ) (hW : TestWeight vₚ W)
     (β : Kₚ → ℂ) (hl : IsLocallyConstant β) (hc : HasCompactSupport β) :
     d.jacquetLift vₚ W β ∈ d.testSet vₚ := by
   letI : NontriviallyNormedField (p.adicCompletion F) := FinitePlace.nontriviallyNormedCompletion p

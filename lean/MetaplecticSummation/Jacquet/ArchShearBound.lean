@@ -1,9 +1,10 @@
-import MetaplecticSummation.Jacquet.ShearRegion
-import MetaplecticSummation.FourierDifferences
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
-import Mathlib.Analysis.Calculus.Deriv.ZPow
+module
 
+public import MetaplecticSummation.Jacquet.ShearRegion
+public import MetaplecticSummation.FourierDifferences
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
+public import Mathlib.Analysis.Calculus.Deriv.ZPow
 
 /-! The third difference of order three behind Lemma 10.3 at real and complex
 places. On the far part of the vertical cone the X-chart of a test section has
@@ -11,6 +12,8 @@ rapidly decaying third derivatives along vertical lines. For the transform of a
 test section, the power-ray formula expresses the third difference as the Fourier
 integral of a third difference of Y-chart Radon slices, which the substitution
 y = βw makes smooth in the second coordinate of the output vector. -/
+
+@[expose] public section
 
 open Metric Set Filter
 open scoped ContDiff Topology Nat
@@ -337,7 +340,7 @@ theorem integrableOn_vertical_of_bound (Ξ : d.schwartz v) {C₀ B : ℝ} (hB : 
   have hA : 0 ≤ A := le_max_of_le_left (by positivity)
   by_cases ha : r < 1
   swap
-  · have hz (y : K) : G (a,y) = 0 := indicator_of_notMem (fun hz => ha hz.1) _
+  · have hz (y : K) : G (a,y) = 0 := indicator_of_notMem (fun hz : (a,y) ∈ P => ha hz.1) _
     simp only [hz,norm_zero,integral_zero,norm_zero]
     exact mul_nonneg (mul_nonneg hA (integral_nonneg fun _ => by positivity)) (le_min (by positivity) (by positivity))
   have hmin : min (r^e) (r^(-e)) = r^e :=

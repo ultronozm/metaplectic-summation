@@ -1,9 +1,14 @@
-import MetaplecticSummation.PowerClassPairing
-import ClassFieldTheory.GlobalClassFieldTheory.ClassFieldAxiom.IdeleClassPowerLocalUnitQuotient.FinitePlacePowerIndex
-import ClassFieldTheory.GlobalClassFieldTheory.ClassFieldAxiom.IdeleClassPowerLocalUnitQuotient.ArchimedeanPowerIndex
-import Mathlib.RingTheory.IntegralDomain
+module
+
+public import MetaplecticSummation.PowerClassPairing
+public import Nyll.ClassFieldTheory.GlobalClassFieldTheory.ClassFieldAxiom.IdeleClassPowerLocalUnitQuotient.FinitePlacePowerIndex
+public import Nyll.ClassFieldTheory.GlobalClassFieldTheory.ClassFieldAxiom.IdeleClassPowerLocalUnitQuotient.ArchimedeanPowerIndex
+public import Mathlib.RingTheory.IntegralDomain
 
 /-! Finite Fourier inversion for the Hilbert pairing of Appendix B. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open Classical NumberField GlobalClassFieldTheory.ClassFieldAxiom

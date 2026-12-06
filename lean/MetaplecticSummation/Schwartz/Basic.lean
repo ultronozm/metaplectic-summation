@@ -1,6 +1,10 @@
-import MetaplecticSummation.Schwartz.Local
-import MetaplecticSummation.BasicMembership
-import MetaplecticSummation.AdelicConductor
+module
+
+public import MetaplecticSummation.Schwartz.Local
+public import MetaplecticSummation.BasicMembership
+public import MetaplecticSummation.AdelicConductor
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

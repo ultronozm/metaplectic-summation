@@ -1,5 +1,9 @@
-import MetaplecticSummation.Hilbert.FinitePairing
-import ClassFieldTheory.Theorems.HilbertSymbols.HilbertProductFormula
+module
+
+public import MetaplecticSummation.Hilbert.FinitePairing
+public import Nyll.ClassFieldTheory.Theorems.HilbertSymbols.HilbertProductFormula
+
+@[expose] public section
 
 noncomputable section
 open NumberField IsDedekindDomain ClassFieldTheory MetaplecticPoisson
@@ -29,8 +33,14 @@ theorem infiniteValue_diagonal (w : InfinitePlace F) (a b : Fˣ) :
   split <;> rename_i hn
   · split <;> rename_i hw
     · have agree (u : Fˣ) : InfinitePlace.Completion.ringEquivRealOfIsReal hw
-          (diagonal F (.inl w) u.val) = InfinitePlace.embedding_of_isReal hw u.val :=
-        InfinitePlace.Completion.extensionEmbeddingOfIsReal_coe hw ((WithAbs.equiv w.1).symm u.val)
+          (diagonal F (.inl w) u.val) = InfinitePlace.embedding_of_isReal hw u.val := by
+        have h := InfinitePlace.Completion.extensionEmbeddingOfIsReal_coe hw
+          ((WithAbs.equiv w.1).symm u.val)
+        change InfinitePlace.Completion.extensionEmbeddingOfIsReal hw
+          (algebraMap F w.Completion u.val) = _
+        rw [AbsoluteValue.Completion.algebraMap_def, WithAbs.algebraMap_right_apply,
+          Algebra.algebraMap_self_apply]
+        simpa using h
       simp only [Units.coe_map,MonoidHom.coe_ofClass] at *
       have signs (u : Fˣ) := congrArg (fun x : ℝ => x < 0) (agree u)
       by_cases ha : InfinitePlace.embedding_of_isReal hw a.val < 0 <;>

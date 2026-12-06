@@ -1,6 +1,10 @@
-import MetaplecticSummation.ResidueCRT
+module
+
+public import MetaplecticSummation.ResidueCRT
 
 /-! Power divisors of an S-integer in terms of its valuations outside S. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -46,7 +50,7 @@ theorem norm_primeOrder (p : Prime F) (hp : Sum.inr p ∉ S) (a : NonzeroInteger
   change (↑((p.asIdeal.absNorm : NNReal) ^ (-(primeOrder p a.val : ℤ))) : ℝ) = _
   simp
 
-private def primeIdealOutside (p : Prime F) (hp : Sum.inr p ∉ S) : Ideal (SIntegers S) where
+def primeIdealOutside (p : Prime F) (hp : Sum.inr p ∉ S) : Ideal (SIntegers S) where
   carrier := {a | p.valuation F (a : F) < 1}
   zero_mem' := by simp
   add_mem' := by

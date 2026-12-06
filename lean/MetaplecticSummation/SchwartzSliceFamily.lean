@@ -1,6 +1,11 @@
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+module
+
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 
 /-! Compact families of Schwartz functions in the determinant parameter. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open Set

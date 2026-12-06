@@ -1,5 +1,9 @@
-import MetaplecticSummation.LocalCharacters
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+module
+
+public import MetaplecticSummation.LocalCharacters
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -32,7 +36,7 @@ def componentHom (v : Place F) : Adeles F →+* LocalField F v where
 theorem component_single_self (v : Place F) (x : LocalField F v) :
     component (singleAdele F v x) v = x := by
   cases v with
-  | inl w => exact Pi.single_eq_same w x
+  | inl w => exact Pi.single_eq_same (M := fun q : InfinitePlace F => LocalField F (Sum.inl q)) w x
   | inr p => exact Pi.single_eq_same (M := fun q : HeightOneSpectrum (𝓞 F) => q.adicCompletion F) p x
 
 theorem singleAdele_mul (v : Place F) (x : LocalField F v) (a : Adeles F) :

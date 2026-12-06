@@ -1,8 +1,13 @@
-import MetaplecticSummation.Jacquet.Weak
-import MetaplecticSummation.Jacquet.ShearRegion
-import MetaplecticSummation.Jacquet.ArchShearBound
+module
+
+public import MetaplecticSummation.Jacquet.Weak
+public import MetaplecticSummation.Jacquet.ShearRegion
+public import MetaplecticSummation.Jacquet.ArchShearBound
 
 /-! Testing the weak Jacquet identity away from zero at an infinite place. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Filter Set
@@ -16,7 +21,7 @@ local notation "dx" => selfDual F d.character v
 omit [NeZero n] in
 /-- Smooth tests compactly supported in the punctured completion determine the
 value at one of a function continuous away from zero. -/
-private theorem arch_separate_at_one_coordinates {E : Type} [NormedField E] [NormedAlgebra ℝ E]
+theorem arch_separate_at_one_coordinates {E : Type} [NormedField E] [NormedAlgebra ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
     (e : w.Completion ≃+* E) (he : Isometry e)
     (hb : ∀ g : SchwartzMap E ℂ, Bruhat v (fun x => g (e x)))
@@ -54,7 +59,7 @@ private theorem arch_separate_at_one_coordinates {E : Type} [NormedField E] [Nor
   simpa only [Function.comp_apply,show i.symm (1:E) = (1:K) from e.symm.map_one] using h (show (1:E) ∈ U from one_ne_zero)
 
 omit [NeZero n] in
-private theorem arch_test_at_one {A : Kˣ → ℂ} {g : K → ℂ} (hA : Continuous A) (hg : Continuous g)
+theorem arch_test_at_one {A : Kˣ → ℂ} {g : K → ℂ} (hA : Continuous A) (hg : Continuous g)
     (h : ∀ ρ : K → ℂ, Bruhat v ρ → Continuous ρ → HasCompactSupport ρ → 0 ∉ tsupport ρ →
       d.lineIntegral v (fun u => A u * ρ u.val) = ∫ x, g x * ρ x ∂dx) :
     A 1 = g 1 := by

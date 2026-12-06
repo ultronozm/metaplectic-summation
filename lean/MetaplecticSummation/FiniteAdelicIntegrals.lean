@@ -1,7 +1,12 @@
-import MetaplecticSummation.FiniteAdelicTests
-import MetaplecticSummation.TraceConductor
+module
+
+public import MetaplecticSummation.FiniteAdelicTests
+public import MetaplecticSummation.TraceConductor
 
 /-! Integration and Fourier transformation of a restricted tensor on the finite adeles. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open GroundTheory.Global NumberField IsDedekindDomain MeasureTheory Filter
@@ -13,7 +18,7 @@ set_option backward.isDefEq.respectTransparency false
 local instance finiteTensorMeasurableSpace (p : P) : MeasurableSpace (p.adicCompletion F) := borel _
 local instance finiteTensorBorelSpace (p : P) : BorelSpace (p.adicCompletion F) := ⟨rfl⟩
 
-private theorem exchange_local_factor (p : P) {U V : A → ℂ} {f g : p.adicCompletion F → ℂ}
+theorem exchange_local_factor (p : P) {U V : A → ℂ} {f g : p.adicCompletion F → ℂ}
     (hU : U ∈ finiteSchwartzBruhat F) (hV : V ∈ finiteSchwartzBruhat F)
     (hf : Bruhat (.inr p) f) (hg : Bruhat (.inr p) g)
     (h : ∀ (x : A) (t : p.adicCompletion F), U (x - finiteAdeleSingleAdd p t) * g (x p) =
@@ -66,7 +71,7 @@ private theorem exchange_local_factor (p : P) {U V : A → ℂ} {f g : p.adicCom
     _ = _ := by simp only [R,integral_const_mul,integral_sub_left_eq_self f,integral_mul_const]
 
 
-private theorem integer_volume_pos (p : P) :
+theorem integer_volume_pos (p : P) :
     0 < (selfDual F d.character (.inr p)).real {x | ‖x‖ ≤ 1} := by
   obtain ⟨a,ha⟩ := d.exists_finite_conductor p
   rw [d.selfDual_volume_of_conductor p a ha]

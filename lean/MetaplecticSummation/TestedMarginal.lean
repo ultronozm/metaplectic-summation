@@ -1,5 +1,9 @@
-import MetaplecticSummation.Marginals.TestedRadon
-import MetaplecticSummation.Marginals.Fourier
+module
+
+public import MetaplecticSummation.Marginals.TestedRadon
+public import MetaplecticSummation.Marginals.Fourier
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum

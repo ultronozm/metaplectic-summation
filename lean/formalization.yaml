@@ -1,7 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # formalization.yaml v0.4, following the Palomar starter template.
-# Before submitting: add the root LICENSE file, fill in the automation models
-# and costs if known, and update review.status after the statements are audited.
+# Before submitting: update review.status after the statements are audited.
 version: "v0.4"
 
 project:
@@ -39,23 +38,33 @@ sources:
     author_endorsement: "participated"
 
 related_formalizations:
-  - id: "https://github.com/PalomarArchive/n-yamaguchi-0729--FiniteAbelianGlobalReciprocityv2--ccc6f4bb14f4"
+  - id: "https://github.com/n-yamaguchi-0729/ClassFieldTheory"
     relationship: "builds-on"
     note: >-
-      Pinned Lake dependency (revision 58370e628052f54159c1eac913de908e360059d6).
+      Pinned Lake dependency (revision dd6dad148c10d51f94b4d1972d89a4fcaff89314).
       Its coherent Hilbert pairing supplies the existence of the normalized
       family of Hilbert symbols.
-  - id: "OpenAI quasi-Riemann-hypothesis Lean development (GroundTheory)"
+  - id: "https://github.com/leanprover-community/riemann-hypothesis"
     relationship: "adapts"
     note: >-
-      lean/vendor/ground-theory vendors 35 modules, including adelic Poisson
-      summation, with a two-line compatibility patch; see
-      lean/vendor/ground-theory/README.md and lean/licenses/OpenAI-Lean-Apache-2.0.txt.
-  - id: "Tau Ceti"
+      lean/vendor/ground-theory vendors 35 modules (GroundTheory), including
+      adelic Poisson summation for number fields, with two compatibility
+      patches, from the Lean archive released with L. Alpöge's proof of the
+      generalized Riemann hypothesis (https://alpo.ge/remark.pdf); the id is the
+      community version of that archive. The archive states no licence; see
+      lean/vendor/ground-theory/README.md.
+  - id: "openai/math (OpenAI Lean library)"
     relationship: "adapts"
     note: >-
-      Derivative estimates for products of Schwartz functions adapted in
-      lean/MetaplecticSummation/SchwartzTensor.lean; see
+      Proofs about real characters and the identification of the integral and
+      L² Fourier transforms adapted in
+      lean/MetaplecticSummation/ArchimedeanCharacters.lean and
+      ArchimedeanPlancherel.lean; see lean/licenses/OpenAI-Lean-Apache-2.0.txt.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "adapts"
+    note: >-
+      Derivative estimates for products of Schwartz functions (revision
+      5751803d) adapted in lean/MetaplecticSummation/SchwartzTensor.lean; see
       lean/licenses/TauCeti-Apache-2.0.txt.
 
 status:
@@ -112,6 +121,19 @@ automation:
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "n/a"
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Ported the project from Lean v4.35.0-rc2 and the
+        FiniteAbelianGlobalReciprocityv2 archive to Lean v4.36.0, Mathlib
+        fc4f59e, N. Yamaguchi's ClassFieldTheory library and Lean's module
+        system, and reran Comparator.
+      cost:
+        wall_time: "2026-12-05 to 2026-12-06"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
   spend_usd: "not tracked"
   notes: >-
     The formalization was written by AI agents under the direction of Paul D.
@@ -133,7 +155,8 @@ review:
     - "none"
   notes: >-
     Comparator (Lean kernel, NanoDa and con-ron) accepts Solution.lean against
-    Challenge.lean locally; all compared theorems depend only on propext,
+    Challenge.lean locally (macOS, without the sandbox, 2026-12-06); all
+    compared theorems depend only on propext,
     Classical.choice and Quot.sound. The statements in Challenge.lean were
     written by an AI agent and have not yet been audited by a human.
 
@@ -157,5 +180,6 @@ alignment:
       note: "Shows that the hypotheses of the two theorems can be met."
 
 acknowledgements: >-
-  Mathlib; N. Yamaguchi's FiniteAbelianGlobalReciprocityv2; the GroundTheory
-  modules of OpenAI's quasi-Riemann-hypothesis Lean development; Tau Ceti.
+  Mathlib; N. Yamaguchi's ClassFieldTheory library; the GroundTheory modules
+  of the Lean archive released with L. Alpöge's proof of the generalized
+  Riemann hypothesis; OpenAI's Lean library openai/math; Tau Ceti.

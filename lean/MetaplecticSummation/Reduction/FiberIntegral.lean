@@ -1,7 +1,12 @@
-import MetaplecticSummation.Reduction.UnipotentFiber
-import MetaplecticSummation.Reduction.SecondCountable
+module
+
+public import MetaplecticSummation.Reduction.UnipotentFiber
+public import MetaplecticSummation.Reduction.SecondCountable
 
 /-! Integration along the compact unipotent fiber in Proposition B.6. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open MeasureTheory Set Topology NumberField

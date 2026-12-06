@@ -1,6 +1,10 @@
-import MetaplecticSummation.Gauss.Setup
+module
+
+public import MetaplecticSummation.Gauss.Setup
 
 /-! Self-dual measure and the dual weight under a change of additive character. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -108,7 +112,7 @@ theorem dual_scaled (v : Place F) (W : Weight v) (_hw : TestWeight v W) (b : Fˣ
     rw [kernel,d.scaled_localValue]
     exact mul_left_comm _ _ _
   unfold dualWeight
-  congr 1
+  refine congrArg (fun z : ℂ => (Real.sqrt (modulus F v (n : LocalField F v)) : ℂ)⁻¹ * z) ?_
   rw [d.selfDual_scaled v b,integral_smul_nnreal_measure,NNReal.smul_def,Complex.real_smul]
   simp_rw [integrand]
   rw [integral_const_mul]

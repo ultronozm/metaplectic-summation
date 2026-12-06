@@ -1,8 +1,12 @@
-import MetaplecticSummation.FiniteGerms
-import MetaplecticSummation.FiniteInversion
-import MetaplecticSummation.ArchimedeanInversion
-import MetaplecticSummation.RootKernel
-import MetaplecticSummation.PlancherelBounds
+module
+
+public import MetaplecticSummation.FiniteGerms
+public import MetaplecticSummation.FiniteInversion
+public import MetaplecticSummation.ArchimedeanInversion
+public import MetaplecticSummation.RootKernel
+public import MetaplecticSummation.PlancherelBounds
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -153,7 +157,7 @@ theorem fourier_square_eps (Φ : d.schwartz v) (x : Kvˣ) (y : Kv) :
 
 /-- The adjoint relation of the root kernel: exchanging the two points and applying
 the diagonal element ε conjugates the kernel up to a symbol depending only on v. -/
-private theorem rootKernel_symm_of_det (v1 w1 : Kvˣ) (v2 w2 : Kv) (hdet : v1.val*w2 - v2*w1.val ≠ 0) :
+theorem rootKernel_symm_of_det (v1 w1 : Kvˣ) (v2 w2 : Kv) (hdet : v1.val*w2 - v2*w1.val ≠ 0) :
     d.rootKernel v ((-1)^(n+1)*v1) (((-1:Kvˣ)^(n+1)).val*v2) (w1.val,w2) =
       d.symbol v ((-1)^(n+1)*v1) ((-1)^(n+1)) * d.symbol v (-1) ((-1)^(n+1)) *
         conj (d.rootKernel v w1 w2 (v1.val,v2)) := by

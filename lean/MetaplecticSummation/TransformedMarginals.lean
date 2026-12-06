@@ -1,9 +1,14 @@
-import MetaplecticSummation.Marginals.Density
-import MetaplecticSummation.SchwartzStability
-import MetaplecticSummation.FiniteRadonContinuity
-import MetaplecticSummation.Jacquet.Convergence
+module
+
+public import MetaplecticSummation.Marginals.Density
+public import MetaplecticSummation.SchwartzStability
+public import MetaplecticSummation.FiniteRadonContinuity
+public import MetaplecticSummation.Jacquet.Convergence
 
 /-! Appendix A's marginal identities for transformed generators of the Schwartz space. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain MeasureTheory CompactlySupported
@@ -14,7 +19,7 @@ local notation "K" => LocalField F v
 local notation "N" => modulus F v (n : K)
 local notation "dx" => selfDual F d.character v
 
-private theorem marginal_symbol_sign (x u : Kˣ) :
+theorem marginal_symbol_sign (x u : Kˣ) :
     let e : Kˣ := (-1)^(n+1)
     d.symbol v (u^n*x) e * d.symbol v (-1) e = d.symbol v (-1) (-1/x) := by
   let H := d.lineSymbol v (by cases v with
@@ -91,7 +96,7 @@ def marginalLinear (x : Kˣ) : d.schwartz v →ₗ[ℂ] ℂ where
   map_add' Φ Ψ := integral_add (d.integrable_jacquet_slice v Φ x) (d.integrable_jacquet_slice v Ψ x)
   map_smul' c Φ := integral_const_mul c (Φ.val.1 x)
 
-private def densityHatLinear (x u : Kˣ) : d.schwartz v →ₗ[ℂ] ℂ where
+def densityHatLinear (x u : Kˣ) : d.schwartz v →ₗ[ℂ] ℂ where
   toFun Φ := d.hat v (d.axisDensity v Φ x) u.val
   map_add' Φ Ψ := by
     let D := d.axisDensityLinear v x
@@ -184,7 +189,7 @@ theorem finite_bruhat_of_hat {f : Kv → ℂ} (hc : Continuous f) (hs : HasCompa
       Complex.ofReal_one,mul_zero,d.character.localValue_zero,mul_one,inv,neg_neg] using aff.symm
   exact (show f = (fun t => g (-t)) from congrArg DFunLike.coe eqn) ▸ hr
 
-private theorem finite_axisLine_compact (Φ : d.schwartz vp) (y : Kvˣ) :
+theorem finite_axisLine_compact (Φ : d.schwartz vp) (y : Kvˣ) :
     HasCompactSupport (d.axisLine vp Φ y) := by
   letI : NontriviallyNormedField (p.adicCompletion F) := FinitePlace.nontriviallyNormedCompletion p
   letI : ProperSpace Kv := .of_nontriviallyNormedField_of_weaklyLocallyCompactSpace (p.adicCompletion F)

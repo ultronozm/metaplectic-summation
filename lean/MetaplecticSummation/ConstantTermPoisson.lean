@@ -1,8 +1,13 @@
-import MetaplecticSummation.FourierCoefficients.LocalFactors
-import MetaplecticSummation.ConstantTermSupport
-import MetaplecticSummation.AdelicFourierIntegrals
+module
+
+public import MetaplecticSummation.FourierCoefficients.LocalFactors
+public import MetaplecticSummation.ConstantTermSupport
+public import MetaplecticSummation.AdelicFourierIntegrals
 
 /-! The two applications of additive Poisson summation in Proposition B.4. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain MeasureTheory Filter
@@ -48,7 +53,7 @@ theorem axisDensity_poisson (Φ : ∀ v, d.schwartz v) (hΦ : ∀ᶠ v in cofini
     (∏ᶠ v, d.hat v (f v) 0) + ∑' t : Fˣ, ∏ᶠ v, d.hat v (f v) (atPlace v t) at eqn
   simpa only [f,d.axisDensity_zero_product,d.axisDensity_product,d.axisDensity_hat_product] using eqn
 
-private theorem hasSum_leading_classes (Φ : ∀ v, d.schwartz v) (hΦ : ∀ᶠ v in cofinite, Φ v = d.basic v) :
+theorem hasSum_leading_classes (Φ : ∀ v, d.schwartz v) (hΦ : ∀ᶠ v in cofinite, Φ v = d.basic v) :
     HasSum (fun c : GlobalClass n F => ∏ᶠ v, (d.leading v (Φ v)).2 0 (atPlace v c.out))
       ((n : ℂ) * d.axisBoundary Φ) := by
   let Q : Fˣ →* GlobalClass n F := QuotientGroup.mk' (powMonoidHom n : Fˣ →* Fˣ).range

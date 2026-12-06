@@ -1,7 +1,12 @@
-import MetaplecticSummation.RamifiedGauss
-import MetaplecticSummation.TamePowers
+module
+
+public import MetaplecticSummation.RamifiedGauss
+public import MetaplecticSummation.TamePowers
 
 /-! Unit-character transforms when the n-th power of the character is trivial. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Set
@@ -16,7 +21,7 @@ local notation "dx" => selfDual F d.character v
 local notation "ψ" => d.character.localValue F v
 
 omit [NeZero n] in
-private theorem unitGauss_congr {θ η : Weight v} (h : ∀ x : Kˣ, ‖x.val‖ = 1 → θ x = η x) (α : K) :
+theorem unitGauss_congr {θ η : Weight v} (h : ∀ x : Kˣ, ‖x.val‖ = 1 → θ x = η x) (α : K) :
     d.unitGauss p θ α = d.unitGauss p η α := by
   unfold unitGauss
   congr 1
@@ -60,7 +65,7 @@ theorem unitGauss_trivial (hψ : d.UnramifiedAt v) (α : K) :
         exact hi ((mul_le_iff_le_one_left (inv_pos.mpr hq₀)).mp hh)
       simp [hi,heq,hgt]
 
-private theorem hilbertUnitChar_one_iff (hp : p.asIdeal.absNorm.Coprime n)
+theorem hilbertUnitChar_one_iff (hp : p.asIdeal.absNorm.Coprime n)
     (a c : Kˣ) (i j : ℤ) (ha : ‖a.val‖ = q^(-i)) (hc : ‖c.val‖ = q^(-j)) :
     d.hilbertUnitChar p (c/a) = 1 ↔ i ≡ j [ZMOD n] := by
   have hq : 1 < q := by exact_mod_cast HeightOneSpectrum.one_lt_absNorm p
@@ -99,7 +104,7 @@ private theorem hilbertUnitChar_one_iff (hp : p.asIdeal.absNorm.Coprime n)
       d.unitPairing_tame_units p hp w u.val hw u.property,mul_one]
     rfl
 
-private theorem hilbertUnitChar_level_one (hp : p.asIdeal.absNorm.Coprime n) (z : Kˣ)
+theorem hilbertUnitChar_level_one (hp : p.asIdeal.absNorm.Coprime n) (z : Kˣ)
     (hz : d.hilbertUnitChar p z ≠ 1) : IsLeast {k | trivialAtLevel (d.hilbertUnitChar p z) k} 1 := by
   constructor
   · intro u hu
@@ -116,7 +121,7 @@ private theorem hilbertUnitChar_level_one (hp : p.asIdeal.absNorm.Coprime n) (z 
     subst k
     exact hz (MonoidHom.ext fun u => hk u (Or.inl rfl))
 
-private theorem hilbertWeight_dual_integral (hp : p.asIdeal.absNorm.Coprime n) (a c : Kˣ) :
+theorem hilbertWeight_dual_integral (hp : p.asIdeal.absNorm.Coprime n) (a c : Kˣ) :
     d.dualWeight v (fun x => if ‖x.val‖ = 1 then d.symbol v a x else 0) c =
       ∫ y, ψ y * d.unitGauss p (charWeight (d.hilbertUnitChar p (c/a))) (-y^n/c.val) ∂dx := by
   have hw : (fun x : Kˣ => if ‖x.val‖ = 1 then d.symbol v a x else 0) = charWeight (d.hilbertUnitChar p a) := by
@@ -141,7 +146,7 @@ private theorem hilbertWeight_dual_integral (hp : p.asIdeal.absNorm.Coprime n) (
   change ((d.unitPairing v a x).val)⁻¹ * (d.unitPairing v c x).val = (d.unitPairing v (c/a) x).val
   rw [map_div,MonoidHom.div_apply,Units.val_div_eq_div_val,div_eq_inv_mul]
 
-private theorem phase_integrableOn (U : Set K) (r : ℝ) (hU : ∀ x ∈ U, ‖x‖^n ≤ r) :
+theorem phase_integrableOn (U : Set K) (r : ℝ) (hU : ∀ x ∈ U, ‖x‖^n ≤ r) :
     IntegrableOn (ψ) U dx := by
   letI : ProperSpace K := by
     letI := FinitePlace.nontriviallyNormedCompletion p
@@ -157,7 +162,7 @@ private theorem phase_integrableOn (U : Set K) (r : ℝ) (hU : ∀ x ∈ U, ‖x
     rw [pow_one] at he
     exact (he.trans (hU x hx)).trans (le_max_right ..)
 
-private theorem hilbertWeight_same_class (hp : p.asIdeal.absNorm.Coprime n) (hψ : d.UnramifiedAt v)
+theorem hilbertWeight_same_class (hp : p.asIdeal.absNorm.Coprime n) (hψ : d.UnramifiedAt v)
     (a c : Kˣ) (hχ : d.hilbertUnitChar p (c/a) = 1) :
     d.dualWeight v (fun x => if ‖x.val‖ = 1 then d.symbol v a x else 0) c =
       (1-(q : ℂ)⁻¹) * (∫ y in {y : K | ‖y‖^n ≤ ‖c.val‖}, ψ y ∂dx) -
@@ -184,7 +189,7 @@ private theorem hilbertWeight_same_class (hp : p.asIdeal.absNorm.Coprime n) (hψ
   rw [integral_sub (hiA.const_mul _) (hiB.const_mul _),integral_const_mul,integral_const_mul,
     integral_indicator hA,integral_indicator hB]
 
-private theorem hilbertWeight_other_class (hp : p.asIdeal.absNorm.Coprime n) (hψ : d.UnramifiedAt v)
+theorem hilbertWeight_other_class (hp : p.asIdeal.absNorm.Coprime n) (hψ : d.UnramifiedAt v)
     (a c : Kˣ) (j : ℤ) (hc : ‖c.val‖ = q^(-j)) (hχ : d.hilbertUnitChar p (c/a) ≠ 1) :
     let W : Weight v := fun x => if ‖x.val‖ = 1 then d.symbol v a x else 0
     (¬ (n : ℤ) ∣ j-1 → d.dualWeight v W c = 0) ∧

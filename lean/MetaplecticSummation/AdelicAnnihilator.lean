@@ -1,7 +1,12 @@
-import MetaplecticSummation.AdeleLattice
-import MetaplecticSummation.AdelicCharacters
+module
+
+public import MetaplecticSummation.AdeleLattice
+public import MetaplecticSummation.AdelicCharacters
 
 /-! Compact annihilators for an adelic character trivial on the diagonal. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField Filter Set IsDedekindDomain

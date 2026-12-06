@@ -1,9 +1,14 @@
-import MetaplecticSummation.LocalParseval
-import MetaplecticSummation.ArchimedeanFourierDecay
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+module
+
+public import MetaplecticSummation.LocalParseval
+public import MetaplecticSummation.ArchimedeanFourierDecay
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 
 /-! Ordinary Fourier inversion for the chosen additive character and self-dual
 measure at every archimedean place. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Set CompactlySupported
@@ -13,7 +18,7 @@ local notation "vᵥ" => (Sum.inl w : Place F)
 local notation "K" => LocalField F vᵥ
 local notation "dxᵥ" => selfDual F d.character vᵥ
 
-private theorem integrable_hat_in_coordinates {L : Type} [NormedField L] [NormedAlgebra ℝ L]
+theorem integrable_hat_in_coordinates {L : Type} [NormedField L] [NormedAlgebra ℝ L]
     (e : w.Completion ≃+* L) (he : Isometry e) {f : K → ℂ} (hi : Integrable f dxᵥ)
     (g : SchwartzMap L ℂ) (hg : ∀ x, f x = g (e x)) : Integrable (d.hat vᵥ f) dxᵥ := by
   obtain ⟨C,hC,H⟩ := d.hat_decay_of_schwartz_slices w e he (SchwartzSliceFamily.const e g hg)
@@ -34,7 +39,7 @@ private theorem integrable_hat_in_coordinates {L : Type} [NormedField L] [Normed
 
 /-- Smooth compactly supported real test functions in archimedean coordinates
 distinguish continuous complex functions on the completion. -/
-private theorem arch_separating_tests {L : Type} [NormedField L] [NormedAlgebra ℝ L]
+theorem arch_separating_tests {L : Type} [NormedField L] [NormedAlgebra ℝ L]
     [FiniteDimensional ℝ L] [MeasurableSpace L] [BorelSpace L] [SecondCountableTopology L]
     (e : w.Completion ≃+* L) (he : Isometry e) (a b : K → ℂ) (ha : Continuous a) (hb : Continuous b)
     (H : ∀ p : C_c(K, ℂ), Integrable (d.hat vᵥ p) dxᵥ →

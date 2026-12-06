@@ -1,6 +1,11 @@
-import MetaplecticSummation.FiniteCompletionTopology
+module
+
+public import MetaplecticSummation.FiniteCompletionTopology
 
 /-! The normalized absolute value of a uniformizer at a finite place. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.FinitePlace
 open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum

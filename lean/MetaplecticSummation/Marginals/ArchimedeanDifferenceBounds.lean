@@ -1,8 +1,13 @@
-import MetaplecticSummation.Marginals.DifferenceConvergence
-import MetaplecticSummation.ArchimedeanRadon
+module
+
+public import MetaplecticSummation.Marginals.DifferenceConvergence
+public import MetaplecticSummation.ArchimedeanRadon
 
 /-! Uniform bounds in the transverse coordinate for the subtracted Archimedean
 integrand in Appendix A. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open NumberField Set MeasureTheory

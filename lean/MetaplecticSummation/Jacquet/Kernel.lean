@@ -1,9 +1,14 @@
-import MetaplecticSummation.Jacquet.Local
-import MetaplecticSummation.MultiplicativeMeasure
-import MetaplecticSummation.FiniteFourierInversion
-import MetaplecticSummation.ArchimedeanFourierSchwartz
+module
+
+public import MetaplecticSummation.Jacquet.Local
+public import MetaplecticSummation.MultiplicativeMeasure
+public import MetaplecticSummation.FiniteFourierInversion
+public import MetaplecticSummation.ArchimedeanFourierSchwartz
 
 /-! The Fourier kernel of the local Jacquet transform (§10). -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Filter Set
@@ -38,7 +43,7 @@ theorem kernelIntegral_eq_hat (W : Weight v) (c : Kˣ) (t : K) :
     rw [show -(t^n)/(c.val*x⁻¹) = -(t^n)/c.val*x by field_simp]
     ring
 
-private theorem kernelAmplitude_support (W : Weight v) (hW : HasCompactSupport W) (c : Kˣ) :
+theorem kernelAmplitude_support (W : Weight v) (hW : HasCompactSupport W) (c : Kˣ) :
     ∃ C : Set K, IsCompact C ∧ 0 ∉ C ∧ ∀ x ∉ C, d.kernelAmplitude v W c x = 0 := by
   let C := (fun u : Kˣ => u⁻¹.val) '' tsupport W
   refine ⟨C,hW.image (Units.continuous_val.comp continuous_inv),?_,?_⟩
@@ -116,7 +121,7 @@ variable (w : InfinitePlace F)
 local notation "vi" => (Sum.inl w : Place F)
 local notation "L₀" => LocalField F vi
 
-private theorem arch_amplitude_coordinates {L : Type} [NormedField L] [NormedAlgebra ℝ L]
+theorem arch_amplitude_coordinates {L : Type} [NormedField L] [NormedAlgebra ℝ L]
     (e : w.Completion ≃+* L) (he : Isometry e)
     (hnorm : ∀ x : L, x ≠ 0 → ContDiffAt ℝ ∞ norm x)
     {W : Weight vi} (hcW : HasCompactSupport W) (hsW : archSmooth e W) (c : L₀ˣ) :

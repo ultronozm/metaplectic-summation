@@ -1,6 +1,11 @@
-import MetaplecticSummation.Reduction.SmallRow
+module
+
+public import MetaplecticSummation.Reduction.SmallRow
 
 /-! Reduction of adelic SL₂ to the nonnegative powers of a fixed cusp idele. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson
 open Set NumberField MeasureTheory IsDedekindDomain
@@ -155,7 +160,7 @@ theorem exists_natural_cusp_cover (w : P) :
   obtain ⟨t,k,c,hc,hbc⟩ := torus b hb
   have hd : diagonalSL b = rationalSLMap F (diagonalSL t) * ideleDiagonal F (cuspIdele F w)^k * ideleDiagonal F c := by
     rw [hbc]
-    change ideleDiagonal F _ = _
+    change ideleDiagonal F (principal t * cuspIdele F w ^ k * c) = _
     rw [map_mul,map_mul,map_pow,ideleDiagonal_principal]
   let d := e (principal t)
   have ht : rationalSLMap F (diagonalSL t) = diagonalSL d := (ideleDiagonal_principal F t).symm

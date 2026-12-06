@@ -7,7 +7,6 @@ definitions above agree definitionally with the development's, and its
 theorems apply. -/
 
 set_option linter.unusedSectionVars false
-set_option maxHeartbeats 2000000
 
 namespace Bridge
 

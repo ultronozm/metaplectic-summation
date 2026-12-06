@@ -1,7 +1,12 @@
-import MetaplecticSummation.TransformedMarginals
-import MetaplecticSummation.RadonDecay
+module
+
+public import MetaplecticSummation.TransformedMarginals
+public import MetaplecticSummation.RadonDecay
 
 /-! Schwartz regularity of the Radon marginal at all number-field places. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory

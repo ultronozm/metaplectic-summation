@@ -1,6 +1,11 @@
-import MetaplecticSummation.UnramifiedGauss
+module
+
+public import MetaplecticSummation.UnramifiedGauss
 
 /-! Uniform bounds and support for the transforms of all unit characters. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField MeasureTheory Set
@@ -79,7 +84,7 @@ theorem phase_sphere (hψ : d.UnramifiedAt v) (t : Kˣ) :
     · simp [hi,he]
 
 omit [NeZero n] in
-private theorem phase_shell_bounds (hψ : d.UnramifiedAt v) (t : Kˣ) :
+theorem phase_shell_bounds (hψ : d.UnramifiedAt v) (t : Kˣ) :
     let I := ∫ y in {y : K | ‖y‖ = ‖t.val‖}, ψ y ∂dx
     ‖I‖ ≤ 1 ∧ (q < ‖t.val‖ → I = 0) := by
   dsimp only
@@ -120,7 +125,7 @@ theorem norm_unitGauss_le_one (hψ : d.UnramifiedAt v) (θ : Weight v)
         indicator_of_mem (show x ∈ B from hx.le)] using hθ (Units.mk0 x hn) hx
     · by_cases h : ‖x‖ ≤ 1 <;> simp [hn,hx,B,indicator,h]
 
-private theorem pow_ball_bounds (hψ : d.UnramifiedAt v) (c : Kˣ) :
+theorem pow_ball_bounds (hψ : d.UnramifiedAt v) (c : Kˣ) :
     let I := ∫ y in {y : K | ‖y‖^n ≤ ‖c.val‖}, ψ y ∂dx
     ‖I‖ ≤ 1 ∧ (q^(n-1) < ‖c.val‖ → I = 0) := by
   obtain ⟨m,hm⟩ : ∃ m : ℤ, ‖c.val‖ = q^m := norm_zpow_residue_card p c
@@ -149,7 +154,7 @@ private theorem pow_ball_bounds (hψ : d.UnramifiedAt v) (c : Kˣ) :
     omega
   · simp [hi]
 
-private theorem pow_sphere_bounds (hψ : d.UnramifiedAt v) (c : Kˣ) :
+theorem pow_sphere_bounds (hψ : d.UnramifiedAt v) (c : Kˣ) :
     let I := ∫ y in {y : K | ‖y‖^n = q*‖c.val‖}, ψ y ∂dx
     ‖I‖ ≤ 1 ∧ (q^(n-1) < ‖c.val‖ → I = 0) := by
   let B := {y : K | ‖y‖^n = q*‖c.val‖}
@@ -179,7 +184,7 @@ private theorem pow_sphere_bounds (hψ : d.UnramifiedAt v) (c : Kˣ) :
     change ‖∫ y in B, ψ y ∂dx‖ ≤ 1 ∧ (q^(n-1) < ‖c.val‖ → (∫ y in B, ψ y ∂dx) = 0)
     simp [hB]
 
-private theorem hilbert_transform_bounds (hp : p.asIdeal.absNorm.Coprime n) (hψ : d.UnramifiedAt v)
+theorem hilbert_transform_bounds (hp : p.asIdeal.absNorm.Coprime n) (hψ : d.UnramifiedAt v)
     (a c : Kˣ) :
     let W : Weight v := fun x => if ‖x.val‖ = 1 then d.symbol v a x else 0
     ‖d.dualWeight v W c‖ ≤ 1 ∧ (q^(n-1) < ‖c.val‖ → d.dualWeight v W c = 0) := by

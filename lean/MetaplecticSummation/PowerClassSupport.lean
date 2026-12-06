@@ -1,8 +1,13 @@
-import MetaplecticSummation.TamePowerClassFourier
-import ClassFieldTheory.AlgebraicNumberTheory.Idele.SufficientlyLarge
-import ClassFieldTheory.AlgebraicNumberTheory.Idele.SinglePlace
+module
+
+public import MetaplecticSummation.TamePowerClassFourier
+public import Nyll.ClassFieldTheory.AlgebraicNumberTheory.Idele.SufficientlyLarge
+public import Nyll.ClassFieldTheory.AlgebraicNumberTheory.Idele.SinglePlace
 
 /-! A finite set of places detecting the orthogonal complement on integral-unit classes. -/
+
+@[expose] public section
+
 noncomputable section
 namespace MetaplecticPoisson.Datum
 open NumberField IsDedekindDomain Filter

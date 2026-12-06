@@ -1,7 +1,11 @@
-import MetaplecticSummation.GaussFactorization
-import MetaplecticSummation.JacquetBasic
+module
+
+public import MetaplecticSummation.GaussFactorization
+public import MetaplecticSummation.JacquetBasic
 
 /-! Expansion of the product of basic functions over the primes of the modulus. -/
+
+@[expose] public section
 
 noncomputable section
 namespace MetaplecticPoisson.Datum
@@ -113,7 +117,7 @@ theorem LocallyPowerFree.isUnit_of_pow_dvd {c : NonzeroInteger S} (hf : LocallyP
     rw [map_inv₀,norm_inv,show ‖diagonal F (.inr p) t‖ = 1 from hnorm,inv_one]
   exact isUnit_iff_exists_inv.mpr ⟨⟨_,hinv⟩,Subtype.ext (mul_inv_cancel₀ hn)⟩
 
-private theorem gaussSeries_power_free (p : Prime F) (π c : (p.adicCompletion F)ˣ)
+theorem gaussSeries_power_free (p : Prime F) (π c : (p.adicCompletion F)ˣ)
     (hπ : ‖π.val‖ < 1) (hc : c.val ∈ p.adicCompletionIntegers F)
     (hf : ∀ t : p.adicCompletionIntegers F, t^n ∣ (⟨c.val,hc⟩ : p.adicCompletionIntegers F) → IsUnit t) :
     d.gaussSeries p π c = d.localGauss p c := by
