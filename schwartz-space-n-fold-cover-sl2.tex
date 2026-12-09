@@ -181,7 +181,7 @@ Take such a test function at each place in $S$.  Suppose for simplicity that $S$
 \begin{equation}\label{eq:intro-formula}
   \sum_{c \in F^\times} W(c) = \sum_{c \in F^\times} W^\vee(c) + M(W),
 \end{equation}
-where the main term $M(W)$ is a linear combination of the products over $\mathfrak{p} \in S$ of the integrals $\int_{\beta_{\mathfrak{p}}} W_{\mathfrak{p}}(x) \lvert x \rvert_{\mathfrak{p}}^{1/n} \, d^\times x$, with $\beta_{\mathfrak{p}}$ running over the cosets of $F_{\mathfrak{p}}^{\times n}$ in $F_{\mathfrak{p}}^\times$.  We do not determine its coefficients.  If all these integrals vanish at one place, then $M(W) = 0$, and \eqref{eq:intro-formula} is the Fourier coefficient of \eqref{eq:intro-poisson-metaplectic}.
+where the main term $M(W)$ is a linear combination of the products over $\mathfrak{p} \in S$ of the integrals $\int_{\beta_{\mathfrak{p}}} W_{\mathfrak{p}}(x) \lvert x \rvert_{\mathfrak{p}}^{1/n} \, d^\times x$, with $\beta_{\mathfrak{p}}$ running over the cosets of $F_{\mathfrak{p}}^{\times n}$ in $F_{\mathfrak{p}}^\times$.  We do not determine its coefficients in general; Example \ref{example:simplest} records a case in which the main term is known.  If all these integrals vanish at one place, then $M(W) = 0$, and \eqref{eq:intro-formula} is the Fourier coefficient of \eqref{eq:intro-poisson-metaplectic}.
 
 In \S\S\ref{sec:local-computations}--\ref{sec:quadratic-dual}, we write \eqref{eq:intro-formula} classically.  Suppose as in \eqref{eq:intro-theta-S} that $\mathcal{O}_S$ is a principal ideal domain.  Then the product of the factors $W_{\mathfrak{p}}(c)$ with $\mathfrak{p} \notin S$ vanishes unless $c \in \mathcal{O}_S$, in which case it is (Lemma \ref{lemma:product-of-basic-functions})
 \begin{equation*}
@@ -1525,8 +1525,18 @@ For $W_S \in C_c^\infty(F_S^\times)$ of the form $W_S = \prod_{\mathfrak{p} \in 
     \int_{\beta_{\mathfrak{p}}} W_{\mathfrak{p}}(x)
     \lvert x \rvert_{\mathfrak{p}}^{1/n} \, d^\times x.
   \end{multline*}
+
+  The sum over $\beta$ may be evaluated in the following special case.  Let $n = 3$ and $F = \mathbb{Q}(\mu_3)$, let $\psi$ be the character of $\mathbb{A} / F$ whose archimedean component is $z \mapsto e^{2 \pi i (z + \bar{z})}$, and let $S$ consist of the complex place $\infty$ and the place $\lambda$ above $3$.  Take for $W_\lambda$ the characteristic function of $1 + 3 \mathfrak{o}_\lambda$, so that the first sum is over the $c \in \mathbb{Z}[\mu_3]$ with $c \equiv 1 \pmod{3}$.  By Patterson's evaluation of the residue of the Dirichlet series of cubic Gauss sums \cite[Theorem~9.1]{Patterson1977CubicTheta}, \cite{Patterson1977CubicThetaII}, as used by Dunn and Radziwi\l\l{} in their Voronoi formula \cite[\S5]{MR4816436}, the sum over $\beta$ is then
+  \begin{equation*}
+    \frac{(2 \pi)^{2/3}}{3^{7/2} \, \Gamma(2/3)}
+    \int_{\mathbb{C}^\times} W_\infty(x) \lvert x \rvert^{1/3} \, d^\times x,
+  \end{equation*}
+  where $\lvert x \rvert = x \bar{x}$ and $d^\times x = d x / \lvert x \rvert$, with $d x$ twice the Lebesgue measure.  For $W_\infty(x) = w(\lvert x \rvert / X)$ with $w \in C_c^\infty(\mathbb{R}_{> 0})$ and $X > 0$, this is
+  \begin{equation*}
+    \frac{(2 \pi)^{5/3}}{3^{7/2} \, \Gamma(2/3)} \, X^{1/3} \int_0^\infty w(t) \, t^{1/3} \, \frac{d t}{t}.
+  \end{equation*}
 \end{example}
-For $n = 3$ over $\mathbb{Q}(\mu_3)$, the main term for the sum over $c \equiv 1 \pmod{3}$ follows from Patterson's evaluation of the residues of the Dirichlet series of cubic Gauss sums \cite[Theorem~9.1]{Patterson1977CubicTheta}, \cite{Patterson1977CubicThetaII}.  Over number fields containing $\mu_3$, Kazhdan and Patterson \cite[\S II.3, pp.~134--135]{PMIHES_1984__59__35_0} give relations among these residues as the additive frequency varies.
+Over number fields containing $\mu_3$, Kazhdan and Patterson \cite[\S II.3, pp.~134--135]{PMIHES_1984__59__35_0} give relations among these residues as the additive frequency varies.
 
 We now twist the sums by characters, by taking the components of $W$ at finitely many further places $\mathfrak{p}$ to be of the form $1_{\mathfrak{o}_{\mathfrak{p}}^\times} \chi$, with $\chi$ a character of the unit group $\mathfrak{o}_{\mathfrak{p}}^\times$.  The characters for which $\chi^n$ is ramified are the simplest to treat: the transform is then a product of two Gauss sums, supported on a single valuation (Proposition \ref{proposition:twisted-vector}), and the main term vanishes (Lemma \ref{lemma:twisted-vanishing}).  We consider these first, and discuss the remaining characters in Remarks \ref{remark:further-conditions} and \ref{remark:frequency-twist}.
 
