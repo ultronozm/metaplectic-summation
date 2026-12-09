@@ -142,7 +142,7 @@ history before pushing), or be re-pinned afterwards.
 
 ## Next steps
 
-- Palomar (submit with project path `lean`): every `.lean` file must use Lean's module system.  The development, `Challenge.lean`, `Solution.lean` and the vendored GroundTheory modules are modules, and the project depends on N. Yamaguchi's ClassFieldTheory library, which is itself ported.  After the port, Comparator (Lean's kernel, nanoda and con-ron) accepts `Solution` against `Challenge` locally on macOS without the sandbox; the sandboxed check has not been run.  `Challenge.lean` (406 lines, of which 319 are definitions) still needs a human audit against the paper.
+- Palomar (submit with project path `lean`): every `.lean` file must use Lean's module system.  The development, `Challenge.lean`, `Solution.lean` and the vendored GroundTheory modules are modules, and the project depends on N. Yamaguchi's ClassFieldTheory library, which is itself ported.  After the port, Comparator (Lean's kernel, nanoda and con-ron) accepts `Solution` against `Challenge` locally on macOS without the sandbox; the sandboxed check has not been run.  The author has checked the statements in `Challenge.lean` against the paper.
 - [Lean Pool](https://github.com/LeanPool/lean-pool) prefers projects already registered in Palomar.
 - When the Lean code changes, re-pin the paper's links with `scripts/lean-links.py --commit` and rebuild with `./preview-site.sh`.
 

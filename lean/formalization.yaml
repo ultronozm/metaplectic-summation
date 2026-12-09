@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # formalization.yaml v0.4, following the Palomar starter template.
-# Before submitting: update review.status after the statements are audited.
 version: "v0.4"
 
 project:
@@ -150,15 +149,15 @@ fidelity:
     smooth in real coordinates (archimedean v) or locally constant (finite v).
 
 review:
-  status: "pending author review"
+  status: "author-verified"
   reviewers:
-    - "none"
+    - "Paul D. Nelson"
   notes: >-
     Comparator (Lean kernel, NanoDa and con-ron) accepts Solution.lean against
     Challenge.lean locally (macOS, without the sandbox, 2026-12-06); all
     compared theorems depend only on propext,
     Classical.choice and Quot.sound. The statements in Challenge.lean were
-    written by an AI agent and have not yet been audited by a human.
+    written by an AI agent and checked against the paper by the author.
 
 alignment:
   namespace: "NFoldCover"
