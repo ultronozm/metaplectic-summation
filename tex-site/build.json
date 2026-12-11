@@ -1,0 +1,21 @@
+{
+  "configSha256": "a05612a4fc8ee28463276c3a9360b87b930550875bdc29ea3878fcbc48dc6d34",
+  "documents": [
+    "schwartz-space-n-fold-cover-sl2.tex"
+  ],
+  "elispSha256": {
+    "tex2html-local.el": "9e7ffd2b656f13c32517c70d65dbd4d33d29446fbc2af818d7b4c6207337518a"
+  },
+  "engineSha256": "76928d850eb27877dfd5a5834549d7bbfe4418355d38d0e0ef72664ff3d4ec54",
+  "engineVersion": "1.8.0",
+  "exerciseAliasesSha256": null,
+  "failedDocuments": [],
+  "inputs": {
+    "schwartz-space-n-fold-cover-sl2.tex": [
+      "refs.bib",
+      "schwartz-space-n-fold-cover-sl2.tex"
+    ]
+  },
+  "modules": [],
+  "sourceCommit": "b066dd4ed888fee0748b51bf60b42f54aa130012"
+}
